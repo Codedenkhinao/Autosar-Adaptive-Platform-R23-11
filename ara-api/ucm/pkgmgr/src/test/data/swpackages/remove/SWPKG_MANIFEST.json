@@ -1,0 +1,23 @@
+{
+    "actionType": "Remove",
+    "activationAction": "ApplicationRestart",
+    "installationBehavior": "canBeRemoved",
+    "category": "examplePACKAGE",
+    "compressedSoftwarePackageSize": "1234",
+    "diagnosticAddress": "17473",
+    "isDeltaPackage": "false",
+    "maxUCMSupportedVersion": "1.0.0_0",
+    "minUCMSupportedVersion": "1.0.0_0",
+    "packagerID": "1347111236",
+    "shortName": "SWCL_TEST1_VENDOR_A",
+    "typeApproval": "None",
+    "ucmIdentifier": "16722",
+    "uncompressedSoftwarePackageSize": "0",
+    "uuid": "014cda40-262c-11e9-8ed5-1f502aa6b3a8",
+    "files":
+    {
+        "SWCL_MANIFEST.sig": "A935D07546172A9DE6B385AFE441A662943E81064B04F43DAF7D1410AEF62B2B",
+        "SWCL_MANIFEST.json": "8BF944E6D42F5FC399F307E920D4CEC17FD838CF637FD83D61517CE53A65A7C2"
+    },
+    "packagerSignature": "-----BEGIN CERTIFICATE-----MIIBmjCCAUygAwIBAgIRAPr7RgE8TbgMu+vOKKz0yS0wBQYDK2VwMDcxFjAUBgNVBAMTDUFQRC1PRU0tU1VCQ0ExCzAJBgNVBAYTAlpaMRAwDgYDVQQKEwdBVVRPU0FSMB4XDTIzMDcwNjA0MjQyNFoXDTMzMDcwMzA0MjQyNFowNjEVMBMGA1UEAxMMQVBELVBBQ0tBR0VSMQswCQYDVQQGEwJaWjEQMA4GA1UEChMHQVVUT1NBUjAqMAUGAytlcAMhAJEk/5lggBEoxGx1RdLJgIpeFoeFK42KTFORFl+kvV33o24wbDAhBgNVHQ4EGgQYrYUvqtgr6eF9mfsm8CGljJM0xHwax1h4MA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMCMGA1UdIwQcMBqAGFSRJzKZte0X/uLDNbQ3bIn51Or6CYlNcTAFBgMrZXADQQCiwcppJBEry67or/+u4DQkrCQELbdlGZ9sEbEMHCozn0sF30uciIgLKX8+EuLQiLZ/sbfQwIbtGDEQyOAVKggD-----END CERTIFICATE-----"
+}

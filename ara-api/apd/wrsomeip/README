@@ -1,0 +1,110 @@
+This contains the implementation of the SOME/IP protocol.
+
+The layer consists in 2 parts:
+
+1. A stand alone daemon
+- The daemon application is used to synchronize multiple user application that 
+are using SOME/IP library. Its main purpose is to ensure Service Discovery 
+features specified by the SOME/IP-SD protocol for the user application and it is 
+acting as a router manager.
+- For a proper behavior, the daemon needs to be started prior launching any of 
+the user applications.
+
+2. A library 
+- User application linking the library will have access to an useful API set for 
+communication with other participants via SOME/IP. 
+
+
+Each application, either user or daemon, has its own unique application ID.
+The daemon has a special ID assigned 0xFFFF. For the application side, the ID is
+assigned dynamically by configuration file.
+
+Before launching an application, there are 2 environment variables that need to
+be defined:
+- WRSOMEIP_CONFIG_PATH - path to the json configuration file, if not provided
+then the default configuration is loaded 
+${WRS_RUNTIME_ETC_DIR}\wrsomeip\wrsomeip.json
+- WRSOMEIP_APP_NAME - specifies the assigned application name from the 
+configuration file, needed to identify the assigned application ID, if not 
+provided, then the first application from the loaded configuration will be used
+to identify the assigned client ID.
+
+Configuration file parameters:
+1. unicast - IP address of the network interface used for communication
+
+2. logging - logging options
+2.1. level: debug, info, none
+2.2. console: log the messages directly into the console (not used currently)
+2.3. file: specify path of the file where to store the messages
+2.4. dlt: use DLT or system logging 
+
+3. applications - list of (application:id) pairs, specifying the assigned client
+id for various applications names. Even the application name can repeat in 
+different configuration files, the ID should be unique over the network.
+
+4. services - specifies the available services to be used for a server 
+application. When a server application is going to offer a service will use the 
+configuration provided by these entries.
+4.1. service - [required] specifies the service ID of the entry
+4.2. instance - [required] specifies the instance ID of the entry
+4.3. unreliable - specifies the UDP port number of the endpoint where the 
+service is provided
+4.4. reliable - specifies the TCP port number of the endpoint where the service
+is provided
+4.4.1. port - [optional] TCP port number.
+4.4.2. magic-cookies - [optiona] use magic cookies for TCP connection
+There should be one endpoint specified, reliable or unreliable
+4.5. otherserv : [optional] specifies if service:instance identifies other 
+service than SOME/IP announced via SOME/IP-SD
+
+4.6. events - [optional] specifies a list of events that can be offered to the 
+current service:instance. If not specified, then the owning service can not 
+offer events.
+4.6.1. event - [required] event id
+4.6.2. is_field - [required] is the entry either an event or a field
+4.6.3. update-cycle -[optional] if the event is periodic, this specifies the 
+cycle time. If not specified, then the event is one shot only (e.g. on change).
+
+4.7. eventgroups - [optional] contains a list of the available event groups to 
+be offered. If not specified, then the owning service can not offer event 
+groups.
+4.7.1. eventgroup - [required] event group id
+4.7.2. events - [required] a list of the events contained in the group
+4.7.3. multicast - [optional] event can be sent via a multicast endpoint
+4.7.3.1. address - [required] multicast IP address of the endpoint
+4.7.3.2. port - [required] UDP port number of the endpoint
+
+5. clients -[optional] this configuration can be used by the client application
+to assign specific endpoints for certain services. If not specified, the client 
+endpoints will be assigned automatically by the system.
+
+6. routing - not used (VSOMEIP specific parameter)
+
+7. service-discovery - [optional] SOME/IP-SD parameters. These are used for 
+router manager.
+7.1. enabled - [required] service discovery vs static routing
+7.2. multicast - [required] multicast IP address used SOME/IP-SD messages
+7.3. port - [required] port number used for SOME/IP-SD endpoint
+7.4. protocol - always UDP
+7.5. initial_delay_min - [optional] minimum duration to delay randomly the 
+transmission of a message, in ms. If not specified, then a default value is 
+used.
+7.6. initial_delay_max - [optional] maximum duration to delay randomly the 
+transmission of a message, in ms. If not specified, then a default value is 
+used.
+7.7. repetitions_base_delay - [optional] initial delay for repetition phase, in 
+ms. If not specified, then a default value is used.
+7.8. repetitions_max - [optional] maximum number of repetitions. If not 
+specified, then a default value is used.
+7.9. ttl - [optional] lifetime of the entry, in seconds. If not specified, then 
+a default value is used.
+7.10. cyclic_offer_delay - [optional] interval between cyclic offers in the main 
+phase, in ms. If not specified, then a default value is used.
+7.11. request_response_delay - [optional] SOME/IP-SD shall delay answers using 
+this configuration item (not used).
+
+Use the demo application as example for request/response and subscribe/notify 
+setup.
+Notice that until the service application is initialized, if logging is needed
+in user application, then the DLT logging needs to be disabled, otherwise 
+unpredictable behavior may be observed.

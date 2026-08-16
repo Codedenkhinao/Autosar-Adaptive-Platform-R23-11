@@ -1,0 +1,47 @@
+{
+    "process_name": "ara_someip_routing_daemon",
+    "logtrace_process_id": "",
+    "logtrace_process_desc": "",
+    "logtrace_log_modes":
+    [
+    ],
+    "logtrace_default_log_level": "",
+    "logtrace_file_path": "",
+    "executable":
+    {
+        "uses_logging": false
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config #1",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Startup"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "ResourceGroup1",
+            "termination_behavior": "PROCESS-IS-SELF-TERMINATING",
+            "arguments":
+            [
+            ],
+            "environment":
+            [
+            ]
+        }
+    ],
+    "service_instance_to_port_prototype_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_key_value_database_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_file_array_mapping":
+    [
+    ]
+}

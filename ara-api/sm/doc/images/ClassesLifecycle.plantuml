@@ -1,0 +1,26 @@
+@startuml ClassesLifecycle
+
+class LifeCycle {
+    -static std::atomic_bool exit_requested_
+    -StateManager stateManager_
+    -ara::log::Logger& log_
+    +StateManagementApp()
+    +int Execute()
+    -Init()
+    -RegisterSigTermHandler()
+    -Run()
+    -static void SigTermHandler(int sig)
+}
+
+class StateManager {
+    -EmFacade emFacade_
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    -...
+    +StateManager()
+    +void Run()
+    +void Start()
+}
+
+LifeCycle *-r- StateManager
+
+@enduml

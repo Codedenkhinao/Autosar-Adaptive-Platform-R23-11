@@ -1,0 +1,54 @@
+@startuml ClassesUpdateSession
+
+class StateManager
+class StateRequestBuffer
+class EmFacade
+
+StateManager o-r- StateRequestBuffer
+StateManager o-- EmFacade
+
+class UpdateRequestSkeleton
+class UpdateRequestService {
+    +UpdateRequestService(ara::com::InstanceIdentifier instance_id)
+    +RequestUpdateSession()
+    +StopUpdateSession()
+    +PrepareUpdate()
+    +ResetMachine()
+    +VerifyUpdate()
+    +PrepareRollback()
+}
+
+UpdateRequestSkeleton <|-- UpdateRequestService
+StateManager *-l- UpdateRequestService
+
+class UpdateHandler {
+    -std::shared_ptr<StateRequestProcessor> stateRequestProcessor_
+    -EmFacade& emFacade_
+    -bool isUpdating_
+    -ara::core::Vector<ara::core::StringView> updatingFunctionGroups_
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    -mutable std::mutex isUpdatingMutex_
+    -UpdateStep updateStep_
+
+    +UpdateHandler(std::shared_ptr<StateRequestBuffer> stateRequestBuffer, EmFacade& emFacade)
+    +bool StartUpdate()
+    +void StopUpdate()
+    +bool IsStateTransitionAllowed(const StateRequest& stateRequest)
+    +bool IsInUpdatableState()
+    +bool IsUpdating()
+    +bool PrepareUpdate(const ara::core::Vector<ara::core::StringView>& FunctionGroupList)
+    +bool VerifyUpdate(const ara::core::Vector<ara::core::StringView>& FunctionGroupList)
+    +bool PrepareRollback(const ara::core::Vector<ara::core::StringView>& FunctionGroupList)
+    +void ResetMachine()
+    +void AddStateRequestProcessor(std::shared_ptr<StateRequestProcessor> stateRequestProcessor)
+
+    -void SendSetStateRequests(ara::core::StringView targetState)
+    -bool WaitUntilReachedStates(ara::core::StringView targetState, const std::chrono::seconds timeout)
+    -bool AreFunctionGroupsInState(ara::core::StringView targetState)
+}
+
+UpdateRequestService *-r- UpdateHandler
+UpdateHandler -u- EmFacade
+UpdateHandler -u- StateRequestBuffer
+
+@enduml

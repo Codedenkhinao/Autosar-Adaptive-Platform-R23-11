@@ -1,0 +1,11 @@
+{
+    "ap_service_instances":
+    {
+        "required_ap_service_instances":
+        [
+        ],
+        "provided_ap_service_instances":
+        [
+        ]
+    }
+}

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+          <ELEMENTS>
+            <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              <SHORT-NAME>Radar_Someip</SHORT-NAME>
+              <EVENT-DEPLOYMENTS>
+                <SOMEIP-EVENT-DEPLOYMENT>
+                  <SHORT-NAME>Brake_Someip</SHORT-NAME>
+                  <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/maaz/ServiceInterfaces/radar/brakeEvent</EVENT-REF>
+                  <EVENT-ID>1</EVENT-ID>
+                  <SERIALIZER>SOMEIP</SERIALIZER>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-EVENT-DEPLOYMENT>
+                <SOMEIP-EVENT-DEPLOYMENT>
+                  <SHORT-NAME>ParkingBrake_Someip</SHORT-NAME>
+                  <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/maaz/ServiceInterfaces/radar/parkingBrakeEvent</EVENT-REF>
+                  <EVENT-ID>2</EVENT-ID>
+                  <SERIALIZER>SOMEIP</SERIALIZER>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-EVENT-DEPLOYMENT>
+                <SOMEIP-EVENT-DEPLOYMENT>
+                  <SHORT-NAME>SignalEvent_Someip</SHORT-NAME>
+                  <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/maaz/ServiceInterfaces/radar/signalEvent</EVENT-REF>
+                  <EVENT-ID>3</EVENT-ID>
+                  <SERIALIZER>SIGNAL-BASED</SERIALIZER>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-EVENT-DEPLOYMENT>
+              </EVENT-DEPLOYMENTS>
+              <FIELD-DEPLOYMENTS>
+                <SOMEIP-FIELD-DEPLOYMENT>
+                  <SHORT-NAME>FrontObjectDistance_Someip</SHORT-NAME>
+                  <FIELD-REF DEST="FIELD">/maaz/ServiceInterfaces/radar/FrontObjectDistance</FIELD-REF>
+                  <NOTIFIER>
+                    <SHORT-NAME>notifier</SHORT-NAME>
+                    <EVENT-ID>3004</EVENT-ID>
+                    <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                  </NOTIFIER>
+                </SOMEIP-FIELD-DEPLOYMENT>
+                <SOMEIP-FIELD-DEPLOYMENT>
+                  <SHORT-NAME>ObjectDetectionLimit_Someip</SHORT-NAME>
+                  <FIELD-REF DEST="FIELD">/maaz/ServiceInterfaces/radar/ObjectDetectionLimit</FIELD-REF>
+                  <SET>
+                    <SHORT-NAME>setter</SHORT-NAME>
+                    <METHOD-ID>3011</METHOD-ID>
+                    <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                  </SET>
+                </SOMEIP-FIELD-DEPLOYMENT>
+                <SOMEIP-FIELD-DEPLOYMENT>
+                  <SHORT-NAME>RearObjectDistance_Someip</SHORT-NAME>
+                  <FIELD-REF DEST="FIELD">/maaz/ServiceInterfaces/radar/RearObjectDistance</FIELD-REF>
+                  <GET>
+                    <SHORT-NAME>getter</SHORT-NAME>
+                    <METHOD-ID>3006</METHOD-ID>
+                    <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                  </GET>
+                </SOMEIP-FIELD-DEPLOYMENT>
+                <SOMEIP-FIELD-DEPLOYMENT>
+                  <SHORT-NAME>UpdateRate_Someip</SHORT-NAME>
+                  <FIELD-REF DEST="FIELD">/maaz/ServiceInterfaces/radar/UpdateRate</FIELD-REF>
+                  <GET>
+                    <SHORT-NAME>getter</SHORT-NAME>
+                    <METHOD-ID>3001</METHOD-ID>
+                    <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                  </GET>
+                  <NOTIFIER>
+                    <SHORT-NAME>notifier</SHORT-NAME>
+                    <EVENT-ID>3000</EVENT-ID>
+                    <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                  </NOTIFIER>
+                  <SET>
+                    <SHORT-NAME>setter</SHORT-NAME>
+                    <METHOD-ID>3002</METHOD-ID>
+                    <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                  </SET>
+                </SOMEIP-FIELD-DEPLOYMENT>
+              </FIELD-DEPLOYMENTS>
+              <METHOD-DEPLOYMENTS>
+                <SOMEIP-METHOD-DEPLOYMENT>
+                  <SHORT-NAME>Adjust_Someip</SHORT-NAME>
+                  <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/maaz/ServiceInterfaces/radar/Adjust</METHOD-REF>
+                  <METHOD-ID>32000</METHOD-ID>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-METHOD-DEPLOYMENT>
+                <SOMEIP-METHOD-DEPLOYMENT>
+                  <SHORT-NAME>Calibrate_Someip</SHORT-NAME>
+                  <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/maaz/ServiceInterfaces/radar/Calibrate</METHOD-REF>
+                  <METHOD-ID>32010</METHOD-ID>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-METHOD-DEPLOYMENT>
+                <SOMEIP-METHOD-DEPLOYMENT>
+                  <SHORT-NAME>EchoSomeipMethod</SHORT-NAME>
+                  <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/maaz/ServiceInterfaces/radar/Echo</METHOD-REF>
+                  <METHOD-ID>32020</METHOD-ID>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-METHOD-DEPLOYMENT>
+              </METHOD-DEPLOYMENTS>
+              <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/maaz/ServiceInterfaces/radar</SERVICE-INTERFACE-REF>
+              <EVENT-GROUPS>
+                <SOMEIP-EVENT-GROUP>
+                  <SHORT-NAME>SomeipEventgroup1</SHORT-NAME>
+                  <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/maaz/ServiceInterfaceDeployments/Radar_Someip/Brake_Someip</EVENT-REF>
+                  </EVENT-REFS>
+                </SOMEIP-EVENT-GROUP>
+                <SOMEIP-EVENT-GROUP>
+                  <SHORT-NAME>SomeipEventgroup2</SHORT-NAME>
+                  <EVENT-GROUP-ID>2</EVENT-GROUP-ID>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/maaz/ServiceInterfaceDeployments/Radar_Someip/ParkingBrake_Someip</EVENT-REF>
+                  </EVENT-REFS>
+                </SOMEIP-EVENT-GROUP>
+                <SOMEIP-EVENT-GROUP>
+                  <SHORT-NAME>SomeipEventgroup3</SHORT-NAME>
+                  <EVENT-GROUP-ID>3</EVENT-GROUP-ID>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/maaz/ServiceInterfaceDeployments/Radar_Someip/UpdateRate_Someip/notifier</EVENT-REF>
+                  </EVENT-REFS>
+                </SOMEIP-EVENT-GROUP>
+                <SOMEIP-EVENT-GROUP>
+                  <SHORT-NAME>SomeipEventgroup4</SHORT-NAME>
+                  <EVENT-GROUP-ID>4</EVENT-GROUP-ID>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/maaz/ServiceInterfaceDeployments/Radar_Someip/FrontObjectDistance_Someip/notifier</EVENT-REF>
+                  </EVENT-REFS>
+                </SOMEIP-EVENT-GROUP>
+                <SOMEIP-EVENT-GROUP>
+                  <SHORT-NAME>SomeipEventgroup7</SHORT-NAME>
+                  <EVENT-GROUP-ID>7</EVENT-GROUP-ID>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/maaz/ServiceInterfaceDeployments/Radar_Someip/SignalEvent_Someip</EVENT-REF>
+                  </EVENT-REFS>
+                </SOMEIP-EVENT-GROUP>
+              </EVENT-GROUPS>
+              <SERVICE-INTERFACE-ID>99</SERVICE-INTERFACE-ID>
+              <SERVICE-INTERFACE-VERSION>
+                <MAJOR-VERSION>1</MAJOR-VERSION>
+                <MINOR-VERSION>0</MINOR-VERSION>
+              </SERVICE-INTERFACE-VERSION>
+            </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

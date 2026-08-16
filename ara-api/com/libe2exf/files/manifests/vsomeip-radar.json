@@ -1,0 +1,64 @@
+{
+    "unicast": "192.168.0.2",
+    "logging":
+    {
+        "level": "debug",
+        "console": "true",
+        "file":
+        {
+            "enable": "false",
+            "path": "/var/log/vsomeip.log"
+        },
+        "dlt": "false"
+    },
+    "applications":
+    [
+        {
+            "name": "radar-client",
+            "id": "0x5678"
+        },
+        {
+            "name": "radar-service",
+            "id": "0x1234"
+        }
+    ],
+    "servicegroups":
+    [
+        {
+            "name": "default",
+            "delays":
+            {
+                "initial":
+                {
+                    "minimum": "10",
+                    "maximum": "100"
+                },
+                "repetition-base": "200",
+                "repetition-max": "3",
+                "cyclic-offer": "2000",
+                "cyclic-request": "2001"
+            },
+            "services":
+            [
+                {
+                    "service": "0x1234",
+                    "instance": "0x5678",
+                    "reliable":
+                    {
+                        "port": "30499",
+                        "enable-magic-cookies": "false"
+                    },
+                    "unreliable": "30499"
+                }
+            ]
+        }
+    ],
+    "routing": "radar-service",
+    "service-discovery":
+    {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30490",
+        "protocol": "udp"
+    }
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ServiceInterfaceDeployments</SHORT-NAME>
+          <ELEMENTS>
+            <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+              <SHORT-NAME>RoutineService_Someip</SHORT-NAME>
+              <METHOD-DEPLOYMENTS>
+                <SOMEIP-METHOD-DEPLOYMENT>
+                  <SHORT-NAME>RequestResults_Someip</SHORT-NAME>
+                  <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/maaz/ServiceInterfaces/RoutineService/RequestResults</METHOD-REF>
+                  <METHOD-ID>1703</METHOD-ID>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-METHOD-DEPLOYMENT>
+                <SOMEIP-METHOD-DEPLOYMENT>
+                  <SHORT-NAME>Start_Someip</SHORT-NAME>
+                  <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/maaz/ServiceInterfaces/RoutineService/Start</METHOD-REF>
+                  <METHOD-ID>1701</METHOD-ID>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-METHOD-DEPLOYMENT>
+                <SOMEIP-METHOD-DEPLOYMENT>
+                  <SHORT-NAME>Stop_Someip</SHORT-NAME>
+                  <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/maaz/ServiceInterfaces/RoutineService/Stop</METHOD-REF>
+                  <METHOD-ID>1702</METHOD-ID>
+                  <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                </SOMEIP-METHOD-DEPLOYMENT>
+              </METHOD-DEPLOYMENTS>
+              <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/maaz/ServiceInterfaces/RoutineService</SERVICE-INTERFACE-REF>
+              <SERVICE-INTERFACE-ID>1700</SERVICE-INTERFACE-ID>
+            </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

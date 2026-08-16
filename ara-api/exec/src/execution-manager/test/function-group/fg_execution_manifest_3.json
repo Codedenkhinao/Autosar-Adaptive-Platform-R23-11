@@ -1,0 +1,51 @@
+{
+    "executable":
+    {
+        "platform_application": true,
+        "timer_resolution_ns": 1000,
+        "execution_state_reporting_behavior": "reports"
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config #1",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+            ],
+            "function_group_states":
+            [
+                {
+                    "function_group_name": "TestGroup",
+                    "function_group_state": "ShuttingDown"
+                },
+                {
+                    "function_group_name": "TestGroup",
+                    "function_group_state": "Starting"
+                },
+                {
+                    "function_group_name": "TestGroup",
+                    "function_group_state": "Downloading"
+                },
+                {
+                    "function_group_name": "TestGroup",
+                    "function_group_state": "Running"
+                }
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-NOT-SELF-TERMINATING",
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000001,
+                "exit_timeout_ns": 1000002
+            },
+            "arguments":
+            [
+            ]
+        }
+    ]
+}

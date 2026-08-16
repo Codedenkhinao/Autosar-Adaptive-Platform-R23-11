@@ -1,0 +1,83 @@
+{
+    "category": "PLATFORM_CORE",
+    "claimedFunctionGroups":
+    [
+        "/apd/da/fusionFunctionGroups/Lane_Change_Assistance",
+        "/apd/da/fusionFunctionGroups/MachineFG",
+        "/apd/da/fusionFunctionGroups/Pedestrian_Protection"
+    ],
+    "contained_processes":
+    [
+        "/apd/da/fusion_instance1"
+    ],
+    "conflictsTo":
+    {
+        "operator": "logicalAnd",
+        "parts":
+        [
+            {
+                "operator": "logicalOr",
+                "parts":
+                [
+                    {
+                        "compareType": "<",
+                        "considerBuildNumber": "true",
+                        "shortName": "providerMachineCluster",
+                        "version": "0.5.0-0"
+                    }
+                ]
+            }
+        ]
+    },
+    "dependsOn":
+    {
+        "operator": "logicalAnd",
+        "parts":
+        [
+            {
+                "operator": "logicalOr",
+                "parts":
+                [
+                    {
+                        "compareType": "=",
+                        "considerBuildNumber": "false",
+                        "shortName": "radarCoreCluster",
+                        "version": "1.2.3-0"
+                    },
+                    {
+                        "compareType": ">",
+                        "considerBuildNumber": "false",
+                        "shortName": "providerMachineCluster",
+                        "version": "2.0.1-0"
+                    }
+                ]
+            },
+            {
+                "operator": "logicalAnd",
+                "parts":
+                [
+                    {
+                        "compareType": "=",
+                        "considerBuildNumber": "false",
+                        "shortName": "providerMachineCluster",
+                        "version": "4.5.6-0"
+                    },
+                    {
+                        "compareType": "<",
+                        "considerBuildNumber": "false",
+                        "shortName": "radarCoreCluster",
+                        "version": "7.0.0-0"
+                    }
+                ]
+            }
+        ]
+    },
+    "license":
+    [
+    ],
+    "shortName": "fusionCoreCluster",
+    "typeApproval": "fooBar",
+    "vendorID": "0x0000",
+    "vendorSignature": "vendor.crt",
+    "version": "1.0.0"
+}

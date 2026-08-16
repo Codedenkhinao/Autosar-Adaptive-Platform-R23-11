@@ -1,0 +1,17 @@
+@startuml
+hide empty members
+abstract class ManifestParser
+class SoftwarePackageParser
+class SoftwarePackageParserImpl
+class SoftwarePackageManifestParser
+class SoftwareClusterManifestParser
+class SoftwareClusterManifest
+class SoftwarePackageManifest
+SoftwarePackageManifestParser --* SoftwarePackageParserImpl
+SoftwareClusterManifestParser --* SoftwarePackageParserImpl
+ManifestParser <|-- SoftwarePackageManifestParser
+ManifestParser <|-- SoftwareClusterManifestParser
+SoftwarePackageParser <|-- SoftwarePackageParserImpl
+SoftwareClusterManifestParser ..> SoftwareClusterManifest : instantiate
+SoftwarePackageManifestParser ..> SoftwarePackageManifest : instantiate
+@enduml

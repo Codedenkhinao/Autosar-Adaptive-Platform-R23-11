@@ -1,0 +1,43 @@
+@startuml SequenceStartup
+
+activate ExecutionManagement
+ExecutionManagement -> ExecutionManagement ++ : SetState(MachineFG.Startup)
+deactivate ExecutionManagement
+ExecutionManagement --> StateManagement ++ : Start()
+
+group loop [start of all other processes\nrequired in MachineState Startup]
+    ExecutionManagement --> StartupConfiguration: Start()
+end
+
+StateManagement -> StateManagement ++ : InitializeServiceInterfaces()
+deactivate StateManagement
+StateManagement -> MachineManifest: ParseManifest()
+activate MachineManifest
+MachineManifest --> StateManagement: FunctionGroupList
+deactivate MachineManifest
+
+StateManagement -> CalibrationData ++ : ParseFile()
+CalibrationData --> StateManagement -- : Deactivated FunctionGroups
+
+StateManagement -> ExecutionManagement: GetInitialStateTransition()
+activate ExecutionManagement
+ExecutionManagement --> StateManagement: kSuccess
+deactivate ExecutionManagement
+
+StateManagement -> ExecutionManagement: SetState(MachineFG.Driving)
+activate ExecutionManagement
+ExecutionManagement --> StateManagement: kSuccess
+deactivate ExecutionManagement
+
+note right: The EM-internal details of \nthe state transitions are \nomitted here for a better\noverview.
+
+StateManagement -> ExecutionManagement ++ : SetState(Tutorial.Running)
+ExecutionManagement --> StateManagement: kSuccess
+
+participant StartupConfiguration order 0
+participant ExecutionManagement order 1
+participant StateManagement order 2
+participant MachineManifest order 3
+participant CalibrationData order 4
+
+@enduml

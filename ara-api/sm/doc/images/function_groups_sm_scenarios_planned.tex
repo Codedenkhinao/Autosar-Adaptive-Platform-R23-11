@@ -1,0 +1,108 @@
+\documentclass[12pt, a3paper]{article}
+\usepackage[margin=2cm,landscape,a3paper]{geometry}
+\usepackage{tikz}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \begin{tikzpicture}
+    \draw [red, line width=2pt] (-8.75, 0) rectangle (4.625, 16.5);
+    \node[red] at (-6.5,16) {EM-SM interaction};
+    \node[black!40!green] at (7.5, 8) {PHM scenario};
+    \draw[black!40!green, line width=2pt] (9.25, 0.25) -- (0.25, 0.25) -- (0.25, 15.75) -- (4.875, 15.75) -- (4.875, 8.5) -- (9.25, 8.5) -- (9.25,0.25);
+    \draw [black, line width=2pt] (-9, -0.25) rectangle (15.25, 16.75);
+    \node[black] at (13.5, 16.25) {UCM scenario};
+    % MachineFG
+    \filldraw [black!20!blue, rounded corners] (0.5, 0.5) rectangle (4.5, 15.5);
+    \filldraw [blue!60, rounded corners] (0.8, 0.75) rectangle (4.2, 2.25);
+    \filldraw [blue!60, rounded corners] (0.8, 2.5) rectangle (4.2, 4);
+    \filldraw [blue!60, rounded corners] (0.8, 4.25) rectangle (4.2, 5.75);
+    \filldraw [blue!60, rounded corners] (0.8, 6) rectangle (4.2, 7.5);
+    \filldraw [blue!60, rounded corners] (0.8, 7.75) rectangle (4.2, 9.25);
+    \filldraw [blue!60, rounded corners] (0.8, 9.5) rectangle (4.2, 11);
+    \filldraw [blue!60, rounded corners] (0.8, 11.25) rectangle (4.2, 12.75);
+    \filldraw [blue!60, rounded corners] (0.8, 13) rectangle (4.2, 14.5);
+    \node[white] at (2.5, 15) {\bf MachineFG};
+    \node[white] at (2.5, 1.75) {\bf Off};
+    \node[white] at (2.5, 3.5) {\bf Verify};
+    \node[white] at (2.5, 5.25) {\bf Shutdown};
+    \node[white] at (2.5, 7.00) {\bf Restart};
+    \node[white] at (2.5, 8.75) {\bf Leaving};
+    \node[white] at (2.5, 10.5) {\bf Parking};
+    \node[white] at (2.5, 12.25) {\bf Driving};
+    \node[white] at (2.5, 14.00) {\bf Startup};
+    % Localization FG
+    \filldraw[black!20!blue, rounded corners] (-4, 5.25) rectangle (0, 15.5);
+    \filldraw [blue!60, rounded corners] (-3.7, 5.5) rectangle (-0.3, 7);
+    \filldraw [blue!60, rounded corners] (-3.7, 7.25) rectangle (-0.3, 8.75);
+    \filldraw [blue!60, rounded corners] (-3.7, 9) rectangle (-0.3, 12.25);
+    \filldraw [blue!60, rounded corners] (-3.7, 12.5) rectangle (-0.3, 14.5);
+    \filldraw [black!15!gray, rounded corners] (-3.5, 12.75) rectangle (-0.5, 13.75);
+    \node[white, align=center] at (-2, 13.25) {\footnotesize Fusion \\ \footnotesize Application};
+    \filldraw [black!15!gray, rounded corners] (-3.5, 9.25) rectangle (-0.5, 10.25);
+    \filldraw [black!15!gray, rounded corners] (-3.5, 10.5) rectangle (-0.5, 11.5);
+    \node[white, align=center] at (-2, 9.75) {\footnotesize Fusion \\ \footnotesize Application};
+    \node[white, align=center] at (-2, 11) {\footnotesize Faulty \\ \footnotesize Application};
+    \node[white] at (-2, 11.75) {\bf Calibration};
+    \node[white] at (-2, 15) {\bf Localization};
+    \node[white] at (-2, 14) {\bf Running};
+    \node[white] at (-2, 8.25) {\bf Verify};
+    \node[white] at (-2, 6.5) {\bf Off};
+    % Sensor FG
+    \filldraw[black!20!blue, rounded corners] (-8.5, 3) rectangle (-4.5, 15.5);
+    \filldraw [blue!60, rounded corners] (-8.2, 3.25) rectangle (-4.8, 4.75);
+    \filldraw [blue!60, rounded corners] (-8.2, 5) rectangle (-4.8, 6.5);
+    \filldraw [blue!60, rounded corners] (-8.2, 6.75) rectangle (-4.8, 8.75);
+    \filldraw [blue!60, rounded corners] (-8.2, 9) rectangle (-4.8, 12.25);
+    \filldraw [blue!60, rounded corners] (-8.2, 12.5) rectangle (-4.8, 14.5);
+    \filldraw [black!15!gray, rounded corners] (-8, 12.75) rectangle (-5, 13.75);
+    \node[white, align=center] at (-6.5, 13.25) {\footnotesize Radar \\ \footnotesize Application};
+    \filldraw [black!15!gray, rounded corners] (-8, 7) rectangle (-5, 8);
+    \node[white, align=center] at (-6.5, 7.5) {\footnotesize Faulty Probing \\ \footnotesize Application};
+    \filldraw [black!15!gray, rounded corners] (-8, 9.25) rectangle (-5, 10.25);
+    \filldraw [black!15!gray, rounded corners] (-8, 10.5) rectangle (-5, 11.5);
+    \node[white, align=center] at (-6.5, 9.75) {\footnotesize Radar \\ \footnotesize Application};
+    \node[white, align=center] at (-6.5, 11) {\footnotesize Faulty Calibration \\ \footnotesize Application};
+    \node[white] at (-6.5, 8.25) {\bf Probing};
+    \node[white] at (-6.5, 11.75) {\bf Calibration};
+    \node[white] at (-6.5, 15) {\bf Sensor};
+    \node[white] at (-6.5, 14) {\bf Running};
+    \node[white] at (-6.5, 4.25) {\bf Off};
+    \node[white] at (-6.5, 6) {\bf Verify};
+    % Monitored FG
+    \filldraw[black!20!blue, rounded corners] (5, 0.5) rectangle (9,7.25);
+    \filldraw[blue!60, rounded corners] (5.3, 0.75) rectangle (8.7, 2.25);
+    \filldraw[blue!60, rounded corners] (5.3, 2.5) rectangle (8.7, 4);
+    \filldraw[blue!60, rounded corners] (5.3, 4.25) rectangle (8.7, 6.25);
+    \filldraw[black!15!gray, rounded corners] (5.5, 4.5) rectangle (8.5, 5.5);
+    \node[white, align=center] at (7, 6.75) {\bf Monitored FG};
+    \node[white, align=center] at (7, 1.75) {\bf Off};
+    \node[white, align=center] at (7, 3.5) {\bf Verify};
+    \node[white, align=center] at (7, 5.75) {\bf Running};
+    \node[white, align=center] at (7, 5) { \footnotesize Hanging \\ \footnotesize Application};
+    % UpdatableApplicationFG
+    \filldraw[black!20!blue, rounded corners] (10, 8.75) rectangle (15, 15.5);
+    \node[white] at (12.5, 15) {UpdatableApplicationFG};
+    \filldraw[blue!60, rounded corners] (10.3, 12.5) rectangle (14.7, 14.5);
+    \node[white] at (12.5, 14) {\bf Running};
+    \filldraw[black!15!gray, rounded corners] (10.5, 12.75) rectangle (14.5, 13.75);
+    \node[white, align=center] at (12.5, 13.25) {\footnotesize Updatable Application};
+    \filldraw[blue!60, rounded corners] (10.3, 9) rectangle (14.7, 10.5);
+    \node[white] at (12.5, 10) {\bf Off};
+    \filldraw[blue!60, rounded corners] (10.3, 10.75) rectangle (14.7, 12.25);
+    \node[white] at (12.5, 11.75) {\bf Verify};
+    % RemovableFG
+    \filldraw[black!20!blue, rounded corners] (10, 0.5) rectangle (15, 7.25);
+    \node[white, align=center] at (12.5, 6.75) {\bf RemovableFG};
+    \filldraw[blue!60, rounded corners] (10.3, 0.75) rectangle (14.7, 2.25);
+    \filldraw[blue!60, rounded corners] (10.3, 2.5) rectangle (14.7, 4);
+    \filldraw[blue!60, rounded corners] (10.3, 4.25) rectangle (14.7, 6.25);
+    \node[white, align=center] at (12.5, 1.75) {\bf Off};
+    \node[white, align=center] at (12.5, 3.5) {\bf Verify};
+    \node[white, align=center] at (12.5, 5.75) {\bf Running};
+    \filldraw[black!15!gray, rounded corners] (10.5, 4.5) rectangle (14.5, 5.5);
+    \node[white, align=center] at (12.5, 5) {\footnotesize Removable \\ \footnotesize Application};
+  \end{tikzpicture}
+
+\end{center}
+
+\end{document}

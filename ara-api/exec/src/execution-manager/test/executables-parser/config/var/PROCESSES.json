@@ -1,0 +1,11 @@
+{
+    "key": "processes",
+    "value":
+    {
+        "string":
+        [
+            "config-executables-parser-test/var/process"
+        ]
+    },
+    "checksum": "0123456789"
+}

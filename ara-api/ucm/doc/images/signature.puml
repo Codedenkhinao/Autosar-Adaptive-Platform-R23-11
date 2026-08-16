@@ -1,0 +1,52 @@
+@startuml signature
+hide footbox
+title Software cluster and package signature sequence chart
+actor       Vendor      as v
+collections "SWCL artifacts" as swcl
+participant SWCL.manifest as swclm
+participant SWCL.sig as swclsig
+actor       Packager    as p
+participant SWP.manifest as swpm
+participant SWP.sig as swpsig
+collections SWP as swp
+database    Backend     as b
+actor UCM as u
+group Vendor steps
+create swcl
+v -> swcl : create
+note over swcl
+hash these files
+end note
+create swclm
+swcl -> swclm : create
+create swclsig
+swclm -> swclsig : sign manifest
+note over swcl, swclsig
+handover to packager
+end note
+end
+group Packager steps
+note over swcl, swclsig
+hash these files
+end note
+create swpm
+p -> swpm : creates
+create swpsig
+swpm -> swpsig : sign manifest
+note over swcl, swpsig
+zip all of these files
+end note
+create swp
+p -> swp : 
+swp -> b : upload
+end
+group Verification steps
+b -> u : transfer
+u -> swp : receive
+swp -> swpsig : extract
+swpsig -> swpm : verify against \nSWP.manifest
+swpm -> swclsig : compare hash with \nentry in SWP.manifest
+swclsig -> swclm : verify against \nSWCL.manifest
+swclm -> swcl : compare each file \nhash on extraction
+end
+@enduml

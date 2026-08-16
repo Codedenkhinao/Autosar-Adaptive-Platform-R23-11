@@ -1,0 +1,10 @@
+{
+    "actionType": "UPDATE",
+    "activationAction": "REBOOT",
+    "SoftwareCluster": "/apd/da/fusionCoreCluster",
+    "minimumSupportedUCMVersion": "1.0.0",
+    "packagerId": "0x0000",
+    "packagerSignature": "packager.crt",
+    "shortName": "fusionSoftwarePackage",
+    "uncompressedSwClSize": 67890
+}

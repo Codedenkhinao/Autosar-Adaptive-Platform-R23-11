@@ -1,0 +1,210 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+#}
+{% extends "utils/json_base.j2" %}
+{% block source %}
+{
+    "process_name": "{{process.name}}",
+    "executable":
+    {
+{% if process.em_info.execution_state_reporting_behavior is defined %}
+        "execution_state_reporting_behavior": "{{process.em_info.execution_state_reporting_behavior}}",
+{% endif %}
+{% if process.em_info.version is defined %}
+        "version": "{{process.em_info.version}}",
+{% endif %}
+{% if process.em_info.platform_application is not none %}
+        "platform_application": {{to_bool(process.em_info.platform_application)}},
+{% endif %}
+{% if process.em_info.timer_granularity is not none %}
+        "timer_resolution_ns": {{process.em_info.timer_granularity}},
+{% endif %}
+        "uses_logging": {{to_bool(process.logtrace_info.use)}}
+    },
+{% if process.em_info.function_cluster_affiliation is defined %}
+    "function_cluster_affiliation": "{{process.em_info.function_cluster_affiliation}}",
+{% endif %}
+{% if process.em_info.shall_run_on is defined %}
+    "shall_run_on":
+    [
+{% for core in process.em_info.shall_run_on %}
+        {
+            "processor": "{{core.processor_name}}",
+            "core": {{core.core}}
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+{% endif %}
+{% if process.em_info.shall_not_run_on is defined %}
+    "shall_not_run_on":
+    [
+{% for core in process.em_info.shall_not_run_on %}
+        {
+            "processor": "{{core.processor_name}}",
+            "core": {{core.core}}
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+{% endif %}
+{% if process.em_info.number_of_restart_attempts is defined %}
+    "number_of_restart_attempts": {{process.em_info.number_of_restart_attempts}},
+{% endif %}
+{% if process.em_info.pre_mapping %}
+    "pre_mapping": {{process.em_info.pre_mapping}},
+{% endif %}
+    "startup_configs":
+    [
+{% for config in process.em_info.startup_configs %}
+        {
+            "config_name_for_convenience": "Config #{{loop.index}}",
+            "depends":
+            [
+{% for dep in config.dependencies %}
+                "{{dep.process}}.{{dep.mode}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "machine_states":
+            [
+{% for st in config.machine_states %}
+                "{{st}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "function_group_states":
+            [
+{% for fgm in config.fg_modes %}
+                {
+                    "function_group_name": "{{fgm.mode_group}}",
+                    "function_group_state": "{{fgm.mode}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ],
+{% if config.memory_usage %}
+            "memory_usage": {{config.memory_usage}},
+{% endif %}
+{% if config.resource_group %}
+            "resource_group": "{{config.resource_group}}",
+{% endif %}
+{% if config.scheduling_policy %}
+            "scheduling_policy": "{{config.scheduling_policy}}",
+{% endif %}
+{% if config.scheduling_priority %}
+            "scheduling_priority": {{config.scheduling_priority}},
+{% endif %}
+{% if config.termination_behavior %}
+            "termination_behavior": "{{config.termination_behavior}}",
+{% endif %}
+{% if config.execution_error %}
+            "execution_error": {{config.execution_error}},
+{% endif %}
+{% if config.enter_exit_timeout is not none %}
+            "enter_exit_timeout":
+            {{print_timeouts(config.enter_exit_timeout)|indent(12, False)}},
+{% endif %}
+            "arguments":
+            [
+{% for ar in config.arguments %}
+                "{{ ar | replace('"', '\\"') }}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "environment":
+            [
+{% for ev in config.environment_vars %}
+                "{{ev.var_name}}={{ev.var_value}}"{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+{% if process.em_info.deterministic_client is none%}
+    ]
+{% else %}
+    ],
+    "deterministic_client":
+    {
+{% if process.em_info.deterministic_client.cycle_time_value %}
+        "cycle_time_value": {{process.em_info.deterministic_client.cycle_time_value}},
+{% endif %}
+{% if process.em_info.deterministic_client.number_of_workers %}
+        "number_of_workers": {{process.em_info.deterministic_client.number_of_workers}}
+{% endif %}
+    },
+{% endif %}
+{% if process.em_info.deterministic_client_resource_needs %}
+    "deterministic_client_resource_needs":
+    [
+{% for resource_need in process.em_info.deterministic_client_resource_needs %}
+        {
+{% if resource_need.hardware_platform %}
+            "hardware_platform": "{{resource_need.hardware_platform}}",
+{% endif %}
+            "init_resource":
+            {
+{% if resource_need.init_number_of_instructions %}
+                "number_of_instructions": {{resource_need.init_number_of_instructions}},
+{% endif %}
+{% if resource_need.init_sequential_instructions_begin %}
+                "sequential_instructions_begin": {{resource_need.init_sequential_instructions_begin}},
+{% endif %}
+{% if resource_need.init_sequential_instructions_end %}
+                "sequential_instructions_end": {{resource_need.init_sequential_instructions_end}},
+{% endif %}
+{% if resource_need.init_speedup %}
+                "speedup": {{resource_need.init_speedup}}
+{% endif %}
+            },
+            "run_resource":
+            {
+{% if resource_need.run_number_of_instructions %}
+                "number_of_instructions": {{resource_need.run_number_of_instructions}},
+{% endif %}
+{% if resource_need.run_sequential_instructions_begin %}
+                "sequential_instructions_begin": {{resource_need.run_sequential_instructions_begin}},
+{% endif %}
+{% if resource_need.run_sequential_instructions_end %}
+                "sequential_instructions_end": {{resource_need.run_sequential_instructions_end}},
+{% endif %}
+{% if resource_need.run_speedup %}
+                "speedup": {{resource_need.run_speedup}}
+{% endif %}
+            }
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ]
+{% endif %}
+}
+{% endblock %}

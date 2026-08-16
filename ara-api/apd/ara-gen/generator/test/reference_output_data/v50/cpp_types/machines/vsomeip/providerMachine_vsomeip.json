@@ -1,0 +1,169 @@
+{
+    "unicast": "192.168.7.2",
+    "netmask": "255.255.255.0",
+    "logging":
+    {
+        "level": "debug",
+        "console": "false",
+        "file":
+        {
+            "enable": "false",
+            "path": "/var/log/vsomeip.log"
+        },
+        "dlt": "false"
+    },
+    "applications":
+    [
+        {
+            "name": "providerInstance",
+            "id": "0xb52a"
+        }
+    ],
+    "services":
+    [
+        {
+            "service": "0x63",
+            "instance": "0x13",
+            "unreliable": "5000",
+            "events":
+            [
+                {
+                    "event": "0xa028",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa029",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa02a",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa02b",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa02c",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa02d",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa02e",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                },
+                {
+                    "event": "0xa02f",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                }
+            ],
+            "eventgroups":
+            [
+                {
+                    "eventgroup": "0x1",
+                    "events":
+                    [
+                        "0xa028"
+                    ]
+                },
+                {
+                    "eventgroup": "0x2",
+                    "events":
+                    [
+                        "0xa029"
+                    ]
+                },
+                {
+                    "eventgroup": "0x3",
+                    "events":
+                    [
+                        "0xa02a"
+                    ]
+                },
+                {
+                    "eventgroup": "0x4",
+                    "events":
+                    [
+                        "0xa02b"
+                    ]
+                },
+                {
+                    "eventgroup": "0x5",
+                    "events":
+                    [
+                        "0xa02c"
+                    ]
+                },
+                {
+                    "eventgroup": "0x6",
+                    "events":
+                    [
+                        "0xa02d"
+                    ]
+                },
+                {
+                    "eventgroup": "0x7",
+                    "events":
+                    [
+                        "0xa02e"
+                    ]
+                },
+                {
+                    "eventgroup": "0x8",
+                    "events":
+                    [
+                        "0xa02f"
+                    ]
+                }
+            ]
+        },
+        {
+            "service": "0x64",
+            "instance": "0x14",
+            "unreliable": "5000",
+            "events":
+            [
+                {
+                    "event": "0xa02f",
+                    "is_field": "false",
+                    "is_reliable": "false"
+                }
+            ],
+            "eventgroups":
+            [
+                {
+                    "eventgroup": "0x1",
+                    "events":
+                    [
+                        "0xa02f"
+                    ]
+                }
+            ]
+        }
+    ],
+    "routing": "routingmanagerd",
+    "service-discovery":
+    {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30491",
+        "initial_delay_min": "10",
+        "initial_delay_max": "100",
+        "repetitions_base_delay": "10",
+        "repetitions_max": "3",
+        "ttl": "3",
+        "cyclic_offer_delay": "1000",
+        "protocol": "udp"
+    }
+}

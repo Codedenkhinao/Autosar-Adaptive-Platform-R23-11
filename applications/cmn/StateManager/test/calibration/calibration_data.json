@@ -1,0 +1,7 @@
+{
+    "deactivated_function_groups":
+    [
+        "/randomMachine/FunctionGroupSets/randomDeactivatedGroup",
+        "/randomMachine/FunctionGroupSets/anotherDeactivatedGroup"
+    ]
+}

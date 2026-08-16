@@ -1,0 +1,36 @@
+{
+    "executable":
+    {
+        "platform_application": false,
+        "timer_resolution_ns": 1000
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Failing process config",
+            "depends":
+            [
+            ],
+            "execution_error": 3,
+            "machine_states":
+            [
+            ],
+            "function_group_states":
+            [
+                {
+                    "function_group_name": "FgRadar",
+                    "function_group_state": "Unstable"
+                }
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-NOT-SELF-TERMINATING",
+            "arguments":
+            [
+                "reporting",
+                "1000"
+            ]
+        }
+    ]
+}

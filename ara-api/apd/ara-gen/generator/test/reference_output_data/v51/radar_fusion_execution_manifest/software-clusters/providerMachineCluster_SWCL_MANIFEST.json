@@ -1,0 +1,23 @@
+{
+    "category": "None",
+    "claimedFunctionGroups":
+    [
+    ],
+    "contained_processes":
+    [
+        "/ara/gen/providerInstance"
+    ],
+    "conflictsTo":
+    {
+    },
+    "dependsOn":
+    {
+    },
+    "license":
+    [
+    ],
+    "shortName": "providerMachineCluster",
+    "vendorID": "0x0000",
+    "vendorSignature": "vendor.crt",
+    "version": "1.0.0"
+}

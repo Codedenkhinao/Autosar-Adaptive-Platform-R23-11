@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Machines</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma2</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInstanceToMachineMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>Radar_RequiredSomeipServiceInstance_to_machine</SHORT-NAME>
+                      <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/maaz/MachineDesigns/ma2_design/ma2_connector</COMMUNICATION-CONNECTOR-REF>
+                      <SERVICE-INSTANCE-REFS>
+                        <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/maaz/Machines/ma2/ServiceInstances/Radar_RequiredSomeipServiceInstance</SERVICE-INSTANCE-REF>
+                      </SERVICE-INSTANCE-REFS>
+                      <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/maaz/MachineDesigns/ma2_design/ma2_connector/trigger_app_endpoint</UDP-PORT-REF>
+                    </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInstanceToSignalMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+                      <SHORT-NAME>Radar_RequiredSomeipServiceInstance_to_signal</SHORT-NAME>
+                      <EVENT-ELEMENT-MAPPINGS>
+                        <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING UUID="e331951e-c1e5-454c-b762-299da851a861">
+                          <SHORT-NAME>Signal1ToSignalTriggeringMapping</SHORT-NAME>
+                          <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                            <DATA-PROTOTYPE-IREF/>
+                            <ELEMENT-IN-IMPL-DATATYPE>
+                              <PORT-INTERFACE-REF DEST="SERVICE-INTERFACE">/maaz/ServiceInterfaces/radar</PORT-INTERFACE-REF>
+                              <ROOT-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/maaz/ServiceInterfaces/radar/signalEvent</ROOT-DATA-PROTOTYPE-REF>
+                              <TARGET-DATA-PROTOTYPE-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/maaz/CppImplementationDataTypes/SignalData/signal_data_1</TARGET-DATA-PROTOTYPE-REF>
+                            </ELEMENT-IN-IMPL-DATATYPE>
+                          </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                          <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/maaz/CommunicationClusters/ma2_Eth/EthChannel/Signal1SignalTriggering</I-SIGNAL-TRIGGERING-REF>
+                          <TRANSMISSION-TRIGGER>true</TRANSMISSION-TRIGGER>
+                        </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                        <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING UUID="ac39304f-33fd-463c-af95-150ee457a077">
+                          <SHORT-NAME>Signal2ToSignalTriggeringMapping</SHORT-NAME>
+                          <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                            <DATA-PROTOTYPE-IREF/>
+                            <ELEMENT-IN-IMPL-DATATYPE>
+                              <PORT-INTERFACE-REF DEST="SERVICE-INTERFACE">/maaz/ServiceInterfaces/radar</PORT-INTERFACE-REF>
+                              <ROOT-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/maaz/ServiceInterfaces/radar/signalEvent</ROOT-DATA-PROTOTYPE-REF>
+                              <TARGET-DATA-PROTOTYPE-REF DEST="CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT">/maaz/CppImplementationDataTypes/SignalData/signal_data_2</TARGET-DATA-PROTOTYPE-REF>
+                            </ELEMENT-IN-IMPL-DATATYPE>
+                          </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                          <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/maaz/CommunicationClusters/ma2_Eth/EthChannel/Signal2SignalTriggering</I-SIGNAL-TRIGGERING-REF>
+                          <TRANSMISSION-TRIGGER>true</TRANSMISSION-TRIGGER>
+                        </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                        <SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                          <SHORT-NAME>SignalEventToSignalTriggeringMapping</SHORT-NAME>
+                          <DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                            <DATA-PROTOTYPE-IREF>
+                              <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/maaz/ServiceInterfaces/radar/signalEvent</TARGET-DATA-PROTOTYPE-REF>
+                            </DATA-PROTOTYPE-IREF>
+                            <ELEMENT-IN-IMPL-DATATYPE/>
+                          </DATA-PROTOTYPE-IN-SERVICE-INTERFACE-REF>
+                          <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/maaz/CommunicationClusters/ma2_Eth/EthChannel/SignalEventSignalTriggering</I-SIGNAL-TRIGGERING-REF>
+                          <TRANSMISSION-TRIGGER>true</TRANSMISSION-TRIGGER>
+                        </SIGNAL-BASED-EVENT-ELEMENT-TO-I-SIGNAL-TRIGGERING-MAPPING>
+                      </EVENT-ELEMENT-MAPPINGS>
+                      <SERVICE-INSTANCE-REF DEST="ADAPTIVE-PLATFORM-SERVICE-INSTANCE">/maaz/Machines/ma2/ServiceInstances/Radar_RequiredSomeipServiceInstance</SERVICE-INSTANCE-REF>
+                    </SERVICE-INSTANCE-TO-SIGNAL-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInstances</SHORT-NAME>
+                  <ELEMENTS>
+                    <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                      <SHORT-NAME>Radar_RequiredSomeipServiceInstance</SHORT-NAME>
+                      <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/maaz/ServiceInterfaceDeployments/Radar_Someip</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                      <REQUIRED-EVENT-GROUPS>
+                        <SOMEIP-REQUIRED-EVENT-GROUP>
+                          <SHORT-NAME>RequiredEventgroup1</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/maaz/ServiceInterfaceDeployments/Radar_Someip/SomeipEventgroup1</EVENT-GROUP-REF>
+                        </SOMEIP-REQUIRED-EVENT-GROUP>
+                        <SOMEIP-REQUIRED-EVENT-GROUP>
+                          <SHORT-NAME>RequiredEventgroup2</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/maaz/ServiceInterfaceDeployments/Radar_Someip/SomeipEventgroup2</EVENT-GROUP-REF>
+                        </SOMEIP-REQUIRED-EVENT-GROUP>
+                        <SOMEIP-REQUIRED-EVENT-GROUP>
+                          <SHORT-NAME>RequiredEventgroup7</SHORT-NAME>
+                          <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/maaz/ServiceInterfaceDeployments/Radar_Someip/SomeipEventgroup7</EVENT-GROUP-REF>
+                        </SOMEIP-REQUIRED-EVENT-GROUP>
+                      </REQUIRED-EVENT-GROUPS>
+                      <REQUIRED-MINOR-VERSION>0</REQUIRED-MINOR-VERSION>
+                      <REQUIRED-SERVICE-INSTANCE-ID>19</REQUIRED-SERVICE-INSTANCE-ID>
+                      <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/maaz/SomeipSdTimingConfigs/SomeipSdClientServiceInstanceConfig</SD-CLIENT-CONFIG-REF>
+                      <VERSION-DRIVEN-FIND-BEHAVIOR>MINIMUM-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                    </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

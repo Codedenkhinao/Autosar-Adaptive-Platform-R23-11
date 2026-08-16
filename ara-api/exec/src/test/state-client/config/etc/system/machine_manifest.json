@@ -1,0 +1,57 @@
+{
+    "default_application_timeout":
+    {
+        "exit_timeout_ns": 1000000000
+    },
+    "states":
+    [
+        {
+            "name": "Driving"
+        },
+        {
+            "name": "Parking"
+        },
+        {
+            "name": "Leaving"
+        }
+    ],
+    "function_groups":
+    [
+        {
+            "name": "FgRadar",
+            "states":
+            [
+                {
+                    "name": "Off"
+                },
+                {
+                    "name": "NearRange"
+                },
+                {
+                    "name": "FarRange"
+                },
+                {
+                    "name": "Unstable"
+                }
+            ]
+        }
+    ],
+    "resource_groups":
+    [
+        {
+            "name": "Resource Group SM",
+            "cpu_usage": 80,
+            "mem_usage": 500000000
+        },
+        {
+            "name": "ResourceGroup IAM",
+            "cpu_usage": 80,
+            "mem_usage": 500000000
+        },
+        {
+            "name": "ResourceGroup 1",
+            "cpu_usage": 95,
+            "mem_usage": 2000000000
+        }
+    ]
+}

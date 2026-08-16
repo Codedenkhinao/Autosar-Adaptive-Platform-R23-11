@@ -1,0 +1,20 @@
+{% extends "utils/json_base.j2" %}
+{% block source %}
+{
+  "timeSynchronizationInterface":
+  {
+      "timeBaseType": "{{tsync_config.timeBaseType}}",
+      "interfaceType": "{{tsync_config.interfaceType}}",
+      "instanceSpecifier": "{{tsync_config.instanceSpecifier}}"
+  },
+  "ptpConfiguration":
+  {
+      "networkInterface": "eth0",
+      "globalTimeTxPeriod": {{tsync_config.globalTimeTxPeriod}},
+      "globalTimePropagationDelay": 0.1,
+      "messageCompliance": true,
+      "hardwareTimestamping": false,
+      "precisionMeasurement": false
+  }
+}
+{% endblock %}

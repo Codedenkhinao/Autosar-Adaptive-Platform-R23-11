@@ -1,0 +1,12 @@
+{
+    "End2EndEventDataIdMappingSet":
+    {
+        "End2EndEventDataIdMapping":
+        {
+            "serviceId": 199,
+            "instanceId": 119,
+            "eventId": 3004,
+            "dataId": 4321
+        }
+    }
+}

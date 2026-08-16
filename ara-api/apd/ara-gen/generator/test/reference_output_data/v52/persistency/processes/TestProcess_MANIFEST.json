@@ -1,0 +1,122 @@
+{
+    "process_name": "TestProcess",
+    "logtrace_process_id": "",
+    "logtrace_process_desc": "",
+    "logtrace_log_modes":
+    [
+    ],
+    "logtrace_default_log_level": "",
+    "logtrace_file_path": "",
+    "executable":
+    {
+        "uses_logging": false
+    },
+    "startup_configs":
+    [
+    ],
+    "service_instance_to_port_prototype_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_key_value_database_mapping":
+    [
+        {
+            "instance_specifier": "TestExecutable/TestRootComponent/TestRootComponent/PerKvsRequired",
+            "port_type": "required-port",
+            "key_value_database":
+            {
+                "name": "/ara/RealDatabaseForReadAccess",
+                "uri": "/opt/test/var/test_read.json",
+                "redundancy_handlings":
+                {
+                    "redundancy_m_out_of_n":
+                    [
+                        {
+                            "M": 2,
+                            "N": 3
+                        }
+                    ],
+                    "redundancy_crc":
+                    [
+                    ]
+                }
+            }
+        },
+        {
+            "instance_specifier": "TestExecutable/TestRootComponent/TestRootComponent/PerKvsProvidedRequired",
+            "port_type": "pr-port",
+            "key_value_database":
+            {
+                "name": "/ara/RealDatabaseForReadWriteAccess",
+                "uri": "/opt/test/var/test_read_write.json",
+                "redundancy_handlings":
+                {
+                    "redundancy_m_out_of_n":
+                    [
+                        {
+                            "M": 2,
+                            "N": 3
+                        },
+                        {
+                            "M": 4,
+                            "N": 5
+                        }
+                    ],
+                    "redundancy_crc":
+                    [
+                        {
+                            "algorithm_family": "CRC32",
+                            "length": 32
+                        },
+                        {
+                            "algorithm_family": "CRC16",
+                            "length": 16
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "instance_specifier": "TestExecutable/TestRootComponent/TestRootComponent/PerKvsProvided",
+            "port_type": "provided-port",
+            "key_value_database":
+            {
+                "name": "/ara/RealDatabaseForWriteAccess",
+                "uri": "/opt/test/var/test_write.json",
+                "redundancy_handlings":
+                {
+                    "redundancy_m_out_of_n":
+                    [
+                    ],
+                    "redundancy_crc":
+                    [
+                    ]
+                }
+            }
+        }
+    ],
+    "persistency_port_prototype_to_file_array_mapping":
+    [
+        {
+            "instance_specifier": "TestExecutable/TestRootComponent/TestRootComponent/PerFileProxyProvidedRequired",
+            "port_type": "pr-port",
+            "file_array":
+            {
+                "name": "/ara/PerTestFileArrayForReadWriteAccess",
+                "uri": "/opt/TestProcess/var",
+                "redundancy_handlings":
+                {
+                    "redundancy_m_out_of_n":
+                    [
+                    ],
+                    "redundancy_crc":
+                    [
+                        {
+                            "algorithm_family": "CRC32",
+                            "length": 32
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

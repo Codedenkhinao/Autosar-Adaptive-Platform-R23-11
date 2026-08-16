@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ara</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ucm</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>pkgmgr</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>portinterfaces</SHORT-NAME>
+                  <ELEMENTS>
+                    <SERVICE-INTERFACE>
+                      <SHORT-NAME>PackageManagement</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="TraceRefs">
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_UCM_00073</SD>
+                              <SD GID="FP">ba56818cf7872752521df34716bac49e0396e57c</SD>
+                            </SDG>
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_UCM_00131</SD>
+                              <SD GID="FP">44f712752048e6704c1bd7663963db0fc08d80e9</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <IS-SERVICE>false</IS-SERVICE>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>ara</SHORT-NAME>
+                          <SYMBOL>ara</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>ucm</SHORT-NAME>
+                          <SYMBOL>ucm</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <FIELDS>
+                        <FIELD>
+                          <SHORT-NAME>CurrentStatus</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/PackageManagementStatusType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                      </FIELDS>
+                      <METHODS>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>Activate</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method activates the Software Clusters extracted from the processed Software Packages.</L-2>
+                          </DESC>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/MissingDependencies</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/PersistencyAllocationFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/UpdateSessionRejected</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/PrepareUpdateFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/VerificationFailed</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>Cancel</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method aborts an ongoing processing of a Software Package.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The Transfer ID.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>DeleteTransfer</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Delete a transferred Software Package.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Transfer ID of the currently running request.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>Finish</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method finishes the processing for the current set of processed Software Packages. It does a cleanup of all data of the processing including the sources of the Software Packages.</L-2>
+                          </DESC>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetHistory</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Getter method to retrieve all actions that have been performed by UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>timestampGE</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Earliest timestamp (inclusive)</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>timestampLT</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Latest timestamp (exclusive)</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>history</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The history of all actions that have been performed by UCM.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/HistoryVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetId</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Get the UCM Instance Identifier.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">UCM Module Instantiation Identifier.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/UCMIdentifierType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwClusterChangeInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns a list pending changes to the set of SoftwareClusters on the adaptive platform. The returned list includes all SoftwareClusters that are to be added, updated or removed. The list of changes is extended in the course of processing Software Packages.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>swInfo</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of SoftwareClusters that are in state kAdded,kUpdating or kRemoved.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwClusterInfoVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwClusterInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns a list with information of all SoftwareClusters that are in state kPresent.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>swInfo</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of installed SoftwareClusters that are in state kPresent.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwClusterInfoVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwClusterManifestInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns the general information of a Software Cluster that are in state kPresent.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>swName</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Name of the Software Cluster that is in state kPresent.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwNameType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>swInfo</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Manifest information of Software Cluster at state kPresent.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwClusterManifestInfoType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwPackages</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns the Software Packages that available in UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>packages</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of Software Packages.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwPackageInfoVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwProcessProgress</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Get the progress (0 - 100%) of the currently processed Software Package.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The Transfer ID of the Software Package.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>progress</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The progress of the current package processing (0% - 100%). 0x00 ... 0x64, 0xFF for "No information available"</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                              <VARIATION-POINT>
+                                <BLUEPRINT-CONDITION>
+                                  <NOTE NOTE-TYPE="INSTRUCTION">
+                                    <P SI="Variation">
+                                      <L-1 L="EN">Variation of Progress OUT parameter.</L-1>
+                                    </P>
+                                  </NOTE>
+                                </BLUEPRINT-CONDITION>
+                              </VARIATION-POINT>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>ProcessSwPackage</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Process a previously transferred Software Package or a partly transferred Software Package from a stream.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The Transfer ID of the Software Package which should be processed.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/ServiceBusy</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/AuthenticationFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncompatiblePackageVersion</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidPackageManifest</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/SoftwareClusterMissing</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncompatibleDelta</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InsufficientMemory</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidChecksumDescription</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/ProcessedSoftwarePackageInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/SwclRemovalDenied</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OldVersion</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/ProcessSwPackageCancelled</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>RevertProcessedSwPackages</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Revert the changes done by processing (ProcessSwPackage) of one or several software packages.</L-2>
+                          </DESC>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/NotAbleToRevertPackages</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>Rollback</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Rollback the system to the state before the packages were processed.</L-2>
+                          </DESC>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferData</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Block-wise transfer of a Software Package to UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Transfer ID.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>data</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Data block of the Software Package.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/ByteVectorType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>blockCounter</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Block counter value of the current block.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncorrectBlock</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncorrectBlockSize</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncorrectSize</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InsufficientMemory</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/TransferFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/BlockInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/UnsupportedPackageFormat</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/AuthenticationFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidPackageManifest</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncompatiblePackageVersion</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/PackageInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/SwclRemovalDenied</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OldVersion</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferExit</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Finish the transfer of a Software Package to UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Transfer ID of the currently running request.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InsufficientData</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/AuthenticationFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/UnsupportedPackageFormat</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/PackageInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/IncompatiblePackageVersion</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InvalidPackageManifest</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/SwclRemovalDenied</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/OldVersion</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferStart</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Start the transfer of a Software Package after having received a Vehicle Package. The size of the Software Package to be transferred to UCM must be provided. UCM will generate a Transfer ID for subsequent calls to TransferData, TransferExit, ProcessSwPackage, DeleteTransfer.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>size</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Size (in bytes) of the Software Package to be transferred.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Return TransferId.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>blockSize</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Size of the blocks to be received with TransferData method.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/ucm/ApApplicationErrors/InsufficientMemory</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                      </METHODS>
+                    </SERVICE-INTERFACE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

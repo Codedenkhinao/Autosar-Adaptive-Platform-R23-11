@@ -1,0 +1,67 @@
+{
+    "actionType": "Install",
+    "activationAction": "ApplicationRestart",
+    "category": "examplePACKAGE",
+    "compressedSoftwarePackageSize": "524288",
+    "diagnosticAddress": "17473",
+    "isDeltaPackage": "false",
+    "minUCMSupportedVersion": "1.0.0_0",
+    "maxUCMSupportedVersion": "1.0.0_0",
+    "packagerID": "1347111236",
+    "shortName": "SWCL_TEST1_VENDOR_A",
+    "typeApproval": "None",
+    "ucmIdentifier": "16722",
+    "uncompressedSoftwarePackageSize": "655360",
+    "uuid": "079af322-1570-11e9-8e05-e79fcc9bd29c",
+    "files":
+    {
+        "appB_exec1":
+        {
+            "bin":
+            {
+                "app": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "etc":
+            {
+                "MANIFEST.json": "5F45E188D951CC10397A571F485C178F2F6A67B4385E8451D6B94CCEF711DE34"
+            },
+            "var":
+            {
+                "kvsdatabase.json": "37517E5F3DC66819F61F5A7BB8ACE1921282415F10551D2DEFA5C3EB0985B570"
+            }
+        },
+        "appA_exec2":
+        {
+            "bin":
+            {
+                "app": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "etc":
+            {
+                "MANIFEST.json": "5F45E188D951CC10397A571F485C178F2F6A67B4385E8451D6B94CCEF711DE34"
+            },
+            "var":
+            {
+                "kvsdatabase.json": "37517E5F3DC66819F61F5A7BB8ACE1921282415F10551D2DEFA5C3EB0985B570"
+            }
+        },
+        "appA_exec1":
+        {
+            "bin":
+            {
+                "app": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "etc":
+            {
+                "MANIFEST.json": "5F45E188D951CC10397A571F485C178F2F6A67B4385E8451D6B94CCEF711DE34"
+            },
+            "var":
+            {
+                "kvsdatabase.json": "37517E5F3DC66819F61F5A7BB8ACE1921282415F10551D2DEFA5C3EB0985B570"
+            }
+        },
+        "SWCL_MANIFEST.sig": "F3F341E841E617FB4C52769819C977AAEC17EE7BA25CB03045720991934A8EA9",
+        "SWCL_MANIFEST.json": "E4F779220C57223C2A150FD8A0CABE716B502996E9452F1F579E29DD81AD096D"
+    },
+    "packagerSignature": "-----BEGIN CERTIFICATE-----MIIBmjCCAUygAwIBAgIRAPr7RgE8TbgMu+vOKKz0yS0wBQYDK2VwMDcxFjAUBgNVBAMTDUFQRC1PRU0tU1VCQ0ExCzAJBgNVBAYTAlpaMRAwDgYDVQQKEwdBVVRPU0FSMB4XDTIzMDcwNjA0MjQyNFoXDTMzMDcwMzA0MjQyNFowNjEVMBMGA1UEAxMMQVBELVBBQ0tBR0VSMQswCQYDVQQGEwJaWjEQMA4GA1UEChMHQVVUT1NBUjAqMAUGAytlcAMhAJEk/5lggBEoxGx1RdLJgIpeFoeFK42KTFORFl+kvV33o24wbDAhBgNVHQ4EGgQYrYUvqtgr6eF9mfsm8CGljJM0xHwax1h4MA4GA1UdDwEB/wQEAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMCMGA1UdIwQcMBqAGFSRJzKZte0X/uLDNbQ3bIn51Or6CYlNcTAFBgMrZXADQQCiwcppJBEry67or/+u4DQkrCQELbdlGZ9sEbEMHCozn0sF30uciIgLKX8+EuLQiLZ/sbfQwIbtGDEQyOAVKggD-----END CERTIFICATE-----"
+}

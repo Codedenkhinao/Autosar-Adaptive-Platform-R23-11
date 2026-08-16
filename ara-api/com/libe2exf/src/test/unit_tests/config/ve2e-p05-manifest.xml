@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<End2EndEventProtectionPropsSet>
+  <End2EndEventProtectionProps>
+    
+    <dataId>1234</dataId>
+
+    <maxDeltaCounter>1</maxDeltaCounter>
+    <maxErrorStateInit>0</maxErrorStateInit>
+    <maxErrorStateInvalid>0</maxErrorStateInvalid>
+    <maxErrorStateValid>0</maxErrorStateValid>
+    <minOkStateInit>1</minOkStateInit>
+    <minOkStateInvalid>1</minOkStateInvalid>
+    <minOkStateValid>1</minOkStateValid>
+    <profileName>PROFILE_05</profileName>
+    <windowSize>1</windowSize>
+
+    <offset>0</offset>
+    
+  </End2EndEventProtectionProps>
+</End2EndEventProtectionPropsSet>
+
+

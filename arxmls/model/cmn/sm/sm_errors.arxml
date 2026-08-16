@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ara</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>sm</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ApApplicationErrors</SHORT-NAME>
+              <ELEMENTS>
+                <AP-APPLICATION-ERROR>
+                  <SHORT-NAME>NotAllowedMultipleUpdateSessions</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Request for new session was rejected as only single active (update) session is allowed</L-2>
+                  </DESC>
+                  <ERROR-CODE>9</ERROR-CODE>
+                  <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/ara/sm/ApplicationErrorDomains/StateManagementErrors</ERROR-DOMAIN-REF>
+                </AP-APPLICATION-ERROR>
+                <AP-APPLICATION-ERROR>
+                  <SHORT-NAME>PrepareFailed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Preparation step of update failed</L-2>
+                  </DESC>
+                  <ERROR-CODE>7</ERROR-CODE>
+                  <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/ara/sm/ApplicationErrorDomains/StateManagementErrors</ERROR-DOMAIN-REF>
+                </AP-APPLICATION-ERROR>
+                <AP-APPLICATION-ERROR>
+                  <SHORT-NAME>Rejected</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Requested operation was rejected due to State Managements</L-2>
+                  </DESC>
+                  <ERROR-CODE>5</ERROR-CODE>
+                  <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/ara/sm/ApplicationErrorDomains/StateManagementErrors</ERROR-DOMAIN-REF>
+                </AP-APPLICATION-ERROR>
+                <AP-APPLICATION-ERROR>
+                  <SHORT-NAME>RollbackFailed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Rollback step of update failed</L-2>
+                  </DESC>
+                  <ERROR-CODE>8</ERROR-CODE>
+                  <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/ara/sm/ApplicationErrorDomains/StateManagementErrors</ERROR-DOMAIN-REF>
+                </AP-APPLICATION-ERROR>
+                <AP-APPLICATION-ERROR>
+                  <SHORT-NAME>VerifyFailed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Verification step of update failed</L-2>
+                  </DESC>
+                  <ERROR-CODE>6</ERROR-CODE>
+                  <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/ara/sm/ApplicationErrorDomains/StateManagementErrors</ERROR-DOMAIN-REF>
+                </AP-APPLICATION-ERROR>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ApplicationErrorDomains</SHORT-NAME>
+              <ELEMENTS>
+                <AP-APPLICATION-ERROR-DOMAIN>
+                  <SHORT-NAME>StateManagementErrors</SHORT-NAME>
+                  <NAMESPACES>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>ara</SHORT-NAME>
+                      <SYMBOL>ara</SYMBOL>
+                    </SYMBOL-PROPS>
+                    <SYMBOL-PROPS>
+                      <SHORT-NAME>sm</SHORT-NAME>
+                      <SYMBOL>sm</SYMBOL>
+                    </SYMBOL-PROPS>
+                  </NAMESPACES>
+                  <VALUE>43</VALUE>
+                </AP-APPLICATION-ERROR-DOMAIN>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

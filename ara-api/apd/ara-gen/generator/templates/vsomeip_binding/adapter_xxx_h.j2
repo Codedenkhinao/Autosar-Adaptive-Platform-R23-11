@@ -1,0 +1,213 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+-#}
+{% extends "utils/header_base.j2" %}
+{% from "utils/cpp_macros.j2" import namespaces_start, namespaces_end %}
+{% block header %}{{super()}}{% endblock %}
+{% block source %}
+
+#include "ara/com/internal/vsomeip/skeleton/vsomeip_skeleton_base.h"
+#include "service_desc_{{service.standard_name}}.h"
+#include "{{service.namespacepath}}{{service.standard_name}}_skeleton.h"
+{% if service.methods %}
+
+#include <cstdlib>
+{% endif %}
+
+{{ namespaces_start(service.namespaces) -}}
+namespace {{service.standard_name}}_binding
+{
+namespace vsomeip
+{
+
+class {{service.name}}ServiceAdapter : public ::ara::com::internal::vsomeip::skeleton::ServiceImplBase
+{
+public:
+    using ServiceInterface = skeleton::{{service.name}}Skeleton;
+    using ServiceDescriptor = descriptors::internal::Service;
+
+    {{service.name}}ServiceAdapter(ServiceInterface& service,
+        ara::com::internal::vsomeip::types::InstanceId instance)
+        : ::ara::com::internal::vsomeip::skeleton::ServiceImplBase(service, instance)
+{% for field in service.all_fields %}
+        , {{field.name}}(instance)
+{% endfor %}
+{% for event in service.events %}
+        , {{event.name}}(instance)
+{% endfor %}
+{% for trigger in service.triggers %}
+        , {{trigger.name}}(instance)
+{% endfor %}
+    {
+        Connect(service);
+{% if service.methods %}
+        RegisterMethodDispatcher(ServiceDescriptor::service_id,
+            [this](const std::shared_ptr<::vsomeip::message>& msg) { DispatchMethodCall(msg); });
+{% endif %}
+        OfferService(ServiceDescriptor::service_id,
+            GetInstanceId(),
+            ServiceDescriptor::service_version_major,
+            ServiceDescriptor::service_version_minor);
+{% for event in service.events %}
+        OfferEvent(ServiceDescriptor::service_id,
+            GetInstanceId(),
+            descriptors::{{event.name}}::event_id,
+            descriptors::{{event.name}}::event_groups);
+{% endfor %}
+{% for trigger in service.triggers %}
+        OfferEvent(ServiceDescriptor::service_id,
+            GetInstanceId(),
+            descriptors::{{trigger.name}}::event_id,
+            descriptors::{{trigger.name}}::event_groups);
+{% endfor %}
+{% for field in service.all_fields %}
+{% if field.has_notifier %}
+        OfferField(ServiceDescriptor::service_id,
+            GetInstanceId(),
+            descriptors::{{field.name}}::event_id,
+            descriptors::{{field.name}}::event_groups);
+{% else %}
+        // OfferField call skipped due to notifier absence for field "{{field.name}}".
+{% endif %}
+{% endfor %}
+    }
+
+    virtual ~{{service.name}}ServiceAdapter()
+    {
+{% for event in service.events %}
+        StopOfferEvent(descriptors::{{event.name}}::service_id,
+            GetInstanceId(),
+            descriptors::{{event.name}}::event_id);
+{% endfor %}
+{% for trigger in service.triggers %}
+        StopOfferEvent(descriptors::{{trigger.name}}::service_id,
+            GetInstanceId(),
+            descriptors::{{trigger.name}}::event_id);
+{% endfor %}
+{% for field in service.all_fields %}
+{% if field.has_notifier %}
+        StopOfferField(descriptors::{{field.name}}::service_id,
+            GetInstanceId(),
+            descriptors::{{field.name}}::event_id);
+{% else %}
+        // StopOfferField call skipped due to notifier absence for field "{{field.name}}".
+{% endif %}
+{% endfor %}
+        StopOfferService(ServiceDescriptor::service_id,
+            GetInstanceId(),
+            ServiceDescriptor::service_version_major,
+            ServiceDescriptor::service_version_minor);
+{% if service.methods %}
+        UnregisterMethodDispatcher(ServiceDescriptor::service_id);
+{% endif %}
+        Disconnect(dynamic_cast<ServiceInterface&>(service_));
+    }
+{% if service.methods %}
+
+protected:
+    void DispatchMethodCall(const std::shared_ptr<::vsomeip::message>& msg)
+    {
+        ServiceInterface& service = dynamic_cast<ServiceInterface&>(service_);
+        switch (msg->get_method()) {
+{% for method in service.methods %}
+        case descriptors::{{method.name}}::method_id:
+            HandleCall(service, &ServiceInterface::{{method.name}}, msg);
+            break;
+{% endfor %}
+        default:
+            std::abort();
+            break;
+        }
+    }
+{% endif %}
+
+private:
+    void Connect(ServiceInterface& service)
+    {
+        service.AddDelegate(*this);
+{% for field in service.all_fields %}
+        service.{{field.name}}.AddDelegate({{field.name}});
+{% endfor %}
+{% for event in service.events %}
+        service.{{event.name}}.AddDelegate({{event.name}});
+{% endfor %}
+{% for trigger in service.triggers %}
+        service.{{trigger.name}}.AddDelegate({{trigger.name}});
+{% endfor %}
+    }
+
+    void Disconnect(ServiceInterface& service)
+    {
+        service.RemoveDelegate(*this);
+{% for field in service.all_fields %}
+        service.{{field.name}}.RemoveDelegate({{field.name}});
+{% endfor %}
+{% for event in service.events %}
+        service.{{event.name}}.RemoveDelegate({{event.name}});
+{% endfor %}
+{% for trigger in service.triggers %}
+        service.{{trigger.name}}.RemoveDelegate({{trigger.name}});
+{% endfor %}
+    }
+
+{% for field in service.all_fields %}
+{% if field.has_setter %}
+    ara::com::internal::vsomeip::skeleton::MutableFieldImpl<{{field.type_declaration}}, descriptors::{{field.name}}>
+        {{field.name}};
+{% else %}
+    ara::com::internal::vsomeip::skeleton::FieldImpl<{{field.type_declaration}}, descriptors::{{field.name}}>
+        {{field.name}};
+{% endif %}
+{% endfor %}
+{% for event in service.events %}
+    ara::com::internal::vsomeip::skeleton::EventImpl<{{event.type_declaration}}, descriptors::{{event.name}}>
+        {{event.name}};
+{% endfor %}
+{% for trigger in service.triggers %}
+    ara::com::internal::vsomeip::skeleton::TriggerImpl<descriptors::{{trigger.name}}>
+        {{trigger.name}};
+{% endfor %}
+};
+
+}  // namespace vsomeip
+}  // namespace {{ service.standard_name}}_binding
+{{ namespaces_end(service.namespaces) }}
+{% endblock source %}
+{% block footer %}{{super()}}{% endblock %}
+

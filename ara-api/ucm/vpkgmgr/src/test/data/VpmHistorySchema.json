@@ -1,0 +1,97 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "title": "Schema",
+    "description": "JSON schema for validating Json file",
+    "properties":
+    {
+        "campaignHistory":
+        {
+            "type": "array",
+            "properties":
+            {
+                "ucmID":
+                {
+                    "type": "string"
+                },
+                "ucmActions":
+                {
+                    "type": "array",
+                    "properties":
+                    {
+                        "ucmAction":
+                        {
+                            "type": "object",
+                            "properties":
+                            {
+                                "Time":
+                                {
+                                    "type": "integer"
+                                },
+                                "Name":
+                                {
+                                    "type": "string"
+                                },
+                                "Version":
+                                {
+                                    "type": "string"
+                                },
+                                "Action":
+                                {
+                                    "type": "string"
+                                },
+                                "Resolution":
+                                {
+                                    "type": "string"
+                                }
+                            },
+                            "required":
+                            [
+                                "Time",
+                                "Name",
+                                "Version",
+                                "Action",
+                                "Resolution"
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "campaignResult":
+        {
+            "type": "object",
+            "properties":
+            {
+                "campaignResolution":
+                {
+                    "type": "string"
+                },
+                "ucmStepErrors":
+                {
+                    "type": "array"
+                },
+                "campaignStartTime":
+                {
+                    "type": "integer"
+                },
+                "campaignResolutionTime":
+                {
+                    "type": "integer"
+                }
+            },
+            "required":
+            [
+                "campaignResolution",
+                "ucmStepErrors",
+                "campaignStartTime",
+                "campaignResolutionTime"
+            ]
+        }
+    },
+    "required":
+    [
+        "campaignHistory",
+        "campaignResult"
+    ]
+}

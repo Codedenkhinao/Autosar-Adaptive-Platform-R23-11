@@ -1,0 +1,15 @@
+@startuml
+
+StateManagement -> ExecutionManagement: SetState(Sensor.Probing)
+
+ExecutionManagement -> FaultyProbingApplication: Start()
+activate FaultyProbingApplication
+
+FaultyProbingApplication -> FaultyProbingApplication: Abort()
+destroy FaultyProbingApplication
+
+ExecutionManagement -> ExecutionManagement: CheckProcesses()
+
+ExecutionManagement --> StateManagement: :kUnexpectedTerminationOnEnter
+
+@enduml

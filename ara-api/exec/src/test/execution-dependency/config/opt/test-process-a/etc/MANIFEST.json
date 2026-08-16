@@ -1,0 +1,30 @@
+{
+    "executable":
+    {
+        "platform_application": false,
+        "timer_resolution_ns": 1000
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "MachineFG.Driving",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Driving"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "arguments":
+            [
+                "reporting"
+            ]
+        }
+    ]
+}

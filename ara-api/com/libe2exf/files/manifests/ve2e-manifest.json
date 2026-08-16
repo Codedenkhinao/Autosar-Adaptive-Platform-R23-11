@@ -1,0 +1,25 @@
+{
+    "I-SIGNALS":
+    {
+        "I-SIGNAL":
+        {
+            "ServiceId": 4660,
+            "EventId": 33003,
+            "Comment": "FreeSpaceRecognitionFrontCamera_1_FreespaceRecognitionFrontCamera",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 1234,
+            "MaxDataLength": 4096,
+            "MinDataLength": 1,
+            "MaxDeltaCounter": 1,
+            "MaxErrorStateInit": 0,
+            "MaxErrorStateValid": 0,
+            "MaxErrorStateInvalid": 0,
+            "MinOkStateInit": 1,
+            "MinOkStateValid": 1,
+            "MinOkStateInvalid": 1,
+            "Offset": 128,
+            "WindowSize": 1
+        }
+    }
+}

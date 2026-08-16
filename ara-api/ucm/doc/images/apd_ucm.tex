@@ -1,0 +1,86 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage{dirtree}
+\begin{document}
+\thispagestyle{empty}% Reset page style to 'empty'
+\dirtree{%
+.1 /.
+%.2 bin\DTcomment{base swcl A/B read-only}.
+%.2 boot\DTcomment{base swcl A/B read-only}.
+%.2 dev\DTcomment{devtmpfs}.
+%.2 etc\DTcomment{mounted to persistent storage?}.
+%.2 home.
+%.2 lib\DTcomment{base swcl A/B read-only}.
+%.2 media.
+%.2 mnt.
+%.3 persistent\DTcomment{mounted to persistent storage?}.
+%.2 opt.
+%.3 access\_manager\DTcomment{base swcl A/B read-only}.
+%.3 [...].\DTcomment{other demos, FCs, base swcl A/B read-only}.
+%.3 ara\_dlt\_daemon\DTcomment{base swcl A/B read-only}.
+%.3 ara\_dropbear\DTcomment{base swcl A/B read-only}.
+%.3 ara\_getty\DTcomment{base swcl A/B read-only}.
+%.3 ara\_syslogd\DTcomment{base swcl A/B read-only}.
+%.3 ara\_vsomeipd\DTcomment{base swcl A/B read-only}.
+%.3 crossfuncreqs\DTcomment{base swcl A/B read-only}.
+%.3 DiagnosticManager\DTcomment{base swcl A/B read-only}.
+%.3 emo-integration-test\DTcomment{base swcl A/B read-only}.
+%.3 filesys\_init\DTcomment{base swcl A/B read-only}.
+%.3 machine\_state\_manager\DTcomment{base swcl A/B read-only}.
+%.3 network\_init\DTcomment{base swcl A/B read-only}.
+%.3 package\_manager\DTcomment{base swcl A/B read-only}.
+%.3 seedkey\DTcomment{base swcl A/B read-only}.
+%.3 system\_restart\DTcomment{base swcl A/B read-only}.
+%.3 system\_shutdown\DTcomment{base swcl A/B read-only}.
+%.2 proc\DTcomment{procfs}.
+%.2 run\DTcomment{tmpfs}.
+%.2 sbin\DTcomment{base swcl A/B read-only}.
+%.2 sys\DTcomment{sysfs}.
+%.2 tmp\DTcomment{tmpfs}.
+%.2 usr\DTcomment{base swcl A/B read-only}.
+.2 var.
+.3 lib.
+.4 apd\_ucm.
+.5 PROCESSES.json -> PROCESSES\_ver42.json\DTcomment{link to active}.
+.5 PROCESSES\_ver42.json\DTcomment{process list version 42}.
+.5 PROCESSES\_ver43.json\DTcomment{process list version 43}.
+.5 swcls\DTcomment{SWCL directory}.
+.6 swcl\_parkassist\DTcomment{updated}.
+.7 1.0.0.3.\DTcomment{previous version}.
+.8 parkassist\_process1.
+.9 bin.
+.10 parkassist.
+.9 etc.
+.10 MANIFEST.json\DTcomment{manifest for process}.
+.9 var.
+.10 kvsdatabase.json\DTcomment{persistency}.
+.8 SWCL\_MANIFEST.json.
+.7 1.0.0.4.\DTcomment{updated version}.
+.8 parkassist\_process1.
+.9 bin.
+.10 parkassist.
+.9 etc.
+.10 MANIFEST.json\DTcomment{manifest for process}.
+.9 var.
+.10 kvsdatabase.json\DTcomment{persistency, hardlinked?}.
+.8 SWCL\_MANIFEST.json.
+.6 swcl\_camera\DTcomment{removed}.
+.7 1.0.4.0.
+.8 cam\_process1.
+.9 bin.
+.10 cam.
+.9 etc.
+.10 MANIFEST.json\DTcomment{manifest for process}.
+.9 var\DTcomment{persistency empty}.
+.8 SWCL\_MANIFEST.json.
+.6 swcl\_radar\DTcomment{added}.
+.7 1.0.0.0.
+.8 radar\_process1.
+.9 bin.
+.10 radar.
+.9 etc.
+.10 MANIFEST.json\DTcomment{manifest for process}.
+.9 var\DTcomment{persistency empty}.
+.8 SWCL\_MANIFEST.json.
+.5 swps\DTcomment{storage and extraction directory for SWPs}.
+}
+\end{document}

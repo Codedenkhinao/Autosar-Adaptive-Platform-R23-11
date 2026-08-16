@@ -1,0 +1,28 @@
+{
+    "category": "PLATFORM_CORE",
+    "changes": "Initial release",
+    "claimedFunctionGroup":
+    [
+        "UpdatableApplicationFG"
+    ],
+    "conflicts":
+    [
+        {
+            "operator": ">=",
+            "shortName": "SWCL_SAMPLE_VENDOR_B",
+            "version": "0.0.0-0"
+        }
+    ],
+    "depends":
+    [
+    ],
+    "license": "AUTOSAR",
+    "previousVersion": "0.0.0-0",
+    "shortName": "SWCL_BASE",
+    "uuid": "0925f048-1570-11e9-8000-4f62f9ef99ce",
+    "uri": "/sysroot/var/lib/apd_ucm/swcls",
+    "vendorID": "1447315780",
+    "typeApproval": "None",
+    "vendorSig": "MEUCIE9FQqHutJlOPhB9JUwJwgWMyp+UmzOXyEMmOvD8rdgJAiEAy7B8R7dFtK+u46GEbXjSCZr2mgZbEDMVoespmXNmGng=",
+    "version": "1.0.0-0"
+}

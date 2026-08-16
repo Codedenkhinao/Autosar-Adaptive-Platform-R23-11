@@ -1,0 +1,83 @@
+{
+    "process_name": "fusion_instance1",
+    "logtrace_process_id": "EXFU",
+    "logtrace_process_desc": "example app. fusion",
+    "logtrace_log_modes":
+    [
+        "NETWORK",
+        "CONSOLE"
+    ],
+    "logtrace_default_log_level": "VERBOSE",
+    "logtrace_file_path": "/var/redirected/fusion",
+    "executable":
+    {
+        "execution_state_reporting_behavior": "does_not_report",
+        "version": "1.0.0",
+        "platform_application": false,
+        "timer_resolution_ns": 1000,
+        "uses_logging": true
+    },
+    "function_cluster_affiliation": "SOME_CUSTOM_CLUSTER",
+    "shall_run_on":
+    [
+        {
+            "processor": "/apd/da/fusionMachine/DefaultProcessor",
+            "core": 0
+        }
+    ],
+    "number_of_restart_attempts": 337,
+    "pre_mapping": true,
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config #1",
+            "depends":
+            [
+                "ara_dlt_daemon.Running"
+            ],
+            "machine_states":
+            [
+            ],
+            "function_group_states":
+            [
+                {
+                    "function_group_name": "/apd/da/fusionFunctionGroups/Pedestrian_Protection",
+                    "function_group_state": "On"
+                }
+            ],
+            "memory_usage": 32768,
+            "resource_group": "ResourceGroup1",
+            "scheduling_policy": "SCHEDULING-POLICY-ROUND-ROBIN",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-SELF-TERMINATING",
+            "execution_error": 3,
+            "arguments":
+            [
+                "parameter",
+                "-parameter",
+                "--parameter",
+                "--parameter=value",
+                "--parameter=value with spaces",
+                "arbitrary text passed as single parameter",
+                "\"do not use quotes here unless your process is a text processor\""
+            ],
+            "environment":
+            [
+                "VSOMEIP_CONFIGURATION=/opt/fusion/etc/vsomeip.json"
+            ]
+        }
+    ],
+    "service_instance_to_port_prototype_mapping":
+    [
+        {
+            "instance_specifier": "fusionExe/fusion/fusion/radar_RPort",
+            "service_instance": "/apd/da/instance/radar_RequiredSomeipServiceInstance"
+        }
+    ],
+    "persistency_port_prototype_to_key_value_database_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_file_array_mapping":
+    [
+    ]
+}

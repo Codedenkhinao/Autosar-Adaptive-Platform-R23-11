@@ -1,0 +1,60 @@
+// --------------------------------------------------------------------------
+// |              _    _ _______     .----.      _____         _____        |
+// |         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+// |        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+// |       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+// |      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+// |     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+// |                              . _ _  .                                  |
+// --------------------------------------------------------------------------
+//
+// All Rights Reserved.
+// Any use of this source code is subject to a license agreement with the
+// AUTOSAR development cooperation.
+// More information is available at www.autosar.org.
+//
+// Disclaimer
+//
+// This work (specification and/or software implementation) and the material
+// contained in it, as released by AUTOSAR, is for the purpose of information
+// only. AUTOSAR and the companies that have contributed to it shall not be
+// liable for any use of the work.
+//
+// The material contained in this work is protected by copyright and other
+// types of intellectual property rights. The commercial exploitation of the
+// material contained in this work requires a license to such intellectual
+// property rights.
+//
+// This work may be utilized or reproduced without any modification, in any
+// form or by any means, for informational purposes only. For any other
+// purpose, no part of the work may be utilized or reproduced, in any form
+// or by any means, without permission in writing from the publisher.
+//
+// The work has been developed for automotive applications only. It has
+// neither been developed, nor tested for non-automotive applications.
+//
+// The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+// --------------------------------------------------------------------------
+
+#ifndef ARA_COM_SAMPLE_IMPL_TYPE_RADAR_FIELD_GET_REAROBJECTDISTANCE_RESULT_IDL_
+#define ARA_COM_SAMPLE_IMPL_TYPE_RADAR_FIELD_GET_REAROBJECTDISTANCE_RESULT_IDL_
+
+#include "ara/com/sample/impl_type_radar_field_get_rearobjectdistance_out.idl"
+#include "ara/com/sample/radar_common.idl"
+#include "dds/DdsDcpsInfrastructure.idl"
+#include "dds_idl/ara_core.idl"
+
+module dds_types {
+module ara {
+module com {
+module sample {
+union Radar_Field_Get_RearObjectDistance_Result switch (int32) {
+    case DDS::RETCODE_OK: ::dds_types::ara::com::sample::Radar_Field_Get_RearObjectDistance_Out result;
+    case DDS::RETCODE_ERROR: ::dds_types::ara::core::ErrorCode error;
+};
+}; // module sample
+}; // module com
+}; // module ara
+}; // module dds_types
+
+#endif  // ARA_COM_SAMPLE_IMPL_TYPE_RADAR_FIELD_GET_REAROBJECTDISTANCE_RESULT_IDL_

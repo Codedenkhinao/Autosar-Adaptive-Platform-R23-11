@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>PersistencyKeyValueDatabaseInterfaces</SHORT-NAME>
+          <ELEMENTS>
+            <PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+              <SHORT-NAME>sample_per_kvs_itf</SHORT-NAME>
+              <REDUNDANCY>NONE</REDUNDANCY>
+              <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
+            </PERSISTENCY-KEY-VALUE-STORAGE-INTERFACE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

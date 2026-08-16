@@ -1,0 +1,8 @@
+@startuml
+abstract class IntermediateModelObject
+abstract class View
+abstract class Generator
+
+View "0..*" --> "1" IntermediateModelObject
+Generator --> "0..*" View
+@enduml

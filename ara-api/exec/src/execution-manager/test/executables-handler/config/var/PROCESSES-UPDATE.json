@@ -1,0 +1,11 @@
+{
+    "key": "processes",
+    "value":
+    {
+        "string":
+        [
+            "config-executables-handler-test-update/var/AdditionalApplication"
+        ]
+    },
+    "checksum": "0123456789"
+}

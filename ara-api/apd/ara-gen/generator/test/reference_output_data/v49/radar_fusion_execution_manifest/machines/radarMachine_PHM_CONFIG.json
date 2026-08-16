@@ -1,0 +1,220 @@
+{
+    "globalSupervisions":
+    [
+        {
+            "shortName": "RadarGlobalSupervision",
+            "expiredSupervisionCyclesTolerance": 5,
+            "localSupervisions":
+            [
+                "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision"
+            ],
+            "supervisionCycle": 100
+        }
+    ],
+    "aliveSupervisions":
+    [
+        {
+            "shortName": "radarAliveSupervision",
+            "path": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision/radarAliveSupervision",
+            "checkpointName": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykInitializing",
+            "aliveReferenceCycle": 200,
+            "expectedAliveIndications": 5,
+            "minMargin": 2,
+            "maxMargin": 10
+        }
+    ],
+    "deadlineSupervisions":
+    [
+        {
+            "shortName": "radarDeadlineSupervision",
+            "path": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision/radarDeadlineSupervision",
+            "minDeadline": 25,
+            "maxDeadline": 100,
+            "checkpointTransition":
+            {
+                "sourceCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykRunningHigh",
+                "targetCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykRunningLow"
+            }
+        }
+    ],
+    "localSupervisions":
+    [
+        {
+            "shortName": "RadarLocalSupervision",
+            "failedSupervisionCyclesTolerance": 3,
+            "aliveSupervisions":
+            [
+                "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision/radarAliveSupervision"
+            ],
+            "deadlineSupervisions":
+            [
+                "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision/radarDeadlineSupervision"
+            ],
+            "logicalSupervisions":
+            [
+                "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision/radarLogicalSupervision"
+            ],
+            "transitions":
+            [
+                {
+                    "sourceCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykRunningHigh",
+                    "targetCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykRunningLow"
+                },
+                {
+                    "sourceCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykNormalMode",
+                    "targetCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykPowerDown"
+                },
+                {
+                    "sourceCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykPowerDown",
+                    "targetCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykShuttingDown"
+                }
+            ]
+        }
+    ],
+    "logicalSupervisions":
+    [
+        {
+            "shortName": "radarLogicalSupervision",
+            "path": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarLocalSupervision/radarLogicalSupervision",
+            "initialCheckpoints":
+            [
+                "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykNormalMode"
+            ],
+            "finalCheckpoints":
+            [
+                "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykShuttingDown"
+            ],
+            "transitions":
+            [
+                {
+                    "sourceCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykNormalMode",
+                    "targetCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykPowerDown"
+                },
+                {
+                    "sourceCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykPowerDown",
+                    "targetCheckpoint": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/radarSupervisedEntitykShuttingDown"
+                }
+            ]
+        }
+    ],
+    "supervisionCheckpoints":
+    [
+        {
+            "shortName": "radarSecondSupervisedEntitykStart",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSecondSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 0
+        },
+        {
+            "shortName": "radarSecondSupervisedEntitykPower",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSecondSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 1
+        },
+        {
+            "shortName": "radarSecondSupervisedEntitykStanding",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSecondSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 2
+        },
+        {
+            "shortName": "radarSecondSupervisedEntitykNearView",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSecondSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 3
+        },
+        {
+            "shortName": "radarSecondSupervisedEntitykFarView",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSecondSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 4
+        },
+        {
+            "shortName": "radarSecondSupervisedEntitykShutdown",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSecondSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 5
+        },
+        {
+            "shortName": "radarSupervisedEntitykInitializing",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 0
+        },
+        {
+            "shortName": "radarSupervisedEntitykInitialized",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 1
+        },
+        {
+            "shortName": "radarSupervisedEntitykRunningHigh",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 2
+        },
+        {
+            "shortName": "radarSupervisedEntitykRunningLow",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 3
+        },
+        {
+            "shortName": "radarSupervisedEntitykNormalMode",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 4
+        },
+        {
+            "shortName": "radarSupervisedEntitykPowerDown",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 5
+        },
+        {
+            "shortName": "radarSupervisedEntitykShuttingDown",
+            "process": "/apd/da/radarService_instance1",
+            "supervisedEntityId": "radarSupervisedEntity",
+            "prototypeId": "radarService",
+            "checkpointId": 6
+        }
+    ],
+    "healthChannelExternalStatus":
+    [
+        {
+            "shortName": "radarHealthChannel",
+            "healthChannel": "/apd/da/radarHealthChannelInterface",
+            "notifiedStatus":
+            [
+                {
+                    "id": 0,
+                    "status": "/apd/da/radarHealthChannelInterface/sensorChannelStatus"
+                },
+                {
+                    "id": 4,
+                    "status": "/apd/da/radarHealthChannelInterface/cameraChannelStatus"
+                }
+            ],
+            "process": "/apd/da/radarService_instance1"
+        }
+    ],
+    "healthChannelSupervisions":
+    [
+        {
+            "shortName": "radarHealthChannelGlobalSupervision",
+            "globalSupervision": "/apd/da/phm_contributions/RadarSupervisedEntityContribution/RadarGlobalSupervision"
+        }
+    ]
+}

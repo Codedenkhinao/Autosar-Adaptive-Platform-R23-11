@@ -1,0 +1,90 @@
+{
+    "executable":
+    {
+        "platform_application": true,
+        "timer_resolution_ns": 1000
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config-self-terminating",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Startup",
+                "Driving",
+                "Parking"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-SELF-TERMINATING",
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000001,
+                "exit_timeout_ns": 1000002
+            },
+            "arguments":
+            [
+            ]
+        },
+        {
+            "config_name_for_convenience": "Config-not-self-terminating",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Startup",
+                "Driving",
+                "Parking"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-NOT-SELF-TERMINATING",
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000001,
+                "exit_timeout_ns": 1000002
+            },
+            "arguments":
+            [
+            ]
+        },
+        {
+            "config_name_for_convenience": "Config-no-termination-behavior",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Startup",
+                "Driving",
+                "Parking"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000001,
+                "exit_timeout_ns": 1000002
+            },
+            "arguments":
+            [
+            ]
+        }
+    ]
+}

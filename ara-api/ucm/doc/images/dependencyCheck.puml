@@ -1,0 +1,19 @@
+@startuml
+start
+:Parse Dependency and Conflicts;
+  :Check DEPENDS-ON/CONFLICTS-TO tags present;
+  if (Any one tag is present?) then (yes)
+    :Parse UCM Steps(Store Transfer and Process steps);
+      :MapProcessRef();
+      :MapTransferRef();
+      :Verification();
+        if (if any one Conflicts check or Dependency check fails?) then (yes)
+          :Returns false as verification is failed;
+        else (no)
+          :Returns true as verification is successful;
+        endif
+  else (no)
+    :Return True;
+  endif
+stop
+@enduml

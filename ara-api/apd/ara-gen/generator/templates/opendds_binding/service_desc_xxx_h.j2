@@ -1,0 +1,173 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+-#}
+{% extends "utils/header_base.j2" %}
+{% from "utils/cpp_macros.j2" import namespaces_start, namespaces_end %}
+{% block header %}{{super()}}{% endblock %}
+{% block source %}
+
+#include "{{service.namespacepath}}{{service.standard_name}}_common.h"
+#include "{{service.namespacepath}}{{service.standard_name}}_commonC.h"
+
+#include "ara/com/internal/dds_idl/types.h"
+
+
+{{ namespaces_start(service.namespaces) -}}
+namespace {{service.standard_name}}_binding
+{
+namespace dds
+{
+namespace descriptors
+{
+
+namespace internal
+{
+struct Service
+{
+    static constexpr ara::com::internal::dds::types::ServiceVersionMajor kMajorVersion
+        = {{service.major_version if service.major_version != None else '1'}};
+    static constexpr ara::com::internal::dds::types::ServiceVersionMinor kMinorVersion
+        = {{service.minor_version if service.minor_version != None else '1'}};
+    static constexpr ara::com::internal::dds::types::DomainId kDomainId = {{service.domain_id}};
+    static constexpr char const* kServiceId = "{{service.deployment_id}}";
+    static constexpr char const* service_qos_profile = "{{service.qos_profile}}";
+    static constexpr uint32_t blacklisted_versions_length = {{service.blacklisted_versions|length}};
+    static constexpr ara::com::internal::dds::types::BlacklistedVersion blacklisted_versions[]{
+{% if service.blacklisted_versions %}
+{% for bl_version in service.blacklisted_versions %}
+        { {{- bl_version["major"] }}, {{ bl_version["minor"] -}} },
+{% endfor %}
+{% else %}
+        // Just a placeholder due to blacklisted versions absence.
+        // Value will never be used but required for compilation.
+        {0x0, 0x0}
+{% endif %}
+    };
+};
+}  // namespace internal
+{% for event in service.events %}
+
+struct {{event.name}} : public internal::Service
+{
+    static constexpr char const* topic_name = "{{event.topic_name}}";
+    static constexpr char const* qos_profile = {% if event.qos_profile != "" -%}
+        "{{event.qos_profile}}";
+{% else -%}
+        "{{service.qos_profile}}";
+{% endif %}
+};
+{% endfor %}
+{% for trigger in service.triggers %}
+
+struct {{trigger.name}} : public internal::Service
+{
+    static constexpr char const* topic_name = "{{trigger.topic_name}}";
+    static constexpr char const* qos_profile = {% if trigger.qos_profile != "" -%}
+        "{{trigger.qos_profile}}";
+{% else -%}
+        "{{service.qos_profile}}";
+{% endif %}
+};
+{% endfor %}
+{% for method in service.methods %}
+
+struct {{method.name}} : public internal::Service
+{
+    static constexpr char const* input_topic_name = "{{method.request_topic}}";
+    static constexpr char const* output_topic_name = "{{method.reply_topic}}";
+    static constexpr int32_t kMethodHash
+        = ::dds_types::{{"::".join(service.namespaces)}}::{{service.deployment_id}}_Method_{{method.name}}_Hash;
+    static constexpr char const* qos_profile = {% if method.qos_profile != "" -%}
+        "{{method.qos_profile}}";
+{% else -%}
+        "{{service.qos_profile}}";
+{% endif %}
+};
+{% endfor %}
+{% for field in service.all_fields %}
+{% if field.has_notifier %}
+
+struct {{field.name}}FieldEvent : public internal::Service
+{
+    static constexpr auto topic_name = "{{field.notifier_topic_name}}";
+    static constexpr auto qos_profile = {% if field.notifier_qos_profile != "" -%}
+    "{{field.notifier_qos_profile}}";
+{% else -%}
+    "{{service.qos_profile}}";
+{% endif %}
+};
+{% endif %}
+{% if field.has_getter %}
+
+/// @uptrace{SWS_CM_11144, cb95589c0af5f2ba36bee52dfa49c4c50e1c7c86}
+struct {{field.name}}FieldGetter : public internal::Service
+{
+    static constexpr char const* input_topic_name = "{{field.getter_request_topic_name}}";
+    static constexpr char const* output_topic_name = "{{field.getter_reply_topic_name}}";
+    static constexpr int32_t kMethodHash = ::dds_types::{{"::".join(service.namespaces)}}::{{service.deployment_id}}_Field_Get_{{field.name}}_Hash;
+    static constexpr char const* qos_profile = {% if field.getter_qos_profile != "" -%}
+    "{{field.getter_qos_profile}}";
+{% else -%}
+    "{{service.qos_profile}}";
+{% endif %}
+};
+{% endif %}
+{% if field.has_setter %}
+
+/// @uptrace{SWS_CM_11144, cb95589c0af5f2ba36bee52dfa49c4c50e1c7c86}
+struct {{field.name}}FieldSetter : public internal::Service
+{
+    static constexpr char const* input_topic_name = "{{field.setter_request_topic_name}}";
+    static constexpr char const* output_topic_name = "{{field.setter_reply_topic_name}}";
+    static constexpr int32_t kMethodHash = ::dds_types::{{"::".join(service.namespaces)}}::{{service.deployment_id}}_Field_Set_{{field.name}}_Hash;
+    static constexpr char const* qos_profile = {% if field.setter_qos_profile != "" -%}
+    "{{field.setter_qos_profile}}";
+{% else -%}
+    "{{service.qos_profile}}";
+{% endif %}
+};
+{% endif %}
+{% endfor %}
+
+}  // namespace descriptors
+}  // namespace dds
+}  // namespace {{service.standard_name}}_binding
+{{ namespaces_end(service.namespaces) }}
+{% endblock source %}
+{% block footer %}{{super()}}{% endblock %}

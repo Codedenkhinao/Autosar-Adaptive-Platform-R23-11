@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ApplicationErrorDomains</SHORT-NAME>
+          <ELEMENTS>
+            <AP-APPLICATION-ERROR-DOMAIN>
+              <SHORT-NAME>DiagnosticErrors</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>ara</SHORT-NAME>
+                  <SYMBOL>ara</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>diag</SHORT-NAME>
+                  <SYMBOL>diag</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <VALUE>46</VALUE>
+            </AP-APPLICATION-ERROR-DOMAIN>
+            <AP-APPLICATION-ERROR-DOMAIN>
+              <SHORT-NAME>GenericErrors</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>ara</SHORT-NAME>
+                  <SYMBOL>ara</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>com</SHORT-NAME>
+                  <SYMBOL>com</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>sample</SHORT-NAME>
+                  <SYMBOL>sample</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <VALUE>45</VALUE>
+            </AP-APPLICATION-ERROR-DOMAIN>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>ApplicationErrors</SHORT-NAME>
+          <ELEMENTS>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>Busy</SHORT-NAME>
+              <ERROR-CODE>5</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>BusyRepeatRequest</SHORT-NAME>
+              <ERROR-CODE>33</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>ConditionsNotCorrect</SHORT-NAME>
+              <ERROR-CODE>34</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>ExceedNumberOfAttempts</SHORT-NAME>
+              <ERROR-CODE>52</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>Failed</SHORT-NAME>
+              <ERROR-CODE>3</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>FailurePreventsExecutionOfRequestedAction</SHORT-NAME>
+              <ERROR-CODE>38</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>GeneralProgrammingFailure</SHORT-NAME>
+              <ERROR-CODE>114</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>GeneralReject</SHORT-NAME>
+              <ERROR-CODE>16</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>GenericFailure</SHORT-NAME>
+              <DESC>
+                <L-2 L="EN">Generic failure.</L-2>
+              </DESC>
+              <ERROR-CODE>12</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/GenericErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>IncorrectMessageLengthOrInvalidFormat</SHORT-NAME>
+              <ERROR-CODE>19</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>MemoryError</SHORT-NAME>
+              <ERROR-CODE>6</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>NoResponseFromSubnetComponent</SHORT-NAME>
+              <ERROR-CODE>37</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>RequestCorrectlyReceivedResponsePending</SHORT-NAME>
+              <ERROR-CODE>120</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>RequestOutOfRange</SHORT-NAME>
+              <ERROR-CODE>49</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>RequestSequenceError</SHORT-NAME>
+              <ERROR-CODE>36</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>RequiredTimeDelayNotExpired</SHORT-NAME>
+              <ERROR-CODE>53</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>ResponseTooLong</SHORT-NAME>
+              <ERROR-CODE>20</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>SecurityAccessDenied</SHORT-NAME>
+              <ERROR-CODE>51</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>ServiceNotSupported</SHORT-NAME>
+              <ERROR-CODE>17</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>ServiceNotSupportedInActiveSession</SHORT-NAME>
+              <ERROR-CODE>127</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>SubfunctionNotSupported</SHORT-NAME>
+              <ERROR-CODE>18</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>SubfunctionNotSupportedInActiveSession</SHORT-NAME>
+              <ERROR-CODE>126</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>TransferDataSuspended</SHORT-NAME>
+              <ERROR-CODE>113</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>UploadDownloadNotAccepted</SHORT-NAME>
+              <ERROR-CODE>112</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>WrongBlockSequenceCounter</SHORT-NAME>
+              <ERROR-CODE>115</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>WrongDTC</SHORT-NAME>
+              <ERROR-CODE>8</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+            <AP-APPLICATION-ERROR>
+              <SHORT-NAME>WrongDTCOrigin</SHORT-NAME>
+              <ERROR-CODE>9</ERROR-CODE>
+              <ERROR-DOMAIN-REF DEST="AP-APPLICATION-ERROR-DOMAIN">/maaz/ApplicationErrorDomains/DiagnosticErrors</ERROR-DOMAIN-REF>
+            </AP-APPLICATION-ERROR>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

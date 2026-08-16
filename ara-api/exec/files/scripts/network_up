@@ -1,0 +1,75 @@
+#!/bin/sh -e
+
+#  --------------------------------------------------------------------------
+#  |              _    _ _______     .----.      _____         _____        |
+#  |         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+#  |        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+#  |       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+#  |      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+#  |     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+#  |                              . _ _  .                                  |
+#  --------------------------------------------------------------------------
+#
+#  All Rights Reserved.
+#  Any use of this source code is subject to a license agreement with the
+#  AUTOSAR development cooperation.
+#  More information is available at www.autosar.org.
+#
+#  Disclaimer
+#
+#  This work (specification and/or software implementation) and the material
+#  contained in it, as released by AUTOSAR, is for the purpose of information
+#  only. AUTOSAR and the companies that have contributed to it shall not be
+#  liable for any use of the work.
+#
+#  The material contained in this work is protected by copyright and other
+#  types of intellectual property rights. The commercial exploitation of the
+#  material contained in this work requires a license to such intellectual
+#  property rights.
+#
+#  This work may be utilized or reproduced without any modification, in any
+#  form or by any means, for informational purposes only. For any other
+#  purpose, no part of the work may be utilized or reproduced, in any form
+#  or by any means, without permission in writing from the publisher.
+#
+#  The work has been developed for automotive applications only. It has
+#  neither been developed, nor tested for non-automotive applications.
+#
+#  The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+#  --------------------------------------------------------------------------
+
+# Script to set up network and network file systems.
+# Partial copy of poky/meta/recipes-core/init-ifupdown/init-ifupdown-1.0/init
+# LICENSE = "MIT"
+
+PATH="/sbin:/bin:/usr/sbin:/usr/bin"
+
+check_network_file_systems() {
+    exec 9<&0 < /proc/mounts
+    while read DEV MTPT FSTYPE REST; do
+        case $DEV in
+        /dev/nbd*|/dev/nd[a-z]*|/dev/etherd/e*)
+            echo "not deconfiguring network interfaces: network devices still mounted."
+            exit 0
+            ;;
+        esac
+        case $FSTYPE in
+        nfs|nfs4|smbfs|ncp|ncpfs|cifs|coda|ocfs2|gfs|pvfs|pvfs2|fuse.httpfs|fuse.curlftpfs)
+            echo "not deconfiguring network interfaces: network file systems still mounted."
+            exit 0
+            ;;
+        esac
+    done
+    exec 0<&9 9<&-
+}
+
+check_network_file_systems
+
+echo "Setting up interfaces... "
+ifdown -a || true
+ip address flush dev eth0 || true
+ifup -a || true
+echo "done."
+
+exit 0
+

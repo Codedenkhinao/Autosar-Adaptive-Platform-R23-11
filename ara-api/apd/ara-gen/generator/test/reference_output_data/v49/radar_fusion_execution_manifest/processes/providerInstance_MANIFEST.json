@@ -1,0 +1,26 @@
+{
+    "process_name": "providerInstance",
+    "logtrace_process_id": "",
+    "logtrace_process_desc": "",
+    "logtrace_log_modes":
+    [
+    ],
+    "logtrace_default_log_level": "",
+    "logtrace_file_path": "",
+    "executable":
+    {
+        "uses_logging": false
+    },
+    "startup_configs":
+    [
+    ],
+    "service_instance_to_port_prototype_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_key_value_database_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_file_array_mapping":
+    [
+    ]
+}

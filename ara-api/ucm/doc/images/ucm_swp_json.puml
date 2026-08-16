@@ -1,0 +1,30 @@
+@startjson
+{
+    "actionType": "Install",
+    "activationAction": "restartApplication",
+    "deltaPackageApplicableVersion": "0.0.9-1547023846",
+    "minUCMSupportedVersion": "1.0.0_0",
+    "maxUCMSupportedVersion": "1.0.0_0",
+    "packagerID": "1347111236",
+    "postVerificationReboot": "false",
+    "preActivate": "mode1",
+    "preActivationReboot": "false",
+    "shortName": "SWP_TEST1_INS",
+    "uncompressedSoftwareClusterSize": 12395621,
+    "uuid": "079af322-1570-[..]",
+    "verify": "mode2",
+    "files": {
+        "SwclSample": {
+            "bin": {
+                "SwclSample": "C32C[..]60E9"
+            },
+            "etc": {
+                "MANIFEST.json": "E3BD[..]F3AE"
+            }
+        },
+        "SWCL_MANIFEST.json": "7614[..]6F71",
+        "SWCL_MANIFEST.sig": "ECA1[..]E758"
+    },
+    "packagerSignature": "MIIB[..]ZBww="
+}
+@endjson

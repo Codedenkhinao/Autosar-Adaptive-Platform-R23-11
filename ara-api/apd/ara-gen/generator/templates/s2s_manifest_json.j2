@@ -1,0 +1,60 @@
+{% extends "utils/json_base.j2" %}
+{% block source %}
+{
+    "service_instance_to_signal_mappings": 
+    [
+{% for si2sm in process.s2s_mappings.service_instance_to_signal_mappings %}
+        {
+            "name": "{{si2sm.name}}",
+            "instance_id": "{{si2sm.instance_id}}",
+            "service_id": "{{si2sm.service_id}}",
+            "event_element_mappings": 
+            [
+{% for em in si2sm.event_element_mappings %}
+                {
+                    "event_id": "{{em.event_id}}",
+                    "signal_names":
+                    [
+{% for s in em.signal_names %}
+                        { "name": "{{s.name}}" }{{ comma(loop.last) }}
+{% endfor %}
+                    ]
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "signals": 
+    [
+{% for s in process.s2s_mappings.signals %}
+        {
+            "name": "{{s.name}}",
+            "data_type_policy": "{{s.data_type_policy}}",
+            "signal_type": "{{s.signal_type}}",
+            "signal_length": "{{s.signal_length}}"
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "signal_to_pdus": 
+    [
+{% for s2p in process.s2s_mappings.signal_to_pdus %}
+        {
+            "name": "{{s2p.name}}",
+            "pdu_length": "{{s2p.pdu_length}}",
+            "unused_bit_pattern": "{{s2p.unused_bit_pattern}}",
+            "signal_to_pdu_mappings": 
+            [
+{% for s2pm in s2p.signal_to_pdu_mappings %}
+                {
+                    "name": "{{s2pm.name}}",
+                    "packing_byte_order": "{{s2pm.packing_byte_order}}",
+                    "start_position": "{{s2pm.start_position}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ]
+}
+{% endblock %}

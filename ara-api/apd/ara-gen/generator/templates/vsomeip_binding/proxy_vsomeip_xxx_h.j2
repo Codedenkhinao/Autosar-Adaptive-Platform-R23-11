@@ -1,0 +1,144 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+#}
+{% extends "utils/header_base.j2" %}
+{% from "utils/cpp_macros.j2" import namespaces_start, namespaces_end %}
+{% block header %}{{super()}}{% endblock %}
+{% block source %}
+
+#include "service_desc_{{ service.standard_name }}.h"
+#include "{{service.namespacepath}}{{ service.standard_name }}_proxy.h"
+
+{{ namespaces_start(service.namespaces) -}}
+namespace {{ service.standard_name }}_binding
+{
+namespace vsomeip
+{
+
+class {{ service.name }}Impl
+    : public proxy::{{ service.name }}ProxyBase
+    , public ::ara::com::internal::vsomeip::proxy::ProxyImplBase
+{
+public:
+    using ProxyInterface = proxy::{{ service.name }}Proxy;
+    using ServiceDescriptor = descriptors::internal::Service;
+
+    explicit {{ service.name }}Impl(ara::com::internal::vsomeip::types::InstanceId instance)
+        : ::ara::com::internal::vsomeip::proxy::ProxyImplBase(ServiceDescriptor::service_id,
+            instance,
+            ServiceDescriptor::service_version_major,
+            ServiceDescriptor::required_minimum_minor_version)
+{% for field in service.all_fields %}
+        , {{ field.name }}(instance)
+{% endfor %}
+{% for event in service.events %}
+        , {{ event.name }}(instance)
+{% endfor %}
+{% for trigger in service.triggers %}
+        , {{ trigger.name }}(instance)
+{% endfor %}
+{% for method in service.methods %}
+        , {{ method.name }}(instance)
+{% endfor %}
+    { }
+
+    virtual ~{{ service.name }}Impl()
+    { }
+{% for field in service.all_fields %}
+
+    virtual proxy::fields::{{ field.name }}& Get{{ field.name }}() override
+    {
+        return {{ field.name }};
+    }
+{% endfor %}
+{% for event in service.events %}
+
+    virtual proxy::events::{{ event.name }}& Get{{ event.name }}() override
+    {
+        return {{ event.name }};
+    }
+{% endfor %}
+{% for trigger in service.triggers %}
+
+    virtual proxy::triggers::{{ trigger.name }}& Get{{ trigger.name }}() override
+    {
+        return {{ trigger.name }};
+    }
+{% endfor %}
+{% for method in service.methods %}
+
+    virtual {{service.absolute_namespace}}::proxy::methods::{{ method.name }}& Get{{ method.name }}() override
+    {
+        return {{ method.name }};
+    }
+{% endfor %}
+
+private:
+{% for field in service.all_fields %}
+    ara::com::internal::vsomeip::proxy::{{field.get_mutable}}FieldImpl<descriptors::{{ field.name }},
+        {{field.get_impl_type_name}}>
+        {{ field.name }};
+{% endfor %}
+{% for event in service.events %}
+    ara::com::internal::vsomeip::proxy::EventImpl<descriptors::{{event.name}},
+        {{ event.type_declaration}}>
+        {{event.name}};
+{% endfor %}
+{% for trigger in service.triggers %}
+    ara::com::internal::vsomeip::proxy::TriggerImpl<descriptors::{{trigger.name}}>
+        {{trigger.name}};
+{% endfor %}
+{% for method in service.methods %}
+{% if method.is_fire_and_forget %}
+    ara::com::internal::vsomeip::proxy::FireAndForgetMethodImpl<descriptors::{{method.name}},
+        {{service.absolute_namespace}}::proxy::methods::{{method.name}}::signature_type>
+        {{method.name}};
+{% else %}
+    ara::com::internal::vsomeip::proxy::MethodImpl<descriptors::{{method.name}},
+        {{service.absolute_namespace}}::proxy::methods::{{method.name}}::signature_type>
+        {{method.name}};
+{% endif %}
+{% endfor %}
+};
+
+}  // namespace vsomeip
+}  // namespace {{ service.standard_name }}_binding
+{{ namespaces_end(service.namespaces) }}
+{% endblock source %}
+{% block footer %}{{super()}}{% endblock %}

@@ -1,0 +1,107 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+#}
+{% extends "utils/json_base.j2" %}
+{% block source %}
+{% macro gen_mappings(mappings) %}
+{% for mapping in mappings %}
+{% set service = mapping['service'] %}
+            {
+{% if 'SomeIpServiceView' in service.__class__.__name__ %}
+                "type": "some/ip",
+                "name": "{{mapping['si_fqn']}}",
+                "service_id": {{hex_to_dec(service.service_deployment.deployment_id)}},
+                "instance_id": "{{service.instance_id}}"
+{% endif %}
+{% if 'DdsServiceView' in service.__class__.__name__ %}
+                "type": "dds",
+                "name": "{{mapping['si_fqn']}}",
+                "service_id": {{hex_to_dec(service.get_deployment_id_hash())}},
+                "instance_id": "{{service.instance_id}}",
+                "domain_id": {{service.domain_id}},
+                "qos_profile": "{{service.qos_profile}}",
+                "events":
+                [
+{% for event in service.events %}
+                    {
+                        "name": "{{event.standard_name}}",
+                        "qos_profile": "{{event.qos_profile}}",
+                        "transport_protocols":
+                        [
+{% for protocol in event.transport_protocols %}
+                            "{{protocol}}"{{ comma(loop.last) }}
+{% endfor %}
+                        ]
+                    }{{ comma(loop.last) }}
+{% endfor %}
+                ],
+                "fields":
+                [
+                ],
+                "methods":
+                [
+{% for method in service.methods %}
+                    {
+                        "name": "{{method.standard_name}}",
+                        "qos_profile": "{{method.qos_profile}}",
+                        "transport_protocols":
+                        [
+{% for protocol in method.transport_protocols %}
+                            "{{protocol}}"{{ comma(loop.last) }}
+{% endfor %}
+                        ]
+                    }{{ comma(loop.last) }}
+{% endfor %}
+                ]
+{% endif %}
+            }{{ comma(loop.last) }}
+{% endfor %}
+{% endmacro %}
+{
+    "ap_service_instances":
+    {
+        "required_ap_service_instances":
+        [
+{{gen_mappings(mappings['required'])}}        ],
+        "provided_ap_service_instances":
+        [
+{{gen_mappings(mappings['provided'])}}        ]
+    }
+}
+{% endblock %}

@@ -1,0 +1,21 @@
+{
+    "End2EndEventProtectionPropsSet":
+    {
+        "End2EndEventProtectionProps":
+        {
+            "dataId": "1234",
+            "maxDataLength": 4096,
+            "minDataLength": 5,
+            "maxDeltaCounter": "1",
+            "maxErrorStateInit": "0",
+            "maxErrorStateInvalid": "0",
+            "maxErrorStateValid": "0",
+            "minOkStateInit": "1",
+            "minOkStateInvalid": "1",
+            "minOkStateValid": "1",
+            "profileName": "PROFILE_06",
+            "windowSize": "1",
+            "offset": "0"
+        }
+    }
+}

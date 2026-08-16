@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<I-SIGNALS>
+	<I-SIGNAL>
+		<ServiceId>4660</ServiceId>
+		<EventId>33003</EventId>
+		<Comment>FreeSpaceRecognitionFrontCamera_1_FreespaceRecognitionFrontCamera</Comment>
+		<Variant>both</Variant>
+		<Profile>4</Profile>
+		<DataId>1234</DataId>
+		<MaxDataLength>4096</MaxDataLength>
+		<MinDataLength>1</MinDataLength>
+		<MaxDeltaCounter>1</MaxDeltaCounter>
+		<MaxErrorStateInit>0</MaxErrorStateInit>
+		<MaxErrorStateValid>0</MaxErrorStateValid>
+		<MaxErrorStateInvalid>0</MaxErrorStateInvalid>
+		<MinOkStateInit>1</MinOkStateInit>
+		<MinOkStateValid>1</MinOkStateValid>
+		<MinOkStateInvalid>1</MinOkStateInvalid>
+		<Offset>128</Offset>
+		<WindowSize>1</WindowSize>
+	</I-SIGNAL>
+</I-SIGNALS>

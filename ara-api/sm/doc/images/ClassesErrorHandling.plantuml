@@ -1,0 +1,15 @@
+@startuml ClassesErrorHandling
+
+class StateRequestBuffer
+class EmFacade
+
+class ErrorHandler {
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    +ErrorHandler(std::shared_ptr<StateRequestBuffer> stateRequestBuffer)
+    +void HandleUndefinedFunctionGroupState(ara::core::StringView functionGroupName)
+}
+
+ErrorHandler -- EmFacade : < notifies about undefined FG state
+StateRequestBuffer -- ErrorHandler : < sends state change request to resolve undefined state
+
+@enduml

@@ -1,0 +1,62 @@
+{
+    "default_application_timeout":
+    {
+        "exit_timeout_ns": 1000000000
+    },
+    "environment":
+    [
+        "DLT_LOG_MODE=3"
+    ],
+    "states":
+    [
+        {
+            "name": "Driving"
+        },
+        {
+            "name": "Parking"
+        },
+        {
+            "name": "Startup"
+        },
+        {
+            "name": "Restart"
+        },
+        {
+            "name": "Shutdown"
+        },
+        {
+            "name": "Verify"
+        }
+    ],
+    "function_groups":
+    [
+        {
+            "name": "CustomFG",
+            "states":
+            [
+                {
+                    "name": "Off"
+                },
+                {
+                    "name": "Running"
+                },
+                {
+                    "name": "Verify"
+                }
+            ]
+        }
+    ],
+    "resource_groups":
+    [
+        {
+            "name": "Resource Group SM",
+            "cpu_usage": 80,
+            "mem_usage": 500000000
+        },
+        {
+            "name": "ResourceGroup 1",
+            "cpu_usage": 95,
+            "mem_usage": 2000000000
+        }
+    ]
+}

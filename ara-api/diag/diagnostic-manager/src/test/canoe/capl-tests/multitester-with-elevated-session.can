@@ -1,0 +1,108 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+variables
+{
+  diagRequest AdativeDiagECU.* req1;
+  diagRequest MultiTester.* req2;
+}
+
+void _GetResponseCodeInterp(int responseCode, char out_string[])
+{
+  if (responseCode == -1)
+  {
+    strncpy(out_string, "positive response", 50);
+  }
+  else if(responseCode == 0)
+  {
+    strncpy(out_string, "no response", 50);
+  }
+  else
+  {
+    snprintf(out_string, 50, "NRC 0x%02X", responseCode);
+  }
+}
+
+
+export testfunction move_session(diagRequest* req, char id, int session, int expected_resp)
+{
+  int respCode;
+  char testerStr[50];
+  char setupStr[50];
+  char descStr[200];
+  char respInterp[50];
+  respCode = 0xFF;
+  snprintf(testerStr, elcount(testerStr), "Tester %c", id);
+  snprintf(setupStr, elcount(setupStr), "Session Control %s", testerStr);
+  snprintf(descStr, elcount(descStr), "Moving %s to session 0x%02X", testerStr, session);
+  /* ensuring first both testers are in default */
+  testStep(setupStr, descStr);
+  req.Resize(2);
+  req.SetPrimitiveByte(0, 0x10);
+  req.SetPrimitiveByte(1, session);
+  diagSendRequest(req);
+  testWaitForDiagResponse(req, 8000);
+  respCode = diagGetLastResponseCode(req);
+  _GetResponseCodeInterp(respCode, respInterp);
+  if (respCode == expected_resp)
+  {
+    char passMessage[200];
+    snprintf(passMessage, elcount(passMessage), "%s response is %s as expected", testerStr, respInterp);
+    testStepPass(passMessage);
+  }
+  else
+  {
+    char errorMessage[500];
+    char expectedRespInterp[50];
+    _GetResponseCodeInterp(expected_resp, expectedRespInterp);
+    snprintf(errorMessage, elcount(errorMessage), "%s session control request unexpected response, expected: %s but got: %s", testerStr, expectedRespInterp, respInterp);
+    testStepFail(errorMessage);
+  }
+}
+export testcase tc_multi_tester_with_one_elevated()
+{
+  move_session(req1, '1', 0x01, -1);
+  // if the previous passed then it should imply that the second tester is already in default
+  // moving tester 2 to extended session
+  move_session(req2, '2', 0x03, -1);
+  // requesting default session from tester 1, should return busyRepeatRequest
+  move_session(req1, '1', 0x01, 0x21);
+  {
+    diagRequest MultiTester.ReadDID_0001 req2_RDBI_1;
+    int respCode;
+    testStep("RDBI from Tester 2", "Requesting RDBI for DID 0x0001 from Tester 2");
+    diagSendRequest(req2_RDBI_1);
+    testWaitForDiagResponse(req2_RDBI_1, 8000);
+    respCode = diagGetLastResponseCode(req2_RDBI_1);
+    if ((respCode == -1) || (respCode == 0x31) || (respCode == 0x22))
+    {
+      char respInterp[50];
+      char passMessage[200];
+      _GetResponseCodeInterp(respCode, respInterp);
+      snprintf(passMessage, elcount(passMessage), "Tester 2 RDBI Request returned %s which is accepted", respInterp);
+      testStepPass(passMessage);
+      testStepPass();
+    }
+    else
+    {
+      char failMessage[500];
+      snprintf(failMessage, elcount(failMessage), "Tester 2 RDBI Request returned 0x%02X,"
+                                                  "expected positive response, 0x31 (ROOR), or 0x22 (CNC)", respCode);
+      testStepFail(failMessage);
+    }
+    // reset Tester 2 to default session
+    move_session(req2, '2', 0x01, -1);
+    // requesting Tester 1 extended session, this should now be honored
+    move_session(req1, '1', 0x03, -1);
+    // reset Tester 1 to default session
+    move_session(req1, '1', 0x01, -1);
+  }
+}
+void MainTest ()
+{
+  tc_multi_tester_with_one_elevated();
+}
+

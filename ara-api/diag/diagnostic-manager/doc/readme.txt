@@ -1,0 +1,2 @@
+- Subdirectory dem contains documentation of the diagnostic event manager part of the diagnostics functionality. i.e. functionality for managing Uds compliant error memory.
+- Subdirectory dcm contains documentation of the diagnostic communication manager part of the diagnostics functionality. I.e. functionality to process/dispatch Uds diagnostic services.

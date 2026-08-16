@@ -1,0 +1,24 @@
+@startuml
+start
+:Initialize PackageManager;
+fork
+  :Handle logging requests;
+fork again
+  :Handle version requests;
+fork again
+  repeat
+  if (Activation or Rollback active?) then (Yes)
+    :Wait for finish;
+    :Finalize;
+  else (No)
+  endif
+    repeat :Handle transfers;
+    :Process packages;
+    backward: Revert changes;
+    repeat while (Activate or cancel?) is (Cancel) not (Activate)
+    :Activate changes;
+  repeat while (Reboot needed) is (No) not (Yes)
+end fork
+:Reboot;
+stop
+@enduml

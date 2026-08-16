@@ -1,0 +1,38 @@
+{
+    "unicast": "192.168.7.4",
+    "netmask": "255.255.255.0",
+    "logging":
+    {
+        "level": "debug",
+        "console": "false",
+        "file":
+        {
+            "enable": "false",
+            "path": "/var/log/vsomeip.log"
+        },
+        "dlt": "false"
+    },
+    "applications":
+    [
+        {
+            "name": "fusion_instance1",
+            "id": "0x624f"
+        }
+    ],
+    "services":
+    [
+    ],
+    "routing": "routingmanagerd",
+    "service-discovery":
+    {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30491",
+        "initial_delay_min": "10",
+        "initial_delay_max": "100",
+        "repetitions_base_delay": "200",
+        "repetitions_max": "3",
+        "ttl": "10",
+        "protocol": "udp"
+    }
+}

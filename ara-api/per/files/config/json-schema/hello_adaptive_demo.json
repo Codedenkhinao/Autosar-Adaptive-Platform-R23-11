@@ -1,0 +1,252 @@
+[
+    {
+        "key": "hello-key-add-value",
+        "value":
+        {
+            "sint32": 2
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "hello-key-with-version",
+        "value":
+        {
+            "sint32": 1
+        },
+        "checksum": 25065589,
+        "version": 22
+    },
+    {
+        "key": "hello-key-value-storage",
+        "value":
+        {
+            "sint32": 12345
+        },
+        "checksum": 4010226760
+    },
+    {
+        "key": "hello-key-negative-int",
+        "value":
+        {
+            "sint32": -12345
+        },
+        "checksum": 136299689
+    },
+    {
+        "key": "hello-key-float",
+        "value":
+        {
+            "float": 1.2345670461654663
+        },
+        "checksum": 1404492491
+    },
+    {
+        "key": "hello-key-double",
+        "value":
+        {
+            "double": 1.234567
+        },
+        "checksum": 4073210460
+    },
+    {
+        "key": "hello-key-string",
+        "value":
+        {
+            "string": "hello-adaptive!"
+        },
+        "checksum": 2525760749
+    },
+    {
+        "key": "hello-key-const-char-array",
+        "value":
+        {
+            "string": "const-char-array"
+        },
+        "checksum": 2383880762
+    },
+    {
+        "key": "hello-key-negative-int64",
+        "value":
+        {
+            "sint64": -12345123412341234
+        },
+        "checksum": 1758058294
+    },
+    {
+        "key": "hello-key-int64",
+        "value":
+        {
+            "sint64": 12345123412341234
+        },
+        "checksum": 1139360607
+    },
+    {
+        "key": "hello-key-char-array",
+        "value":
+        {
+            "string": "non-const-char-array-test"
+        },
+        "checksum": 3136844329
+    },
+    {
+        "key": "hello-binary",
+        "value":
+        {
+            "binary": "010000000200000000004040000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000d20400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "checksum": 4163208746
+    },
+    {
+        "key": "uint8array",
+        "value":
+        {
+            "uint8[]":
+            [
+                2,
+                4,
+                255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "uint16array",
+        "value":
+        {
+            "uint16[]":
+            [
+                2,
+                4,
+                11255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "uint32array",
+        "value":
+        {
+            "uint32[]":
+            [
+                2,
+                4,
+                1111255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "uint64array",
+        "value":
+        {
+            "uint64[]":
+            [
+                2,
+                4,
+                1111111111255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "int8array",
+        "value":
+        {
+            "sint8[]":
+            [
+                -2,
+                4,
+                127
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "int16array",
+        "value":
+        {
+            "sint16[]":
+            [
+                -2,
+                4,
+                11255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "int32array",
+        "value":
+        {
+            "sint32[]":
+            [
+                -2,
+                4,
+                1111255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "int64array",
+        "value":
+        {
+            "sint64[]":
+            [
+                -2,
+                4,
+                1111111111255
+            ]
+        },
+        "checksum": 3612473348
+    },
+    {
+        "key": "hello-key-float-array",
+        "value":
+        {
+            "float[]":
+            [
+                1.2345,
+                2.345
+            ]
+        },
+        "checksum": 1404492491
+    },
+    {
+        "key": "hello-key-double-array",
+        "value":
+        {
+            "double[]":
+            [
+                1.234567,
+                23456.789
+            ]
+        },
+        "checksum": 4073210460
+    },
+    {
+        "key": "hello-key-string-array",
+        "value":
+        {
+            "string[]":
+            [
+                "hello-adaptive!",
+                "hello again"
+            ]
+        },
+        "checksum": 2525760749
+    },
+    {
+        "key": "hello-bool-array",
+        "value":
+        {
+            "bool[]":
+            [
+                true,
+                false,
+                true
+            ]
+        },
+        "checksum": 2525760749
+    }
+]

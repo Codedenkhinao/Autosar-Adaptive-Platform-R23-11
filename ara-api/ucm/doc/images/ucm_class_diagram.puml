@@ -1,0 +1,36 @@
+@startuml
+hide empty members
+package state {
+  class FsmManager
+  class PackageManagerState
+}
+class PackageManager
+class Main
+class PackageManagementApplication
+class AdaptiveApplication
+package Parsing {
+  class SoftwareClusterManifestParser
+  class SoftwarePackageManifestParser
+}
+package History {
+  class UcmDatabase
+}
+class PackageManagementSkeleton
+class PackageManagerImpl
+package Storage {
+  class SoftwarePackageManager
+  class FileSystemSWCLManager
+}
+Main ..> PackageManagementApplication  : instantiate
+PackageManagementApplication --|> AdaptiveApplication
+PackageManagementApplication *-- SoftwareClusterManifestParser
+PackageManagementApplication *-- SoftwarePackageManifestParser
+PackageManagementApplication *-- PackageManagementSkeleton : calls\nOfferService()
+PackageManagerImpl *-- SoftwarePackageManager
+PackageManagerImpl *-- FileSystemSWCLManager
+PackageManagerImpl *-- FsmManager
+FsmManager *-- PackageManagerState
+PackageManager *-- PackageManagerImpl
+PackageManagementSkeleton <|-- PackageManager
+FileSystemSWCLManager ..> UcmDatabase : uses
+@enduml

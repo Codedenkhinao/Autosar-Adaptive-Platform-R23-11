@@ -1,0 +1,114 @@
+#!/bin/bash
+#
+# Git pre-commit hook that checks whether any staged C++ source code has proper whitespace placement.
+
+# Setup Bash unofficial strict mode
+set -euo pipefail
+IFS=$'\n\t'
+
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+	against=HEAD
+else
+	# Initial commit: diff against an empty tree object
+	against=$(git hash-object -t tree /dev/null)
+fi
+
+# Redirect output to stderr.
+exec 1>&2
+
+# The default command name can be overridden via an environment variable.
+CMD=${CLANG_FORMAT_CMD:-clang-format}
+
+CLANG_FORMAT=$(type -P "${CMD}") || true
+if [ -z "${CLANG_FORMAT}" ]; then
+	echo "ERROR: No '${CMD}' found in PATH"
+	exit 1
+fi
+
+# Make a dummy commit, thereby saving what is currently staged.
+# If there is nothing staged, then exit with success so that git shows its standard message.
+# We want to exit early here, so that in this case no files are unnecessarily touched
+# because of the stash/unstash and commit/reset combinations we're doing below.
+git commit --no-verify -m "~~~ saved index ~~~" >/dev/null 2>&1 || exit 0
+
+# Everything else (except for untracked files) is stashed away,
+# so that it is not being considered when running the check below.
+# This command fails if there is no stash yet existing.
+oldsha=$(git rev-parse -q --verify refs/stash || true)
+STASH_NAME="pre-commit-$(date +%s)"
+git stash save -q --keep-index "${STASH_NAME}"
+newsha=$(git rev-parse -q --verify refs/stash || true)
+if [ "$oldsha" = "$newsha" ]; then
+	made_stash_entry=false
+else
+	made_stash_entry=true
+fi
+
+# Example: endswithany "$file" .cpp .cxx .h .hpp
+# Return true if the first arguments ends with any of the other arguments
+function endswithany() {
+	local f="$1"
+	shift
+
+	while [ $# -gt 0 ]; do
+		case "$f" in
+		*"$1")
+			true
+			return;;
+		*)
+			false;;
+		esac
+		shift
+	done
+	false
+}
+
+# Below we will call external programs where we cannot be sure that they will always "behave".
+# Thus, in order to ensure the consistency of our stash even when these programs terminate
+# abnormally, we're using an exit handler for restoration.
+function cleanup() {
+	# Restore the unstaged files from the stash.
+	if $made_stash_entry; then
+		git stash pop -q
+	fi
+}
+trap cleanup EXIT
+
+# Restore what has been staged; it is only this that we want to check.
+git reset --soft HEAD~1
+
+declare -A bad_files=()
+while read -r st file; do
+	# skip deleted files
+	if [ "$st" == 'D' ]; then continue; fi
+
+	if ! endswithany "$file" .cpp .h; then
+		continue
+	fi
+
+	# diff returns with failure if its output is not empty
+	delta=$(diff -u "$file" <(${CLANG_FORMAT} "$file") || true)
+	if [ -n "$delta" ]; then
+		bad_files["$file"]=1
+	fi
+done < <(git diff-index --cached --name-status $against --)
+
+if [ ${#bad_files[@]} -ne 0 ]; then
+	echo "Warning: These staged files have style violations:"
+	# It is tempting to print the output of the tools right here, but that's not easily possible,
+	# because the tools' output refers to line numbers that might be different from the ones
+	# the user can actually see (if he had been using partially staged files).
+	# Thus, we just inform the user that there are style violations, and let him check by himself.
+	for file in "${!bad_files[@]}"; do
+		echo "  $file"
+	done
+	echo "Please run clang-format on them."
+	echo
+
+	# Allow us to read user input from tty
+	exec < /dev/tty
+	read -rsp $'Press any key to continue, or Ctrl-c to abort...\n' -n1 key
+fi
+
+exit 0

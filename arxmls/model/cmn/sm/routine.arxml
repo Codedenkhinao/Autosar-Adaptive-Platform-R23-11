@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ServiceInterfaces</SHORT-NAME>
+          <ELEMENTS>
+            <SERVICE-INTERFACE>
+              <SHORT-NAME>RoutineService</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>ara</SHORT-NAME>
+                  <SYMBOL>ara</SYMBOL>
+                </SYMBOL-PROPS>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>diag</SHORT-NAME>
+                  <SYMBOL>diag</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+              <METHODS>
+                <CLIENT-SERVER-OPERATION>
+                  <SHORT-NAME>Start</SHORT-NAME>
+                  <ARGUMENTS>
+                    <ARGUMENT-DATA-PROTOTYPE>
+                      <SHORT-NAME>req_DiagnosticDataElementName</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/maaz/CppImplementationDataTypes/ByteArray</TYPE-TREF>
+                      <DIRECTION>IN</DIRECTION>
+                    </ARGUMENT-DATA-PROTOTYPE>
+                    <ARGUMENT-DATA-PROTOTYPE>
+                      <SHORT-NAME>resp_DiagnosticDataElementName</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/maaz/CppImplementationDataTypes/ByteArray</TYPE-TREF>
+                      <DIRECTION>OUT</DIRECTION>
+                    </ARGUMENT-DATA-PROTOTYPE>
+                  </ARGUMENTS>
+                  <POSSIBLE-AP-ERROR-REFS>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/SubfunctionNotSupported</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/IncorrectMessageLengthOrInvalidFormat</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/ConditionsNotCorrect</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/RequestSequenceError</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/RequestOutOfRange</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/GeneralProgrammingFailure</POSSIBLE-AP-ERROR-REF>
+                  </POSSIBLE-AP-ERROR-REFS>
+                </CLIENT-SERVER-OPERATION>
+                <CLIENT-SERVER-OPERATION>
+                  <SHORT-NAME>RequestResults</SHORT-NAME>
+                  <ARGUMENTS>
+                    <ARGUMENT-DATA-PROTOTYPE>
+                      <SHORT-NAME>req_DiagnosticDataElementName</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/maaz/CppImplementationDataTypes/ByteArray</TYPE-TREF>
+                      <DIRECTION>IN</DIRECTION>
+                    </ARGUMENT-DATA-PROTOTYPE>
+                    <ARGUMENT-DATA-PROTOTYPE>
+                      <SHORT-NAME>resp_DiagnosticDataElementName</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/maaz/CppImplementationDataTypes/ByteArray</TYPE-TREF>
+                      <DIRECTION>OUT</DIRECTION>
+                    </ARGUMENT-DATA-PROTOTYPE>
+                  </ARGUMENTS>
+                  <POSSIBLE-AP-ERROR-REFS>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/SubfunctionNotSupported</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/IncorrectMessageLengthOrInvalidFormat</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/ConditionsNotCorrect</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/RequestSequenceError</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/RequestOutOfRange</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/GeneralProgrammingFailure</POSSIBLE-AP-ERROR-REF>
+                  </POSSIBLE-AP-ERROR-REFS>
+                </CLIENT-SERVER-OPERATION>
+                <CLIENT-SERVER-OPERATION>
+                  <SHORT-NAME>Stop</SHORT-NAME>
+                  <ARGUMENTS>
+                    <ARGUMENT-DATA-PROTOTYPE>
+                      <SHORT-NAME>req_DiagnosticDataElementName</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/maaz/CppImplementationDataTypes/ByteArray</TYPE-TREF>
+                      <DIRECTION>IN</DIRECTION>
+                    </ARGUMENT-DATA-PROTOTYPE>
+                    <ARGUMENT-DATA-PROTOTYPE>
+                      <SHORT-NAME>resp_DiagnosticDataElementName</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/maaz/CppImplementationDataTypes/ByteArray</TYPE-TREF>
+                      <DIRECTION>OUT</DIRECTION>
+                    </ARGUMENT-DATA-PROTOTYPE>
+                  </ARGUMENTS>
+                  <POSSIBLE-AP-ERROR-REFS>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/SubfunctionNotSupported</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/IncorrectMessageLengthOrInvalidFormat</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/ConditionsNotCorrect</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/RequestSequenceError</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/RequestOutOfRange</POSSIBLE-AP-ERROR-REF>
+                    <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/maaz/ApplicationErrors/GeneralProgrammingFailure</POSSIBLE-AP-ERROR-REF>
+                  </POSSIBLE-AP-ERROR-REFS>
+                </CLIENT-SERVER-OPERATION>
+              </METHODS>
+            </SERVICE-INTERFACE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

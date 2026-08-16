@@ -1,0 +1,24 @@
+@startuml
+hide enum methods
+skinparam linetype ortho
+
+namespace ara{
+namespace exec {
+
+
+class ExecutionClient{
+  + ExecutionClient()
+  + ~ExecutionClient()
+  + ReportExecutionState(ExecutionState state)
+}
+
+enum ExecutionState{
+kRunning
+}
+
+ExecutionClient -> ExecutionState: <<use>>
+
+}
+}
+
+@enduml

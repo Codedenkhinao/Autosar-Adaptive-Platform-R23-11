@@ -1,0 +1,25 @@
+{
+    "I-SIGNALS":
+    {
+        "speed":
+        {
+            "ServiceId": 4660,
+            "EventId": 33000,
+            "Comment": "attribute testLinkDataElement",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 4294967295,
+            "MaxDataLength": 4096,
+            "MaxDeltaCounter": 3,
+            "MaxErrorStateInit": 2,
+            "MaxErrorStateInvalid": 2,
+            "MaxErrorStateValid": 2,
+            "MinDataLength": 0,
+            "MinOkStateInit": 3,
+            "MinOkStateInvalid": 3,
+            "MinOkStateValid": 3,
+            "Offset": 16,
+            "WindowSize": 5
+        }
+    }
+}

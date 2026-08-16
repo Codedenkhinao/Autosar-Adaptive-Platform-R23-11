@@ -1,0 +1,108 @@
+@startuml ClassesStateRequestHandling
+
+class StateManager {
+    -std::shared_ptr<DiagnosticRoutineService> diagnosticRoutine_
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    -ErrorHandler errorHandler_
+    -EmFacade emFacade_
+    -std::shared_ptr<StateRequestProcessor> stateRequestProcessor_
+    -std::shared_ptr<UpdateHandler> updateHandler_
+    -std::shared_ptr<TriggerOutService> TriggerInService_
+    -std::shared_ptr<TriggerInOutService> TriggerInOutService_
+    -std::shared_ptr<TriggerOutService> TriggerOutService_
+    -std::unique_ptr<UpdateRequestService> UpdateRequestService_
+    -ara::core::Vector<GroupsAndStates> listOfGroupsAndStates_
+    +StateManager()
+    +void Run()
+    +void Start()
+    -bool CheckInitialStateTransition()
+    -bool InitializeServiceInterfaces()
+    -void DeactivateFunctionGroupsFromCalibrationData()
+}
+
+class EmFacade {
+    -ara::exec::StateClient stateClient_
+    -static ara::core::Map<ara::core::String, ara::core::String> currentStates_
+    -ara::core::Optional<StateRequest> ongoingStateTransition_
+    -static std::mutex currentStatesMutex_
+    -std::mutex ongoingStateTransitionMutex_
+    -std::shared_ptr<TriggerInOutService> triggerInOut_
+    -std::shared_ptr<TriggerOutService> triggerOut_
+    +EmFacade()
+    +ara::core::Result<void> WaitForStartup()
+    +ara::core::Result<void> ChangeState(const StateRequest& stateRequest)
+    +ara::core::String GetState(ara::core:StringView functionGroup)
+    +void EnableTriggerOutService(std::shared_ptr<TriggerOutService> triggerOut)
+    +void EnableDiagnosticRoutineService(std::shared_ptr<DiagnosticRoutineService> routineService)
+    +ara::core::Optional<StateRequest> GetOngoingStateTransition()
+    +ara::core::Vector<ara::core::StringView> GetAllActiveFunctionGroups()
+    -void SetOngoingStateTransition(const StateRequest& transition)
+    -void SetNoCurrentStateTransition()
+}
+
+StateManager *-r- EmFacade
+
+class StateRequest << struct >>{
+    +ara::core::String functionGroup
+    +ara::core::String newState
+    +bool requestedByTriggerInOut
+    +int maxNumberOfAttempts
+}
+
+class PriorityStateRequest << struct >>{
+    +StateRequest stateRequest
+    +std::uint8_t priority
+}
+
+StateRequestBuffer *-- StateRequest
+StateRequestBuffer *-- PriorityStateRequest
+
+class StateRequestBuffer {
+    -ara::core::Vector<StateRequest> stateRequests_
+    -ara::core::Vector<PriorityStateRequest> priorityStateRequests_
+    -std::mutex stateRequestsMutex_
+    -std::mutex priorityStateRequestsMutex_
+    +StateRequestBuffer()
+    +void Insert(const StateRequest& stateRequest)
+    +ara::core::Optional<StateRequest> Extract()
+}
+
+StateManager o-d- StateRequestBuffer
+
+class StateRequestProcessor {
+    -EmFacade& emFacade_
+    -ShutdownHandler shutdownHandler_
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    -std::shared_ptr<UpdateHandler> updateHandler_
+    -ara::core::Vector<apd::sm::internal::GroupsAndStates>& listOfGroupsAndStates_
+    -RequestResultEvaluation requestResultEvaluation_
+    -bool processStateRequests_
+    -std::mutex processStateRequestsMutex_
+    +StateRequestProcessor()
+    +void ProcessStateRequest()
+    +void StopProcessingStateRequests()
+    +void RestartProcessingStateRequests()
+    -bool IsRequestDeclined(const StateRequest& stateRequest)
+}
+
+class RequestResultEvaluation {
+    -std::shared_ptr<StateRequestBuffer> requestBuffer_
+    +RequestResultEvaluation(std::shared_ptr<StateRequestBuffer> requestBuffer)
+    +Evaluate(StateRequest stateRequest, ara::core::Result<void> changeRequestResult)
+}
+
+class ShutdownHandler {
+    -EmFacade& emFacade_
+    +ShutdownHandler(EmFacade& emFacade)
+    +void Execute(const StateRequest& stateRequest)
+    -void SetAllFunctionGroupsToOff()
+}
+
+StateRequestProcessor *-d- RequestResultEvaluation
+StateRequestProcessor o-l- StateRequestBuffer
+StateRequestProcessor -u- EmFacade
+StateRequestProcessor *-- ShutdownHandler
+
+ShutdownHandler -- EmFacade
+
+@enduml

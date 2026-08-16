@@ -1,0 +1,46 @@
+@startuml
+hide empty members
+package crypto {
+class Crypto {
+    bool VerifyMessage(string,string,string)
+    bool CheckSignature(string,string,
+        std::vector<std::uint8_t>& message)
+    bool VerifyCertChain(vector<string>)
+    string GetFileHash(string);
+}
+}
+crypto -d[hidden]-> extraction
+package extraction {
+interface SoftwarePackageExtractor {
+  Cleanup(string)
+  Extract(string, string, string)
+}
+class Filesystem
+Filesystem --* LibPocoZipExtractor
+SoftwarePackageExtractor <|- LibPocoZipExtractor
+}
+package transfer {
+class TransferInstance {
+    uint64 receivedBytes
+    TransferStart(uint64)
+    TransferData(byte[], uint64)
+    TransferExit()
+}
+class SoftwarePackageData {
+    state
+    TransferStart(uint64)
+    TransferData(byte[], uint64)
+    TransferExit()
+    DeleteTransfer()
+}
+class SerialIDGenerator
+class ThreadSafeMapOfSharedPtrs {
+    AddNewItemWithId()
+}
+ThreadSafeMapOfSharedPtrs ..> SerialIDGenerator : uses
+ThreadSafeMapOfSharedPtrs "1" *-- "many" SoftwarePackageData : accessed by id
+SoftwarePackageData *-- TransferInstance
+class SoftwarePackageDataFactory
+SoftwarePackageDataFactory ..> SoftwarePackageData : creates
+}
+@enduml

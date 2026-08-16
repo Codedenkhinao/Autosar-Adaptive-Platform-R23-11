@@ -1,0 +1,25 @@
+{
+    "I-SIGNALS":
+    {
+        "I-SIGNAL":
+        {
+            "ServiceId": 4660,
+            "EventId": 33010,
+            "Comment": "broadcast alert",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 4294967295,
+            "MaxDataLength": 4096,
+            "MaxDeltaCounter": 0,
+            "MaxErrorStateInit": 0,
+            "MaxErrorStateInvalid": 0,
+            "MaxErrorStateValid": 0,
+            "MinDataLength": 0,
+            "MinOkStateInit": 1,
+            "MinOkStateInvalid": 1,
+            "MinOkStateValid": 1,
+            "Offset": 16,
+            "WindowSize": 1
+        }
+    }
+}

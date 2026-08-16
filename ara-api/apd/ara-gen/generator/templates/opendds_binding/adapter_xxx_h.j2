@@ -1,0 +1,357 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+-#}
+{% extends "utils/header_base.j2" %}
+{% from "utils/cpp_macros.j2" import namespaces_start, namespaces_end %}
+{% block header %}{{super()}}{% endblock %}
+{% block source %}
+
+#include "ara/com/internal/dds_idl/skeleton/skeleton_base.h"
+#include "service_desc_{{service.standard_name}}.h"
+#include "{{service.namespacepath}}{{service.standard_name}}_skeleton.h"
+{% for include in service.type_info_includes %}
+#include {{include}}
+{% endfor %}
+
+{{ namespaces_start(service.namespaces) -}}
+namespace {{service.standard_name}}_binding
+{
+namespace dds
+{
+
+{% for method in service.methods %}
+struct Method{{method.name}}
+{
+    using request_t = {{service.method_request_topic_type.qualified_idl_type_cpp_name}};
+    using reply_t = {{service.method_reply_topic_type.qualified_idl_type_cpp_name}};
+
+    using input_t = {{method.get_input_type(service.deployment_id, service.namespaces).qualified_idl_type_cpp_name}};
+    using output_t = {{method.get_output_type(service.deployment_id, service.namespaces).qualified_idl_type_cpp_name}};
+    using result_t = {{method.get_result_type(service.deployment_id, service.namespaces, service.common_idl_header).qualified_idl_type_cpp_name}};
+
+{% if method.get_output_args %}
+    using ara_output_t = {{service.absolute_namespace}}::{{service.name}}::{{method.name}}Output;
+    using invoker_t = std::function<ara::core::Future<ara_output_t>(request_t const&)>;
+
+    static void SetReplyData(reply_t& reply, ara::core::Result<ara_output_t> const& data)
+    {
+        result_t result;
+        if (data.HasValue()) {
+            result.result(ara::com::internal::dds::ConvertToIdl(data.Value()));
+        } else {
+            result.error(ara::com::internal::dds::ConvertToIdl(data.Error()));
+        }
+
+        reply.data.{{method.name}}(result);
+    }
+{% else %}
+    using invoker_t = std::function<ara::core::Future<void>(request_t const&)>;
+
+    static void SetReplyData(reply_t& reply, ara::core::Result<void> const& data)
+    {
+        result_t result;
+        if (data.HasValue()) {
+            result.result(output_t());
+        } else {
+            result.error(ara::com::internal::dds::ConvertToIdl(data.Error()));
+        }
+
+        reply.data.{{method.name}}(result);
+    }
+{% endif %}
+
+    template <class T>
+    static auto CreateInvoker(T& service)
+    {
+        return [&](Method{{method.name}}::request_t const& request) {
+{% if method.get_input_args %}
+            auto input = request.data.{{method.name}}();
+{% endif %}
+{% if method.is_fire_and_forget %}
+            service.{{method.name}}(
+{% else %}
+            return service.{{method.name}}(
+{% endif %}
+{% for arg in method.get_input_args %}
+                ara::com::internal::dds::ConvertFromIdl(input.{{arg.name}}){{ "," if not loop.last }}
+{% endfor %}
+            );
+{% if method.is_fire_and_forget %}
+            ara::core::Promise<void> dummy;
+            dummy.set_value();
+            return dummy.get_future();
+{% endif %}
+        };
+    }
+};
+{% endfor %}
+
+{% for field in service.all_fields %}
+{% if field.has_getter %}
+struct MethodGet{{field.name}}
+{
+    using request_t = {{service.field_request_topic_type.qualified_idl_type_cpp_name}};
+    using reply_t = {{service.field_reply_topic_type.qualified_idl_type_cpp_name}};
+
+    using input_t = {{field.get_getter_input_type(service.deployment_id, service.namespaces).qualified_idl_type_cpp_name}};
+    using output_t = {{field.get_getter_output_type(service.deployment_id, service.namespaces).qualified_idl_type_cpp_name}};
+    using result_t = {{field.get_getter_result_type(service.deployment_id, service.namespaces, service.common_idl_header).qualified_idl_type_cpp_name}};
+
+    using ara_output_t = {{field.type_view.qualified_cpp_name}};
+    using invoker_t = std::function<ara::core::Future<ara_output_t>(request_t const&)>;
+
+    static void SetReplyData(reply_t& reply, ara::core::Result<ara_output_t> const& data)
+    {
+        result_t result;
+        if (data.HasValue()) {
+            output_t output;
+            output.result_ = ara::com::internal::dds::ConvertToIdl(data.Value());
+            result.result(output);
+        } else {
+            result.error(ara::com::internal::dds::ConvertToIdl(data.Error()));
+        }
+
+        reply.data.get{{field.name}}(result);
+    }
+
+    template <typename T>
+    static auto WrapHandler(T& handler)
+    {
+        return [handler](MethodGet{{field.name}}::request_t const& request) {
+            (void)request;
+            return handler();
+        };
+    }
+};
+
+{% endif %}
+{% if field.has_setter %}
+struct MethodSet{{field.name}}
+{
+    using request_t = {{service.field_request_topic_type.qualified_idl_type_cpp_name}};
+    using reply_t = {{service.field_reply_topic_type.qualified_idl_type_cpp_name}};
+
+    using input_t = {{field.get_setter_input_type(service.deployment_id, service.namespaces).qualified_idl_type_cpp_name}};
+    using output_t = {{field.get_setter_output_type(service.deployment_id, service.namespaces).qualified_idl_type_cpp_name}};
+    using result_t = {{field.get_setter_result_type(service.deployment_id, service.namespaces, service.common_idl_header).qualified_idl_type_cpp_name}};
+
+    using ara_output_t = {{field.type_view.qualified_cpp_name}};
+    using invoker_t = std::function<ara::core::Future<ara_output_t>(request_t const&)>;
+
+    static void SetReplyData(reply_t& reply, ara::core::Result<ara_output_t> const& data)
+    {
+        result_t result;
+
+        if (data.HasValue()) {
+            output_t output;
+            output.result_ = ara::com::internal::dds::ConvertToIdl(data.Value());
+            result.result(output);
+        } else {
+            result.error(ara::com::internal::dds::ConvertToIdl(data.Error()));
+        }
+
+        reply.data.set{{field.name}}(result);
+    }
+
+    template <typename T>
+    static auto WrapHandler(T& handler)
+    {
+        return [handler](MethodSet{{field.name}}::request_t const& request) {
+            return handler(
+                ara::com::internal::dds::ConvertFromIdl(request.data.set{{field.name}}().{{field.name}}));
+        };
+    }
+};
+
+{% endif %}
+struct Field{{field.name}}
+{
+    using data_t = {{field.type_view.qualified_cpp_name}};
+{% if field.has_notifier %}
+    static constexpr bool has_notifier = true;
+    using event_descriptor_t = descriptors::{{field.name}}FieldEvent;
+{% else %}
+    static constexpr bool has_notifier = false;
+    using event_descriptor_t = ara::com::internal::dds::types::NullType;
+{% endif %}
+{% if field.has_getter %}
+    static constexpr bool has_getter = true;
+    using getter_descriptor_t = descriptors::{{field.name}}FieldGetter;
+    using getter_t = MethodGet{{field.name}};
+{% else %}
+    static constexpr bool has_getter = false;
+    using getter_descriptor_t = ara::com::internal::dds::types::NullType;
+    using getter_t = ara::com::internal::dds::types::NullType;
+{% endif %}
+{% if field.has_setter %}
+    static constexpr bool has_setter = true;
+    using setter_descriptor_t = descriptors::{{field.name}}FieldSetter;
+    using setter_t = MethodSet{{field.name}};
+{% else %}
+    static constexpr bool has_setter = false;
+    using setter_descriptor_t = ara::com::internal::dds::types::NullType;
+    using setter_t = ara::com::internal::dds::types::NullType;
+{% endif %}
+};
+
+{% endfor %}
+class {{service.name}}ServiceAdapter : public ::ara::com::internal::dds::skeleton::ServiceImpl
+{
+public:
+    using ServiceInterface = skeleton::{{service.name}}Skeleton;
+    using ServiceDescriptor = descriptors::internal::Service;
+
+    {{service.name}}ServiceAdapter(ServiceInterface& service,
+        ara::com::InstanceIdentifier instance,
+        ara::com::internal::dds::common::HandleInfo handle)
+        : ::ara::com::internal::dds::skeleton::ServiceImpl(service, ServiceDescriptor::kServiceId, instance, handle)
+{% for event in service.events %}
+        , {{event.name}}(instance)
+{% endfor %}
+{% for method in service.methods %}
+        , {{method.name}}(instance)
+{% endfor %}
+{% for field in service.all_fields %}
+        , {{field.name}}(instance)
+{% endfor %}
+{% for trigger in service.triggers %}
+        , {{trigger.name}}(instance)
+{% endfor %}
+    {
+        Connect(service);
+{% for event in service.events %}
+        OfferEvent({{event.name}});
+{% endfor %}
+{% for method in service.methods %}
+        OfferMethod({{method.name}});
+{% endfor %}
+{% for field in service.all_fields %}
+        OfferField({{field.name}});
+{% endfor %}
+{% for trigger in service.triggers %}
+        OfferEvent({{trigger.name}});
+{% endfor %}
+        OfferService(ServiceDescriptor::kServiceId,
+            instance,
+            ServiceDescriptor::kMajorVersion,
+            ServiceDescriptor::kMinorVersion);
+    }
+
+    virtual ~{{service.name}}ServiceAdapter()
+    {
+        StopOfferService();
+{% for field in service.all_fields %}
+        StopOfferField({{field.name}});
+{% endfor %}
+{% for method in service.methods %}
+        StopOfferMethod({{method.name}});
+{% endfor %}
+{% for event in service.events %}
+        StopOfferEvent({{event.name}});
+{% endfor %}
+{% for trigger in service.triggers %}
+        StopOfferEvent({{trigger.name}});
+{% endfor %}
+        Disconnect(dynamic_cast<ServiceInterface&>(service_));
+    }
+
+private:
+{% for event in service.events %}
+    ara::com::internal::dds::skeleton::EventImpl<
+        {{event.type_declaration}},
+        descriptors::{{event.name}}>
+        {{event.name}};
+{% endfor %}
+{% for method in service.methods %}
+    ara::com::internal::dds::skeleton::MethodImpl<
+        Method{{method.name}},
+        descriptors::{{method.name}}>
+        {{method.name}};
+{% endfor %}
+{% for field in service.all_fields %}
+    ara::com::internal::dds::skeleton::{{field.get_mutable}}FieldImpl<
+        Field{{field.name}}>
+        {{field.name}};
+{% endfor %}
+{% for trigger in service.triggers %}
+    ara::com::internal::dds::skeleton::TriggerImpl<
+        descriptors::{{trigger.name}}>
+        {{trigger.name}};
+{% endfor %}
+
+    void Connect(ServiceInterface& service)
+    {
+        service.AddDelegate(*this);
+{% for event in service.events %}
+        service.{{event.name}}.AddDelegate({{event.name}});
+{% endfor %}
+{% for method in service.methods %}
+        {{method.name}}.SetInvoker(Method{{method.name}}::CreateInvoker(dynamic_cast<ServiceInterface&>(service_)));
+{% endfor %}
+{% for field in service.all_fields %}
+        service.{{field.name}}.AddDelegate({{field.name}});
+{% endfor %}
+{% for trigger in service.triggers %}
+        service.{{trigger.name}}.AddDelegate({{trigger.name}});
+{% endfor %}
+    }
+
+    void Disconnect(ServiceInterface& service)
+    {
+        service.RemoveDelegate(*this);
+{% for event in service.events %}
+        service.{{event.name}}.RemoveDelegate({{event.name}});
+{% endfor %}
+{% for method in service.methods %}
+        {{method.name}}.SetInvoker(nullptr);
+{% endfor %}
+{% for field in service.all_fields %}
+        service.{{field.name}}.RemoveDelegate({{field.name}});
+{% endfor %}
+{% for trigger in service.triggers %}
+        service.{{trigger.name}}.RemoveDelegate({{trigger.name}});
+{% endfor %}
+    }
+};
+
+}  // namespace dds
+}  // namespace {{ service.standard_name}}_binding
+{{ namespaces_end(service.namespaces) }}
+{% endblock source %}
+{% block footer %}{{super()}}{% endblock %}

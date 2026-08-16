@@ -1,0 +1,68 @@
+{
+    "ap_service_instances":
+    {
+        "required_ap_service_instances":
+        [
+            {
+                "type": "dds",
+                "name": "/apd/da/instance/radar_RequiredDdsServiceInstance",
+                "service_id": 43736,
+                "instance_id": "DDS:19",
+                "domain_id": 42,
+                "qos_profile": "default",
+                "events":
+                [
+                    {
+                        "name": "brakeevent",
+                        "qos_profile": "default",
+                        "transport_protocols":
+                        [
+                            "UDP"
+                        ]
+                    },
+                    {
+                        "name": "parkingbrakeevent",
+                        "qos_profile": "",
+                        "transport_protocols":
+                        [
+                            "UDP"
+                        ]
+                    }
+                ],
+                "fields":
+                [
+                ],
+                "methods":
+                [
+                    {
+                        "name": "adjust",
+                        "qos_profile": "default",
+                        "transport_protocols":
+                        [
+                            "UDP"
+                        ]
+                    },
+                    {
+                        "name": "calibrate",
+                        "qos_profile": "default",
+                        "transport_protocols":
+                        [
+                            "UDP"
+                        ]
+                    },
+                    {
+                        "name": "fireandforget",
+                        "qos_profile": "default",
+                        "transport_protocols":
+                        [
+                            "UDP"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "provided_ap_service_instances":
+        [
+        ]
+    }
+}

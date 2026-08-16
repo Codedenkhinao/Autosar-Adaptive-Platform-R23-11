@@ -1,0 +1,29 @@
+@startuml
+activate StateManagement
+activate ExecutionManagement
+activate PlatformHealthManagement
+
+StateManagement -> ExecutionManagement: SetState(MonitoredFG.Running)
+
+ExecutionManagement -> Application: Start()
+activate Application
+activate SupervisedEntity
+
+Application -> SupervisedEntity: ReportCheckpoint()
+
+PlatformHealthManagement -> SupervisedEntity: GetGlobalSupervisionStatus()
+SupervisedEntity --> PlatformHealthManagement: :kPassed
+
+PlatformHealthManagement -> SupervisedEntity: GetGlobalSupervisionStatus()
+SupervisedEntity --> PlatformHealthManagement: :kFailed
+
+PlatformHealthManagement -> StateManagement: RecoveryHandler(ExecutionErrorEvent&, TypeOfSupervision)
+StateManagement --> PlatformHealthManagement: :NotificationReceived
+
+Application -> SupervisedEntity: ReportCheckpoint()
+
+StateManagement -> ExecutionManagement: SetState(MonitoredFG.Off)
+ExecutionManagement -> Application: Term()
+destroy Application
+
+@enduml

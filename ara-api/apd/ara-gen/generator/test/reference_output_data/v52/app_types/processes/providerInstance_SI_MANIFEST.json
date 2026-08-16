@@ -1,0 +1,17 @@
+{
+    "ap_service_instances":
+    {
+        "required_ap_service_instances":
+        [
+        ],
+        "provided_ap_service_instances":
+        [
+            {
+                "type": "some/ip",
+                "name": "/ara/gen/instance/ProviderServiceProvided",
+                "service_id": 99,
+                "instance_id": "SOME/IP:19"
+            }
+        ]
+    }
+}

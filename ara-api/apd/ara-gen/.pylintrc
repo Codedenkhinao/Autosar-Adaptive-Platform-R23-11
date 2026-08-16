@@ -1,0 +1,24 @@
+[REPORTS]
+output-format = parseable
+
+[MESSAGES CONTROL]
+# no-member because pylint complains about our dynamically-added TRACE member to logging
+disable=too-few-public-methods,no-member
+
+extension-pkg-whitelist=lxml
+
+[SIMILARITIES]
+
+# Ignore comments when computing similarities.
+ignore-comments=yes
+
+# Ignore docstrings when computing similarities.
+ignore-docstrings=yes
+
+# Ignore imports when computing similarities.
+ignore-imports=no
+
+max-line-length=120
+
+# Up to 10 parameters may be needed for __init__
+max-args=10

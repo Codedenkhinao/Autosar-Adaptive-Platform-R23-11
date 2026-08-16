@@ -1,0 +1,66 @@
+#!/bin/bash
+APD_BUILD_PATH="$(pwd)/../build"
+
+# Creates a docker container for specified machines
+if [ "$1" = "-ma1" ] || [ "$1" = "-ma2" ] || [ "$1" = "-allma" ]; then
+	bash ../internal/create_machine_sample.sh $1
+fi
+
+# For deploying ma1
+if [ "$1" = "-ma1" ] || [ "$1" = "-allma" ]; then
+	# Checks if there is an existing directory and deletes it
+	if [ -d "$APD_BUILD_PATH/ma1" ]; then
+		rm -rf $APD_BUILD_PATH/ma1
+	fi
+
+	# Makes a new directory
+	mkdir -p $APD_BUILD_PATH/ma1
+
+	# Copy from the docker image into the newly created directory
+	docker cp -q sdk_ap_ubuntu:/home/ap_machine/build/ma1/sysroot/ $APD_BUILD_PATH/ma1/
+
+	# Copy the new directory into the root folder of the ma1 docker image
+	docker cp -q $APD_BUILD_PATH/ma1/sysroot ma1:/
+fi
+
+# For deploying ma2
+if [ "$1" = "-ma2" ] || [ "$1" = "-allma" ]; then
+	if [ -d "$APD_BUILD_PATH/ma2" ]; then
+		rm -rf $APD_BUILD_PATH/ma2
+	fi
+	mkdir -p $APD_BUILD_PATH/ma2
+	docker cp -q sdk_ap_ubuntu:/home/ap_machine/build/ma2/sysroot/ $APD_BUILD_PATH/ma2/
+	docker cp -q $APD_BUILD_PATH/ma2/sysroot ma2:/
+fi
+
+# For deploying ara libs to rtu
+if [ "$1" = "-rtu" ]; then
+	echo "For deploying ara libs to rtu"
+
+	if [ -d "$APD_BUILD_PATH/../../../maaz_ap/aapf_fc/vir/" ]; then
+		rm -rf $APD_BUILD_PATH/../../../maaz_ap/aapf_fc/vir/*
+	fi
+
+	if [ "$2" = "-ma1" ] || [ "$2" = "-allma" ]; then
+		if [ -d "$APD_BUILD_PATH/ma1" ]; then
+			rm -rf $APD_BUILD_PATH/ma1
+		fi
+
+		mkdir -p $APD_BUILD_PATH/ma1
+		docker cp -q sdk_ap_ubuntu:/home/ap_machine/build/ma1/sysroot/ $APD_BUILD_PATH/ma1/
+		cp -rf $APD_BUILD_PATH/ma1 $APD_BUILD_PATH/../../../maaz_ap/aapf_fc/vir/ma1
+	fi
+	
+	if [ "$2" = "-ma2" ] || [ "$2" = "-allma" ]; then
+		if [ -d "$APD_BUILD_PATH/ma2" ]; then
+			rm -rf $APD_BUILD_PATH/ma2
+		fi
+		mkdir -p $APD_BUILD_PATH/ma2
+		docker cp -q sdk_ap_ubuntu:/home/ap_machine/build/ma2/sysroot/ $APD_BUILD_PATH/ma2/
+		cp -rf $APD_BUILD_PATH/ma2 $APD_BUILD_PATH/../../../maaz_ap/aapf_fc/vir/ma2
+	fi
+	
+fi
+
+echo -e "\033[35m### $(basename $0) finished ###\033[m"
+exit

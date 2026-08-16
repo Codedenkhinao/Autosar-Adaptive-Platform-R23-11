@@ -1,0 +1,20 @@
+@startjson
+#highlight "0" / "checksum"
+#highlight "0" / "value" / "string[]" / "3"
+#highlight "0" / "value" / "string[]" / "4"
+[
+    {
+        "key": "processes",
+        "value": {
+            "string[]": [
+                "/opt/radar/",
+                "/opt/fusion/",
+                "/opt/ucm/",
+                "/var/lib/apd_ucm/swcl_parkassist/1.0.0-4/parkassist_process1",
+                "/var/lib/apd_ucm/swcl_radar/1.0.0-0/radar_process1"
+            ]
+        },
+        "checksum": 8357487
+    }
+]
+@endjson

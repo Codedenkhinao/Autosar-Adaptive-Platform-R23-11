@@ -1,0 +1,39 @@
+@startuml
+
+UpdateAndConfigurationManagement -> StateManagement: StartUpdateSession()
+
+UpdateAndConfigurationManagement -> StateManagement: PrepareUpdateSession(UpdatableApplicationFG)
+
+StateManagement -> StateManagement: CheckForActiveUpdateSessions()
+
+StateManagement -> ExecutionManagement: SetState(UpdatableApplicationFG.Off)
+
+ExecutionManagement --> StateManagement: :kSuccess
+
+StateManagement --> UpdateAndConfigurationManagement: :kSuccess
+
+UpdateAndConfigurationManagement -> UpdateAndConfigurationManagement: doUpdate()
+
+note right
+After the update, it might be necessary
+to reboot the system. At least EM must
+reparse the Execution Manifests.
+end note
+
+UpdateAndConfigurationManagement -> StateManagement: VerifyUpdate(UpdatableApplicationFG)
+
+StateManagement -> ExecutionManagement: SetState(UpdatableApplicationFG.Verify)
+
+ExecutionManagement --> StateManagement: :kSuccess
+
+StateManagement --> UpdateAndConfigurationManagement: :kSuccess
+
+UpdateAndConfigurationManagement -> StateManagement: StopUpdateSession()
+
+StateManagement -> ExecutionManagement: SetState(UpdatableApplicationFG.Running)
+
+ExecutionManagement --> StateManagement: :kSuccess
+
+
+
+@enduml

@@ -1,0 +1,78 @@
+@startuml SequenceUpdateRequest
+
+activate UCM
+
+UCM -> UpdateRequestService++ : RequestUpdateSession()
+    UpdateRequestService -> UpdateHandler++ : IsUpdating()
+    UpdateRequestService <-- UpdateHandler--
+    UpdateRequestService -> UpdateHandler++ : IsInUpdatableState()
+        UpdateHandler -> EmFacade++ : GetOngoingStateTransition()
+        UpdateHandler <-- EmFacade--
+        UpdateHandler -> EmFacade++ : GetState(MachineFG)
+        UpdateHandler <-- EmFacade--
+    UpdateRequestService <-- UpdateHandler--
+    UpdateRequestService -> UpdateHandler++ : StartUpdate()
+        UpdateHandler -> "StateRequest\nProcessor"++ : StopProcessingStateRequests()
+        UpdateHandler <-- "StateRequest\nProcessor"--
+        UpdateHandler -> UpdateHandler : IsInUpdatableState()
+        UpdateHandler -> "StateRequest\nProcessor"++ : RestartProcessingStateRequests()
+        UpdateHandler <-- "StateRequest\nProcessor"--
+    UpdateRequestService <-- UpdateHandler--
+UCM <-- UpdateRequestService-- : ara::core::Future<void>
+
+UCM -> UpdateRequestService++ : PrepareUpdate(functionGroups)
+    UpdateRequestService -> UpdateHandler++ : IsUpdating()
+    UpdateRequestService <-- UpdateHandler--
+    UpdateRequestService -> UpdateHandler++ : PrepareUpdate(functionGroups)
+        loop functionGroups
+            UpdateHandler -> EmFacade++ : GetState(functionGroup)
+            UpdateHandler <-- EmFacade--
+            opt is not in state Off
+                UpdateHandler -> StateRequestBuffer++ : Insert(stateRequest)
+                UpdateHandler <-- StateRequestBuffer--
+            end
+        end
+
+        loop until timeout
+            loop functionGroups
+                UpdateHandler -> EmFacade++ : GetState(functionGroup)
+                UpdateHandler <-- EmFacade--
+            end
+        end
+    UpdateRequestService <-- UpdateHandler--
+UCM <-- UpdateRequestService-- : ara::core::Future<void>
+
+UCM -> UCM : Update
+
+UCM -> UpdateRequestService++ : VerifyUpdate(functionGroups)
+    UpdateRequestService -> UpdateHandler++ : IsUpdating()
+    UpdateRequestService <-- UpdateHandler--
+    UpdateRequestService -> UpdateHandler++ : VerifyUpdate(functionGroups)
+        loop functionGroups
+            UpdateHandler -> EmFacade++ : GetState(functionGroup)
+            UpdateHandler <-- EmFacade--
+            opt is not in state Verify
+                UpdateHandler -> StateRequestBuffer++ : Insert(stateRequest)
+                UpdateHandler <-- StateRequestBuffer--
+            end
+        end
+
+        loop until timeout
+            loop functionGroups
+                UpdateHandler -> EmFacade++ : GetState(functionGroup)
+                UpdateHandler <-- EmFacade--
+            end
+        end
+    UpdateRequestService <-- UpdateHandler--
+UCM <-- UpdateRequestService-- : ara::core::Future<void>
+
+UCM -> UpdateRequestService++ : StopUpdate()
+    UpdateRequestService -> UpdateHandler++ : IsUpdating()
+    UpdateRequestService <-- UpdateHandler--
+    UpdateRequestService -> UpdateHandler++ : StopUpdate()
+    UpdateRequestService <-- UpdateHandler--
+UCM <-- UpdateRequestService--
+
+participant "StateRequest\nProcessor" order 100
+
+@enduml

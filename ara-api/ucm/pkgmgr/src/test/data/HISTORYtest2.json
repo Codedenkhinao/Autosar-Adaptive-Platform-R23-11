@@ -1,0 +1,26 @@
+[
+    {
+        "Time": 1620813184093,
+        "Name": "SWCL_TEST1_VENDOR_A",
+        "Version": "0.1.0-1547190872",
+        "Action": "kInstall",
+        "Resolution": "kActivated",
+        "FailureError": 0
+    },
+    {
+        "Time": 1620813184093,
+        "Name": "SWCL_TEST1_VENDOR_A",
+        "Version": "0.2.0-1549030348",
+        "Action": "kUpdate",
+        "Resolution": "kActivated",
+        "FailureError": 0
+    },
+    {
+        "Time": 1620813184093,
+        "Name": "SWCL_TEST1_VENDOR_A",
+        "Version": "0.2.0-1549030348",
+        "Action": "kRemove",
+        "Resolution": "kActivated",
+        "FailureError": 0
+    }
+]

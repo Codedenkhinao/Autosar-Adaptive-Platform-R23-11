@@ -1,0 +1,142 @@
+@startuml
+left to right direction
+
+package "Execution Management" {
+/' Based on ProcessToMachineMappings '/
+class Machine {
+	Container[Process] processes
+}
+Machine *-- "0..*" Process
+Process --> "0..1" Executable
+
+class Process {
+	str name
+	Executable executable
+	ProcessDeployment deployment
+	set depends_on
+}
+
+
+package "EM Deployment" {
+
+class ProcessDeployment {
+	bool non_os_module_instantiation
+	Container[int] forbidden_cores 
+	Container[int] target_cores 
+	int enter_exit_timeout 
+}
+Process *-- ProcessDeployment
+}
+
+class Executable
+
+Executable *-- "0..*" Component
+
+class Component
+
+}
+
+package "Communication Management" {
+package ara::com {
+Component *-- "0..*" Service
+
+Service *-- Event
+Service *-- Method
+Service *-- Field
+
+
+package "ara::com Deployment" {
+abstract class Deployment {
+    Dict[str, object] deployment_props
+}
+
+Deployment <|-- ServiceDeployment
+
+package someip {
+Deployment <|-- someip.EventDeployment
+Deployment <|-- someip.MethodDeployment
+Deployment <|-- someip.FieldDeployment
+
+ServiceDeployment <|-- SomeIpServiceDeployment
+
+}
+
+
+package dds {
+Deployment <|-- dds.EventDeployment
+Deployment <|-- dds.MethodDeployment
+Deployment <|-- dds.FieldDeployment
+
+ServiceDeployment <|-- DdsServiceDeployment
+
+}
+
+package user_defined {
+ServiceDeployment <|-- UserDefinedServiceDeployment
+}
+
+
+Service *-- ServiceDeployment
+
+Event *-- someip.EventDeployment
+Method *-- someip.MethodDeployment
+Field *-- someip.FieldDeployment
+
+Event *-- dds.EventDeployment
+Method *-- dds.MethodDeployment
+Field *-- dds.FieldDeployment
+
+}
+}
+
+}
+
+package Parsers {
+
+abstract class Parser {
+}
+
+class DefaultParser {
+    +create_intermediate_model()
+}
+DefaultParser --> Machine
+
+class InterfaceBuilder {
+    +populate_interface(ar_interface : AUTOSARMapping, service : Service)
+}
+
+InterfaceBuilder --> Service
+
+class NetworkBindingBuilder {
+    +populate_deployment(service : Service, deployment : ServiceDeployment)
+}
+
+class SomeIpServiceDeploymentBuilder {
+    +populate_deployment(service : Service, deployment : SomeIpServiceDeployment)
+}
+
+SomeIpServiceDeploymentBuilder --> SomeIpServiceDeployment
+
+class DdsServiceDeploymentBuilder {
+    +populate_deployment(service : Service, deployment : DdsServiceDeployment)
+}
+
+DdsServiceDeploymentBuilder --> DdsServiceDeployment
+
+class UserDefinedServiceDeploymentBuilder {
+    +populate_deployment(service : Service, deployment : UserDefinedServiceDeployment)
+}
+
+UserDefinedServiceDeploymentBuilder --> UserDefinedServiceDeployment
+
+Parser <|-- DefaultParser
+DefaultParser *-- InterfaceBuilder
+DefaultParser *-- NetworkBindingBuilder
+
+NetworkBindingBuilder *-- SomeIpServiceDeploymentBuilder
+NetworkBindingBuilder *-- DdsServiceDeploymentBuilder
+NetworkBindingBuilder *-- UserDefinedServiceDeploymentBuilder
+
+}
+
+@enduml

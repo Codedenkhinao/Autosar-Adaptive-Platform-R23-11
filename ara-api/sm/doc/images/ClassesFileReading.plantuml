@@ -1,0 +1,56 @@
+@startuml ClassesFileReading
+
+class StateManager
+
+class GroupsAndStates {
+    -ara::exec::FunctionGroup group_
+    -ara::core::Vector<ara::exec::FunctionGroupState> states_
+    +GroupsAndStates(ara::exec::FunctionGroup group, ara::core::Vector<ara::exec::FunctionGroupState> states)
+    +ara::exec::FunctionGroup GetGroup()
+    +ara::core::StringView GetGroupName()
+    +ara::core::Vector<ara::exec::FunctionGroupState> GetStates()
+}
+
+StateManager o-l- GroupsAndStates
+MachineManifest o-- GroupsAndStates
+
+class MachineManifest {
+    -ara::core::Vector<GroupsAndStates> allGroupsAndStates_
+    -std::unique<apd::manifestreader::Manifest> machineManifestFile_
+    +MachineManifest(ara::core::StringView machineManifestPath)
+    +ara::core::Vector<GroupsAndStates> GetAllGroupsAndStates()
+    -CreateFunctionGroup(ara::core::StringView functionGroupName, ara::core::Vector<State> stateList)
+    -CreateFunctionGroupStates(ara::exec::FunctionGroup functionGroup, ara::core::Vector<State> states, ara::core::Vector<ara::exec::FunctionGroupState> stateVec)
+    -ExtractFunctionGroupStates()
+    -ExtractMachineStates()
+}
+
+StateManager o-- MachineManifest
+
+class State << struct >>{
+    +State()
+    +State(ara::core::String name)
+    +ara::core::String GetName()
+    +ara::core::String name_
+}
+
+MachineManifest -- State
+
+class FunctionGroup << struct >>{
+    +ara::core::String GetName()
+    +ara::core::Vector<State> GetStates()
+    +ara::core::String name_
+    +ara::core::Vector<State> states_
+}
+
+MachineManifest -- FunctionGroup
+
+class CalibrationData {
+    -ara::core::Vector<ara::core::String> deactivatedFunctionGroups_
+    +CalibrationData(const ara::core::StringView calibrationDataPath)
+    +ara::core::Vector<ara::core::String> GetDeactivatedFunctionGroups()
+}
+
+StateManager o-d- CalibrationData
+
+@enduml

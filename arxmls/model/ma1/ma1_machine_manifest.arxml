@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Machines</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma1</SHORT-NAME>
+              <ELEMENTS>
+                <MACHINE>
+                  <SHORT-NAME>ma1</SHORT-NAME>
+                  <DEFAULT-APPLICATION-TIMEOUT>
+                    <ENTER-TIMEOUT-VALUE>2.0</ENTER-TIMEOUT-VALUE>
+                    <EXIT-TIMEOUT-VALUE>2.0</EXIT-TIMEOUT-VALUE>
+                  </DEFAULT-APPLICATION-TIMEOUT>
+                  <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/maaz/MachineDesigns/ma1_design</MACHINE-DESIGN-REF>
+                  <MODULE-INSTANTIATIONS>
+                    <OS-MODULE-INSTANTIATION>
+                      <SHORT-NAME>Linux</SHORT-NAME>
+                      <RESOURCE-GROUPS>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroup1</SHORT-NAME>
+                          <CPU-USAGE>95</CPU-USAGE>
+                          <MEM-USAGE>2000000000</MEM-USAGE>
+                        </RESOURCE-GROUP>
+                        <RESOURCE-GROUP>
+                          <SHORT-NAME>ResourceGroupSM</SHORT-NAME>
+                          <CPU-USAGE>80</CPU-USAGE>
+                          <MEM-USAGE>500000000</MEM-USAGE>
+                        </RESOURCE-GROUP>
+                      </RESOURCE-GROUPS>
+                    </OS-MODULE-INSTANTIATION>
+                    <LOG-AND-TRACE-INSTANTIATION>
+                      <SHORT-NAME>log_module</SHORT-NAME>
+                      <LOG-SINK-REFS>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/console_dlt_logsink_1</LOG-SINK-REF>
+                        <LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/remote_dlt_logsink_1</LOG-SINK-REF>
+                      </LOG-SINK-REFS>
+                    </LOG-AND-TRACE-INSTANTIATION>
+                    <TIME-SYNC-MODULE-INSTANTIATION>
+                      <SHORT-NAME>tsync_module</SHORT-NAME>
+                      <TIME-BASES>
+                        <SYNCHRONIZED-TIME-BASE-CONSUMER>
+                          <SHORT-NAME>SyncConsumerTB</SHORT-NAME>
+                          <NETWORK-TIME-CONSUMER-REF DEST="GLOBAL-TIME-ETH-SLAVE">/maaz/Machines/ma1/GlobalTime/global_time_domain_1/GlobalTimeEthSlave</NETWORK-TIME-CONSUMER-REF>
+                        </SYNCHRONIZED-TIME-BASE-CONSUMER>
+                        <SYNCHRONIZED-TIME-BASE-PROVIDER>
+                          <SHORT-NAME>SyncProviderTB</SHORT-NAME>
+                          <NETWORK-TIME-PROVIDER-REF DEST="GLOBAL-TIME-ETH-MASTER">/maaz/Machines/ma1/GlobalTime/global_time_domain_1/GlobalTimeEthMaster</NETWORK-TIME-PROVIDER-REF>
+                        </SYNCHRONIZED-TIME-BASE-PROVIDER>
+                      </TIME-BASES>
+                    </TIME-SYNC-MODULE-INSTANTIATION>
+                    <UCM-SUBORDINATE-MODULE-INSTANTIATION>
+                      <SHORT-NAME>ucm_sub_module</SHORT-NAME>
+                      <IDENTIFIER>ma1UCM</IDENTIFIER>
+                    </UCM-SUBORDINATE-MODULE-INSTANTIATION>
+                  </MODULE-INSTANTIATIONS>
+                  <PROCESSORS>
+                    <PROCESSOR>
+                      <SHORT-NAME>PCores</SHORT-NAME>
+                      <CORES>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core0</SHORT-NAME>
+                          <CORE-ID>0</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core1</SHORT-NAME>
+                          <CORE-ID>1</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core2</SHORT-NAME>
+                          <CORE-ID>2</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core3</SHORT-NAME>
+                          <CORE-ID>3</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core4</SHORT-NAME>
+                          <CORE-ID>4</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core5</SHORT-NAME>
+                          <CORE-ID>5</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core6</SHORT-NAME>
+                          <CORE-ID>6</CORE-ID>
+                        </PROCESSOR-CORE>
+                        <PROCESSOR-CORE>
+                          <SHORT-NAME>Core7</SHORT-NAME>
+                          <CORE-ID>7</CORE-ID>
+                        </PROCESSOR-CORE>
+                      </CORES>
+                    </PROCESSOR>
+                  </PROCESSORS>
+                  <TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>NO-TRUSTED-PLATFORM-SUPPORT</TRUSTED-PLATFORM-EXECUTABLE-LAUNCH-BEHAVIOR>
+                </MACHINE>
+              </ELEMENTS>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Dlt</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>ara_phm_daemon_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/ara_phm_daemon</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>console_dlt_logsink_1</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                      <BUFFER-OUTPUT>true</BUFFER-OUTPUT>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                    </DLT-LOG-SINK>
+                    <DLT-CONTEXT>
+                      <SHORT-NAME>default_dlt_context_1</SHORT-NAME>
+                      <CONTEXT-DESCRIPTION>default application context</CONTEXT-DESCRIPTION>
+                      <CONTEXT-ID>DFLT</CONTEXT-ID>
+                    </DLT-CONTEXT>
+                    <DLT-ECU>
+                      <SHORT-NAME>dlt_ecu_1</SHORT-NAME>
+                      <APPLICATIONS>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>ara_phm_daemon_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>PHM Daemon</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>PHMD</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>ara_tsync_daemon_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>Time Sync Daemon</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>TSYD</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>package_manager_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>UCM Sub</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>UCM</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>routingmanagerd_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>Routing Manager Daemon</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>RMGR</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION UUID="b6a35967-9c05-4165-88aa-463c8aae7423">
+                          <SHORT-NAME>sample_adas_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. Adas</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>ADAS</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION UUID="1bdcb91a-e056-4ebc-ba05-20be196a5408">
+                          <SHORT-NAME>sample_adi_osi_adapter_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. AdiOsiAdapter</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>AOAR</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION UUID="66fce63d-1784-4c39-b917-d3ede9e6fe4b">
+                          <SHORT-NAME>sample_osi_adi_adapter_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. OsiAdiAdapter</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>OAAR</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_ota_client_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. ota</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>EXOTA</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_per_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. per</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>PERS</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_radar_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. radar</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>RADA</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION UUID="de2af590-78d5-413e-ac33-90444beb09a2">
+                          <SHORT-NAME>sample_smart_camera_sensor_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. SmartCameraSensor</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>SCS</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_supervised_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. phm</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>SPSA</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_ts_provider_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. tsync provider</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>TSYP</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_vda_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. vehicle driver interface</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>VDIF</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>sample_vsm_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>example app. vehicle state manager interface</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>VSMI</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>state_manager_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>State Manager</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>STMR</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                        <DLT-APPLICATION>
+                          <SHORT-NAME>vehicle_package_manager_dlt_app</SHORT-NAME>
+                          <APPLICATION-DESCRIPTION>UCM Master</APPLICATION-DESCRIPTION>
+                          <APPLICATION-ID>UCMM</APPLICATION-ID>
+                          <CONTEXTS>
+                            <DLT-CONTEXT-REF-CONDITIONAL>
+                              <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                            </DLT-CONTEXT-REF-CONDITIONAL>
+                          </CONTEXTS>
+                        </DLT-APPLICATION>
+                      </APPLICATIONS>
+                    </DLT-ECU>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>package_manager_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/package_manager</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>remote_dlt_logsink_1</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <LOG-CHANNEL-ID>1</LOG-CHANNEL-ID>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_adas_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_adas</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_adi_osi_adapter_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_adi_osi_adapter</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_osi_adi_adapter_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_osi_adi_adapter</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_ota_client_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_ota_client</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_per_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_per</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_radar_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_radar</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_smart_camera_sensor_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_smart_camera_sensor</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK UUID="">
+                      <SHORT-NAME>sample_supervised_app_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_supervised_app</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_vda_file_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_vda</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>sample_vsm_file_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/sample_vsm</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>state_manager_file_dlt_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/state_manager</PATH>
+                    </DLT-LOG-SINK>
+                    <DLT-LOG-SINK>
+                      <SHORT-NAME>vehicle_package_manager_file_logsink</SHORT-NAME>
+                      <CATEGORY>DLT_LOGSINK_FILE</CATEGORY>
+                      <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                      <PATH>/var/redirected/vehicle_package_manager</PATH>
+                    </DLT-LOG-SINK>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>FunctionGroupSets</SHORT-NAME>
+                  <ELEMENTS>
+                    <FUNCTION-GROUP-SET>
+                      <SHORT-NAME>ma1_fgs</SHORT-NAME>
+                      <FUNCTION-GROUPS>
+                        <MODE-DECLARATION-GROUP-PROTOTYPE>
+                          <SHORT-NAME>MachineFG</SHORT-NAME>
+                          <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/maaz/ModeDeclarationGroups/MachineState</TYPE-TREF>
+                        </MODE-DECLARATION-GROUP-PROTOTYPE>
+                        <MODE-DECLARATION-GROUP-PROTOTYPE UUID="02ad0175-2cb1-426d-9be5-f671f33cd29d">
+                          <SHORT-NAME>SupervisedFG</SHORT-NAME>
+                          <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/maaz/ModeDeclarationGroups/SupervisedFG</TYPE-TREF>
+                        </MODE-DECLARATION-GROUP-PROTOTYPE>
+                        <MODE-DECLARATION-GROUP-PROTOTYPE>
+                          <SHORT-NAME>UpdatableApplicationFG</SHORT-NAME>
+                          <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/maaz/ModeDeclarationGroups/UpdatableApplicationFG</TYPE-TREF>
+                        </MODE-DECLARATION-GROUP-PROTOTYPE>
+                      </FUNCTION-GROUPS>
+                    </FUNCTION-GROUP-SET>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE UUID="dbb1c70b-361f-4bfc-a382-3b1c5eb50661">
+                  <SHORT-NAME>GlobalTime</SHORT-NAME>
+                  <ELEMENTS>
+                    <GLOBAL-TIME-DOMAIN>
+                      <SHORT-NAME>global_time_domain_1</SHORT-NAME>
+                      <CATEGORY>SYNCHRONIZED</CATEGORY>
+                      <DOMAIN-ID>1</DOMAIN-ID>
+                      <GLOBAL-TIME-DOMAIN-PROPERTYS>
+                        <ETH-GLOBAL-TIME-DOMAIN-PROPS>
+                          <MANAGED-COUPLING-PORTS>
+                            <ETH-GLOBAL-TIME-MANAGED-COUPLING-PORT>
+                              <GLOBAL-TIME-TX-PERIOD>1.2</GLOBAL-TIME-TX-PERIOD>
+                            </ETH-GLOBAL-TIME-MANAGED-COUPLING-PORT>
+                          </MANAGED-COUPLING-PORTS>
+                        </ETH-GLOBAL-TIME-DOMAIN-PROPS>
+                      </GLOBAL-TIME-DOMAIN-PROPERTYS>
+                      <GLOBAL-TIME-MASTERS>
+                        <GLOBAL-TIME-ETH-MASTER UUID="eb37323f-6648-47a9-8ad7-e7205ea4467b">
+                          <SHORT-NAME>GlobalTimeEthMaster</SHORT-NAME>
+                          <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/maaz/MachineDesigns/ma1_design/ma1_connector</COMMUNICATION-CONNECTOR-REF>
+                          <IS-SYSTEM-WIDE-GLOBAL-TIME-MASTER>true</IS-SYSTEM-WIDE-GLOBAL-TIME-MASTER>
+                          <SYNC-PERIOD>2.0</SYNC-PERIOD>
+                        </GLOBAL-TIME-ETH-MASTER>
+                      </GLOBAL-TIME-MASTERS>
+                      <SLAVES>
+                        <GLOBAL-TIME-ETH-SLAVE>
+                          <SHORT-NAME>GlobalTimeEthSlave</SHORT-NAME>
+                          <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/maaz/MachineDesigns/ma1_design/ma1_connector</COMMUNICATION-CONNECTOR-REF>
+                        </GLOBAL-TIME-ETH-SLAVE>
+                      </SLAVES>
+                    </GLOBAL-TIME-DOMAIN>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>P2MMS</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>app_to_machine_1_mapping_set</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="c58bf76d-2d36-49f3-979d-31bdf1fd20ea">
+                          <SHORT-NAME>sample_adas_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_adas</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="461c0045-9b2a-4ac0-8395-2660fb83d8d5">
+                          <SHORT-NAME>sample_adi_osi_adapter_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_adi_osi_adapter</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="77c633aa-f283-4481-babc-221acb22df28">
+                          <SHORT-NAME>sample_osi_adi_adapter_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_osi_adi_adapter</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="bf623d2a-21c1-476b-a168-85c00598436d">
+                          <SHORT-NAME>sample_ota_client_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_ota_client</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="c22f4420-6b8f-4ccf-811a-3ad886ce6192">
+                          <SHORT-NAME>sample_per_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_per</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING>
+                          <SHORT-NAME>sample_radar_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_radar</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="fa17dfb2-10a7-4423-896d-bdb11f75fc0d">
+                          <SHORT-NAME>sample_smart_camera_sensor</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_smart_camera_sensor</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="f5971c1f-b857-40c8-94f4-93478ebddad6">
+                          <SHORT-NAME>sample_supervised_app_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_supervised_app</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="eb7110bd-df39-470d-b557-7d1aab78d758">
+                          <SHORT-NAME>sample_ts_provider_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_ts_provider</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="02d56deb-d07b-4014-ae35-828e60c9fece">
+                          <SHORT-NAME>sample_vda_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_vda</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="c2cac29e-ee31-4727-83b4-3dd14c1dc3c6">
+                          <SHORT-NAME>sample_vsm_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_vsm</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    <PROCESS-TO-MACHINE-MAPPING-SET>
+                      <SHORT-NAME>maaz_to_machine_1_mapping_set</SHORT-NAME>
+                      <PROCESS-TO-MACHINE-MAPPINGS>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="d026965e-7278-4490-8a27-3dd3f02cbaea">
+                          <SHORT-NAME>ara_phm_daemon_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/ara_phm_daemon</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core0</SHALL-RUN-ON-REF>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core1</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="6b3f1e5c-f9d4-4938-81fe-935fc1548473">
+                          <SHORT-NAME>routingmanagerd_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/routingmanagerd</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core0</SHALL-RUN-ON-REF>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core1</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="a21982a3-ea47-4046-85c3-3e67f56de024">
+                          <SHORT-NAME>sm_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/state_manager</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core0</SHALL-RUN-ON-REF>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core1</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="6b19cfe3-b4b9-40aa-835f-de9398834f1f">
+                          <SHORT-NAME>smtool_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/smtool</PROCESS-REF>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="4d9dd23f-64df-4cea-8733-bc15880d6c60">
+                          <SHORT-NAME>tsync_daemon_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <NON-OS-MODULE-INSTANTIATION-REF DEST="TIME-SYNC-MODULE-INSTANTIATION">/maaz/Machines/ma1/ma1/tsync_module</NON-OS-MODULE-INSTANTIATION-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/ara_tsync_daemon</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core0</SHALL-RUN-ON-REF>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core1</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="0cc9e289-3c10-464c-bb29-6da577be2403">
+                          <SHORT-NAME>ucm_master_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/vehicle_package_manager</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core0</SHALL-RUN-ON-REF>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core1</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                        <PROCESS-TO-MACHINE-MAPPING UUID="8bc8f0dd-5ac7-471f-b50f-b87fa2ea68f7">
+                          <SHORT-NAME>ucm_sub_to_machine</SHORT-NAME>
+                          <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                          <NON-OS-MODULE-INSTANTIATION-REF DEST="UCM-SUBORDINATE-MODULE-INSTANTIATION">/maaz/Machines/ma1/ma1/ucm_sub_module</NON-OS-MODULE-INSTANTIATION-REF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                          <SHALL-RUN-ON-REFS>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core0</SHALL-RUN-ON-REF>
+                            <SHALL-RUN-ON-REF DEST="PROCESSOR-CORE">/maaz/Machines/ma1/ma1/PCores/Core1</SHALL-RUN-ON-REF>
+                          </SHALL-RUN-ON-REFS>
+                        </PROCESS-TO-MACHINE-MAPPING>
+                      </PROCESS-TO-MACHINE-MAPPINGS>
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>SoftwareClusters</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOFTWARE-CLUSTER>
+                      <SHORT-NAME>SWCL_PLATFORM_CORE</SHORT-NAME>
+                      <CATEGORY>PLATFORM_CORE</CATEGORY>
+                      <CLAIMED-FUNCTION-GROUP-REFS>
+                        <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
+                        <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/UpdatableApplicationFG</CLAIMED-FUNCTION-GROUP-REF>
+                      </CLAIMED-FUNCTION-GROUP-REFS>
+                      <CONTAINED-PROCESS-REFS>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/ara_phm_daemon</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/ara_tsync_daemon</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/routingmanagerd</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_ota_client</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_per</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_ts_provider</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_vda</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_vsm</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/smtool</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/state_manager</CONTAINED-PROCESS-REF>
+                        <CONTAINED-PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/vehicle_package_manager</CONTAINED-PROCESS-REF>
+                      </CONTAINED-PROCESS-REFS>
+                      <INSTALLATION-BEHAVIOR>CANNOT-BE-REMOVED</INSTALLATION-BEHAVIOR>
+                      <MODULE-INSTANTIATION-REFS>
+                        <MODULE-INSTANTIATION-REF DEST="OS-MODULE-INSTANTIATION">/maaz/Machines/ma1/ma1/Linux</MODULE-INSTANTIATION-REF>
+                      </MODULE-INSTANTIATION-REFS>
+                      <VENDOR-ID>1</VENDOR-ID>
+                      <VERSION>1.0.0</VERSION>
+                    </SOFTWARE-CLUSTER>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

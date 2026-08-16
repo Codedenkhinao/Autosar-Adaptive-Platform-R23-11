@@ -1,0 +1,126 @@
+{
+    "unicast": "127.0.0.1",
+    "logging":
+    {
+        "level": "debug",
+        "console": "true",
+        "file":
+        {
+            "enable": "false",
+            "path": "/var/log/vsomeip.log"
+        },
+        "dlt": "false"
+    },
+    "applications":
+    [
+        {
+            "name": "sensor-publisher",
+            "id": "0x1277"
+        },
+        {
+            "name": "sensor-subscriber",
+            "id": "0x1343"
+        },
+        {
+            "name": "sensor-subscriber2",
+            "id": "0x1344"
+        }
+    ],
+    "servicegroups":
+    [
+        {
+            "name": "default",
+            "delays":
+            {
+                "initial":
+                {
+                    "minimum": "10",
+                    "maximum": "100"
+                },
+                "repetition-base": "200",
+                "repetition-max": "3",
+                "cyclic-offer": "2000",
+                "cyclic-request": "2001"
+            },
+            "services":
+            [
+                {
+                    "service": "0x1234",
+                    "instance": "0x5678",
+                    "reliable":
+                    {
+                        "port": "30509",
+                        "enable-magic-cookies": "false"
+                    },
+                    "unreliable": "31000",
+                    "events":
+                    [
+                        {
+                            "event": "0x80E8",
+                            "is_field": "true",
+                            "is_reliable": "true",
+                            "update-cycle": 0
+                        },
+                        {
+                            "event": "0x80E9",
+                            "is_field": "true",
+                            "is_reliable": "true",
+                            "update-cycle": 0
+                        },
+                        {
+                            "event": "0x80EA",
+                            "is_field": "true",
+                            "is_reliable": "true",
+                            "update-cycle": 0
+                        },
+                        {
+                            "event": "0x80EB",
+                            "is_field": "true",
+                            "is_reliable": "true",
+                            "update-cycle": 0
+                        }
+                    ],
+                    "eventgroups":
+                    [
+                        {
+                            "eventgroup": "0x80E8",
+                            "events":
+                            [
+                                "0x80E8"
+                            ]
+                        },
+                        {
+                            "eventgroup": "0x80E9",
+                            "events":
+                            [
+                                "0x80E9"
+                            ]
+                        },
+                        {
+                            "eventgroup": "0x80EA",
+                            "events":
+                            [
+                                "0x80EA"
+                            ]
+                        },
+                        {
+                            "eventgroup": "0x80EB",
+                            "events":
+                            [
+                                "0x80EB"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "routing": "sensor-publisher",
+    "service-discovery":
+    {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30490",
+        "protocol": "udp"
+    }
+}

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Machines</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma1</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>AdaptiveApplicationSwComponentTypes</SHORT-NAME>
+                  <ELEMENTS>
+                    <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                      <SHORT-NAME>ara_phm_daemon</SHORT-NAME>
+                    </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltApplicationToProcessMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>ara_phm_daemon_dlt_app_to_process</SHORT-NAME>
+                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/maaz/Machines/ma1/Dlt/dlt_ecu_1/ara_phm_daemon_dlt_app</DLT-APPLICATION-REF>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/ara_phm_daemon</PROCESS-REF>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING UUID="">
+                      <SHORT-NAME>ara_phm_daemon_dlt_log_sink_to_port</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/ara_phm_daemon_file_dlt_logsink</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/console_dlt_logsink_1</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/ara_phm_daemon</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Executables</SHORT-NAME>
+                  <ELEMENTS>
+                    <EXECUTABLE>
+                      <SHORT-NAME>ara_phm_daemon_exe</SHORT-NAME>
+                      <CATEGORY>PLATFORM_LEVEL</CATEGORY>
+                      <BUILD-TYPE>BUILD-TYPE-DEBUG</BUILD-TYPE>
+                      <MINIMUM-TIMER-GRANULARITY>1000.0</MINIMUM-TIMER-GRANULARITY>
+                      <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                      <ROOT-SW-COMPONENT-PROTOTYPE>
+                        <SHORT-NAME>rootSWC_ara_phm_daemon</SHORT-NAME>
+                        <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/maaz/Machines/ma1/AdaptiveApplicationSwComponentTypes/ara_phm_daemon</APPLICATION-TYPE-TREF>
+                      </ROOT-SW-COMPONENT-PROTOTYPE>
+                      <VERSION>1.0.0</VERSION>
+                    </EXECUTABLE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Processes</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS>
+                      <SHORT-NAME>ara_phm_daemon</SHORT-NAME>
+                      <EXECUTABLE-REFS>
+                        <EXECUTABLE-REF DEST="EXECUTABLE">/maaz/Machines/ma1/Executables/ara_phm_daemon_exe</EXECUTABLE-REF>
+                      </EXECUTABLE-REFS>
+                      <FUNCTION-CLUSTER-AFFILIATION>PLATFORM_HEALTH_MANAGEMENT</FUNCTION-CLUSTER-AFFILIATION>
+                      <NUMBER-OF-RESTART-ATTEMPTS>0</NUMBER-OF-RESTART-ATTEMPTS>
+                      <PROCESS-STATE-MACHINE>
+                        <SHORT-NAME>state_machine</SHORT-NAME>
+                        <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/maaz/ModeDeclarationGroups/ProcessStateMachine</TYPE-TREF>
+                      </PROCESS-STATE-MACHINE>
+                      <STATE-DEPENDENT-STARTUP-CONFIGS>
+                        <STATE-DEPENDENT-STARTUP-CONFIG>
+                          <FUNCTION-GROUP-STATE-IREFS>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Startup</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Driving</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Parking</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Leaving</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Verify</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                          </FUNCTION-GROUP-STATE-IREFS>
+                          <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/maaz/Machines/ma1/ma1/Linux/ResourceGroup1</RESOURCE-GROUP-REF>
+                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/maaz/Machines/ma1/StartupConfigSets/ara_phm_daemon_startup</STARTUP-CONFIG-REF>
+                        </STATE-DEPENDENT-STARTUP-CONFIG>
+                      </STATE-DEPENDENT-STARTUP-CONFIGS>
+                    </PROCESS>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>RecoveryNotificationToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <RECOVERY-NOTIFICATION>
+                      <SHORT-NAME>sample_recover_noti</SHORT-NAME>
+                      <RECOVERY-NOTIFICATION-TIMEOUT>1000.0</RECOVERY-NOTIFICATION-TIMEOUT>
+                    </RECOVERY-NOTIFICATION>
+                    <RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING S="">
+                      <SHORT-NAME>sample_recover_noti_to_pport</SHORT-NAME>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/state_manager</PROCESS-REF>
+                      <RECOVERY-ACTION-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/maaz/Executables/state_manager_exe/state_manager_app</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/state_manager_app/PhmSERecoveryAction_PPort</TARGET-P-PORT-PROTOTYPE-REF>
+                      </RECOVERY-ACTION-IREF>
+                      <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/maaz/Machines/ma1/RecoveryNotificationToPortPrototypeMappings/sample_recover_noti</RECOVERY-NOTIFICATION-REF>
+                    </RECOVERY-NOTIFICATION-TO-P-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>StartupConfigSets</SHORT-NAME>
+                  <ELEMENTS>
+                    <STARTUP-CONFIG UUID="">
+                      <SHORT-NAME>ara_phm_daemon_startup</SHORT-NAME>
+                      <ENVIRONMENT-VARIABLES>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>PHM_CONFIGURATION</KEY>
+                          <VALUE>/sysroot/etc/machine_artifacts/PHM_MANIFEST.json</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                      </ENVIRONMENT-VARIABLES>
+                      <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                      <SCHEDULING-PRIORITY>12</SCHEDULING-PRIORITY>
+                      <TERMINATION-BEHAVIOR>PROCESS-IS-NOT-SELF-TERMINATING</TERMINATION-BEHAVIOR>
+                    </STARTUP-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

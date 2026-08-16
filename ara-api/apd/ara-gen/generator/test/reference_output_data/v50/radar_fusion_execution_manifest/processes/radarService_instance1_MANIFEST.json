@@ -1,0 +1,75 @@
+{
+    "process_name": "radarService_instance1",
+    "logtrace_process_id": "EXRA",
+    "logtrace_process_desc": "example app. radar",
+    "logtrace_log_modes":
+    [
+        "NETWORK",
+        "CONSOLE"
+    ],
+    "logtrace_default_log_level": "VERBOSE",
+    "logtrace_file_path": "/var/redirected/radar",
+    "executable":
+    {
+        "execution_state_reporting_behavior": "reports",
+        "version": "4.3.7-alpha",
+        "platform_application": false,
+        "timer_resolution_ns": 1000,
+        "uses_logging": true
+    },
+    "function_cluster_affiliation": "SOME_OTHER_CUSTOM_CLUSTER",
+    "shall_not_run_on":
+    [
+        {
+            "processor": "/apd/da/radarMachine/DefaultProcessor",
+            "core": 1
+        }
+    ],
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config #1",
+            "depends":
+            [
+                "ara_someip_routing_daemon.Running"
+            ],
+            "machine_states":
+            [
+                "Startup"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "ResourceGroup1",
+            "scheduling_policy": "SCHEDULING-POLICY-ROUND-ROBIN",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-NOT-SELF-TERMINATING",
+            "execution_error": 5,
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 100,
+                "exit_timeout_ns": 1000000000
+            },
+            "arguments":
+            [
+            ],
+            "environment":
+            [
+                "VSOMEIP_CONFIGURATION=/opt/radar/etc/vsomeip.json"
+            ]
+        }
+    ],
+    "service_instance_to_port_prototype_mapping":
+    [
+        {
+            "instance_specifier": "radarServiceExe/radarService/radar_PPort",
+            "service_instance": "/apd/da/instance/radar_ProvidedSomeipServiceInstance"
+        }
+    ],
+    "persistency_port_prototype_to_key_value_database_mapping":
+    [
+    ],
+    "persistency_port_prototype_to_file_array_mapping":
+    [
+    ]
+}

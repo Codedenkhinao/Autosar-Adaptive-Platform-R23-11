@@ -1,0 +1,38 @@
+@startjson
+{
+    "category": "exampleSWCL",
+    "changes": "Initial release",
+    "conflicts": [
+        {
+            "operator": ">=",
+            "shortName": "SWCL_TEST1_VENDOR_B",
+            "version": "0.0.0-0"
+        }
+    ],
+    "depends": [
+        {
+            "operator": ">=",
+            "shortName": "SWCL_BASE",
+            "version": "1.0.0-0"
+        }
+    ],
+    "diagnosticAddress": "17473",
+    "license": "AUTOSAR",
+    "shortName": "SWCL_TEST1_VENDOR_A",
+    "typeApproval": "None",
+    "uuid": "0925f048-1570-11e9-8000-4f62f9ef99ce",
+    "vendorID": "1447315780",
+    "version": "0.1.0-1547190872",
+    "files": {
+        "SwclSample": {
+            "bin": {
+                "SwclSample": "C32C[..]60E9"
+            },
+            "etc": {
+                "MANIFEST.json": "E3BD[..]F3AE"
+            }
+        }
+    },
+    "vendorSignature": "MIIB[..]Ag=="
+}
+@endjson

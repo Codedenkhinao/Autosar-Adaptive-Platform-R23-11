@@ -1,0 +1,11 @@
+@startuml
+[UCM] as UCM
+[UCM Master] as UCMM
+UCM <-u-> UCMM : vehicle-level update functions\n\n
+UCM -l-> [StateManager] : start, stop and restart applications,\n set update modes
+UCM -r-> [DiagnosticApplication] : initiate sw-update, retrieve\n installation reports, get\n versions of installed\n packages, ...
+[DiagnosticApplication] -u-> [DiagnosticManager]
+UCM -d-> [CryptoLibrary] : authenticate packages
+UCM -d-> [IdentityAndAccessManagement] : implement PEP
+UCM -d-> [PersistencyLibrary] : store UCM persistency\ninformation, merge\nupdated applications\npersistency data
+@enduml

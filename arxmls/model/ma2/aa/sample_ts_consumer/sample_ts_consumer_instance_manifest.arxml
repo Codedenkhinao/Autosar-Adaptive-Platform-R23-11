@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Machines</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma2</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>TimeSyncMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <TIME-SYNC-PORT-PROTOTYPE-TO-TIME-BASE-MAPPING>
+                      <SHORT-NAME>TsyncConsumerAppToTimeBaseMapping</SHORT-NAME>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma2/Processes/sample_ts_consumer</PROCESS-REF>
+                      <TIME-BASE-RESOURCE-REF DEST="SYNCHRONIZED-TIME-BASE-CONSUMER">/maaz/Machines/ma2/ma2/tsync_module/SyncConsumerTB</TIME-BASE-RESOURCE-REF>
+                      <TIME-SYNC-R-PORT-PROTOTYPE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/maaz/Executables/sample_ts_consumer_exe/root_swc</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/sample_ts_consumer_app/GPS</TARGET-R-PORT-PROTOTYPE-REF>
+                      </TIME-SYNC-R-PORT-PROTOTYPE-IREF>
+                    </TIME-SYNC-PORT-PROTOTYPE-TO-TIME-BASE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

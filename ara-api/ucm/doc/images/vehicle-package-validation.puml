@@ -1,0 +1,27 @@
+@startuml
+start
+:Receive the vehicle package;
+:Parse major and minor version;
+  :Compare versions with VPM compatible versions;
+  if (Version compatible?) then (yes)
+    :Extract the certificate chain;
+    :Perform Certificate Authority (CA) using root certificate;
+    if (CA successful?) then (yes)
+      :Parse deflate data and it's signature;
+      :Perform signature verification using leaf certificate;
+      if (Signature verification successful?) then (yes)
+        :Extract deflate data;
+        :Write into ARXML file;
+      else (no)
+        :Return AuthenticationFailed error;
+      endif
+    else (no)
+      :Return AuthenticationFailed error;
+    endif
+  else (no)
+    :Return IncompatiblePackageVersion error;
+  endif
+
+stop
+
+@enduml

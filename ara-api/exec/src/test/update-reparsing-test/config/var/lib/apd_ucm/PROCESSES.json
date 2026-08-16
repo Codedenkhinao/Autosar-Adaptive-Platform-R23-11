@@ -1,0 +1,11 @@
+{
+    "key": "processes",
+    "value":
+    {
+        "string":
+        [
+            "/usr/bintest/exec/update-reparsing/var/application-in-different-folder"
+        ]
+    },
+    "checksum": "0123456789"
+}

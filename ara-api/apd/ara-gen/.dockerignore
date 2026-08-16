@@ -1,0 +1,5 @@
+# Let Docker ignore all files except for the Pipfile,
+# which we need for installing all dependencies into the venv.
+*
+!Pipfile.lock
+!Pipfile

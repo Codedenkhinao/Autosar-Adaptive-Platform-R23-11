@@ -1,0 +1,64 @@
+@startuml ClassesStrategies
+
+abstract class RequestResultStrategy {
+    +Evaluate(StateRequest stateRequest, Result<void> changeRequestResult, StateRequestBuffer requestBuffer)
+}
+
+class APDRequestResultStrategy {
+    +Evaluate(StateRequest stateRequest, Result<void> changeRequestResult, StateRequestBuffer requestBuffer)
+}
+
+abstract class RequestStrategy {
+    +bool Evaluate(StateRequest stateRequest, Vector<GroupsAndStates> groupsAndStates)
+}
+
+class APDRequestStrategy {
+    +bool Evaluate(StateRequest stateRequest, Vector<GroupsAndStates> groupsAndStates)
+}
+
+abstract class ShutdownStrategy {
+    +Shutdown(StateRequest stateRequest, EmFacade emFacade)
+}
+
+class APDShutdownStrategy {
+    +Shutdown(StateRequest stateRequest, EmFacade emFacade)
+    -SetAllFunctionGroupsToOff(EmFacade emFacade)
+}
+
+abstract class StartupStrategy {
+    +Start(EmFacade emFacade)
+}
+
+class APDStartupStrategy {
+    +Start(EmFacade emFacade)
+    -bool CheckInitialStateTransition(EmFacade emFacade)
+}
+
+abstract class UndefinedFGStateStrategy {
+    +Act(StringView functionGroupName, StateRequestBuffer stateRequestBuffer)
+}
+
+class APDUndefinedFGStateStrategy {
+    +Act(StringView functionGroupName, StateRequestBuffer stateRequestBuffer)
+}
+
+abstract class UpdateDecisionStrategy {
+    +bool IsInUpdatableState(EmFacade emFacade)
+}
+
+class APDUpdateDecisionStrategy {
+    +bool IsInUpdatableState(EmFacade emFacade)
+}
+
+RequestResultStrategy <|-d- APDRequestResultStrategy
+RequestStrategy <|-d- APDRequestStrategy
+ShutdownStrategy <|-d- APDShutdownStrategy
+StartupStrategy <|-d- APDStartupStrategy
+UndefinedFGStateStrategy <|-d- APDUndefinedFGStateStrategy
+UpdateDecisionStrategy <|-d- APDUpdateDecisionStrategy
+
+APDRequestResultStrategy -[hidden]- RequestStrategy
+APDStartupStrategy -[hidden]- ShutdownStrategy 
+APDUndefinedFGStateStrategy -[hidden]- UpdateDecisionStrategy
+
+@enduml

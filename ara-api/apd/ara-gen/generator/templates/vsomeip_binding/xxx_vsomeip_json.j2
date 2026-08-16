@@ -1,0 +1,150 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+#}
+{% extends "utils/json_base.j2" %}
+{% block source %}
+{# ATTENTION. As per samples from https://github.com/GENIVI/vsomeip, boolean values here are always quoted, i.e. "true" or "false" #}
+{
+    "unicast": "{{machine.ip_address}}",
+    "netmask": "{{machine.network_mask}}",
+    "logging":
+    {
+        "level": "{{log_settings.log_level}}",
+        "console": "{{to_bool(log_settings.use_console_for_logging)}}",
+        "file":
+        {
+            "enable": "{{to_bool(log_settings.use_file_for_logging)}}",
+            "path": "{{log_settings.log_file_path}}"
+        },
+        "dlt": "{{to_bool(log_settings.use_dlt_for_logging)}}"
+    },
+    "applications":
+    [
+{% for application in applications %}
+        {
+            "name": "{{application.name}}",
+            "id": "{{application.id}}"
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "services":
+    [
+{% for service in services %}
+        {
+            "service": "{{service.deployment_id}}",
+            "instance": "{{service.someip_specific_instance_id}}",
+{% if service.ports['tcp'] %}
+            "reliable":
+            {
+                "port": "{{service.ports['tcp']}}",
+                "enable-magic-cookies": "true"
+            },
+{% endif %}
+{% if service.ports['udp'] %}
+            "unreliable": "{{service.ports['udp']}}",
+{% endif %}
+            "events":
+            [
+{% for event in service.events %}
+                {
+                    "event": "{{event.deployment_id}}",
+                    "is_field": "false",
+                    "is_reliable": "{{to_bool(event.is_reliable)}}"
+                }{{ comma(loop.last and not service.triggers and not service.fields_with_notifier) }}
+{% endfor %}
+{% for trigger in service.triggers %}
+                {
+                    "event": "{{trigger.deployment_id}}",
+                    "is_field": "false",
+                    "is_reliable": "{{to_bool(trigger.is_reliable)}}"
+                }{{ comma(loop.last and not service.fields_with_notifier) }}
+{% endfor %}
+{% for field in service.fields_with_notifier %}
+                {
+                    "event": "{{field.event_id}}",
+                    "is_field": "true",
+                    "is_reliable": "{{to_bool(field.has_reliable_notifier)}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "eventgroups":
+            [
+{% for event_group in service.event_groups %}
+                {
+                    "eventgroup": "{{event_group.event_group_id}}",
+                    "events":
+                    [
+{% for event in event_group.events %}
+                        "{{event}}"{{ comma(loop.last and not event_group.triggers) }}
+{% endfor %}
+{% for trigger in event_group.triggers %}
+                        "{{trigger}}"{{ comma(loop.last) }}
+{% endfor %}
+{# trigger is also mapped to event_group #}
+                    ]
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "routing": "routingmanagerd",
+    "service-discovery":
+    {
+        "enable": "true",
+        "multicast": "{{machine.sd_address}}",
+        "port": "{{machine.sd_port}}",
+        {{
+            add_if_found(
+                [
+                    ("initial_delay_min",      machine.sd_config["initial_delay_min"]             ),
+                    ("initial_delay_max",      machine.sd_config["initial_delay_max"]             ),
+                    ("repetitions_base_delay", machine.sd_config["initial_repetitions_base_delay"]),
+                    ("repetitions_max",        machine.sd_config["initial_repetitions_max"]       ),
+                    ("ttl",                    machine.sd_config["ttl"]                           ),
+                    ("cyclic_offer_delay",     machine.sd_config["cyclic_delay"]                  ),
+                    ("request_response_delay", machine.sd_config["request_response_delay_min"]    ),
+                ]
+            )|indent(8, False)
+        -}}
+        {# comment here is needed for correct indentation #}
+        "protocol": "udp"
+    }
+}
+{% endblock %}

@@ -1,0 +1,40 @@
+@startuml
+    OTAC->VPM:transfer the vehicle package
+    activate VPM
+    create control Campaign
+    VPM->Campaign:start the campaign
+    activate Campaign
+    VPM-->OTAC
+    deactivate VPM
+
+    deactivate VPM
+
+    loop over rolloutQualification / ucmProcessing / softwarePackageStep
+        Campaign->VPM:set RequestedPackage
+        activate VPM
+        VPM->OTAC
+        deactivate VPM
+
+        OTAC->VPM:requested software package
+        activate VPM
+        VPM->Campaign
+        deactivate VPM
+
+        Campaign->UCMSubs: transfer software package
+
+        Campaign->UCMSubs: Process(current-id)
+        note left:optional
+    end
+
+    Campaign<-o UCMSubs:CurrentStatus=kReady
+    Campaign<-o UCMSubs:*packages* are kProcessed
+
+    Campaign->UCMSubs:Activate()
+    UCMSubs o->Campaign:CurrentStatus=kActivated
+
+    note over Campaign: Vehicle sanity check
+
+    Campaign->UCMSubs:Finish()
+
+    UCMSubs->Campaign:CurrentStatus=kIdle
+@enduml

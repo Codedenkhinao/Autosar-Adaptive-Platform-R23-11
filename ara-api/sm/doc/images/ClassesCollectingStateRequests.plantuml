@@ -1,0 +1,79 @@
+@startuml ClassesCollectingStateRequests
+
+class StateManager
+class StateRequest << struct >>
+class PriorityStateRequest << struct >>
+
+StateRequestBuffer *-- StateRequest
+StateRequestBuffer *-- PriorityStateRequest
+
+class StateRequestBuffer {
+    -ara::core::Vector<StateRequest> stateRequests_
+    -ara::core::Vector<PriorityStateRequest> priorityStateRequests_
+    -std::mutex stateRequestsMutex_
+    -std::mutex priorityStateRequestsMutex_
+    +StateRequestBuffer()
+    +void Insert(StateRequest stateRequest)
+    +void Insert(StateRequest stateRequest, std::uint8_t priority)
+    +ara::core::Optional<StateRequest> Extract()
+    -ara::core::Optional<StateRequest> ExtractPriorities()
+    -ara::core::Optional<StateRequest> ExtractDefault()
+}
+
+TriggerInService o-- StateRequestBuffer
+TriggerInOutService o-l- StateRequestBuffer
+StateManager o-- StateRequestBuffer
+
+class TriggerInSkeleton
+
+class TriggerInService {
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    +TriggerInService(ara::com::InstanceIdentifier instance_id, std::shared_ptr<StateRequestBuffer> stateRequestBuffer)
+    +ara::core::Future<apd::sm::FGStateTransition> SetTrigger(apd::sm::FGStateTransition transition)
+    +InitializeService()
+    -ara::core::Vector<ara::core::String> splitStateTransitionString(apd::sm::FGStateTransition transition)
+}
+
+TriggerInSkeleton <|-- TriggerInService
+StateManager *-l- TriggerInService
+
+class TriggerInOutSkeleton
+
+class TriggerInOutService {
+    -std::shared_ptr<StateRequestBuffer> stateRequestBuffer_
+    +TriggerInOutService(ara::com::InstanceIdentifier instance_id, std::shared_ptr<StateRequestBuffer> stateRequestBuffer)
+    +ara::core::Future<apd::sm::FGStateTransition> SetTrigger(apd::sm::FGStateTransition transition)
+    +void InitializeService()
+    -ara::core::Vector<ara::core::String> splitStateTransitionString(apd::sm::FGStateTransition transition)
+}
+
+TriggerInOutSkeleton <|-u- TriggerInOutService
+StateManager *-- TriggerInOutService
+
+class TriggerOutSkeleton
+
+class TriggerOutService {
+    +TriggerOutService(ara::com::InstanceIdentifier instance_id)
+    +InitializeService()
+}
+
+TriggerOutSkeleton <|-- TriggerOutService
+StateManager *-r- TriggerOutService
+
+class UpdateRequestSkeleton
+
+class UpdateRequestService {
+    -std::shared_ptr<UpdateHandler> updateHandler_
+    +UpdateRequestService(ara::com::InstanceIdentifier instance_id)
+    +RequestUpdateSession()
+    +StopUpdateSession()
+    +PrepareUpdate()
+    +ResetMachine()
+    +VerifyUpdate()
+    +PrepareRollback()
+}
+
+UpdateRequestSkeleton <|-- UpdateRequestService
+StateManager *-u- UpdateRequestService
+
+@enduml

@@ -1,0 +1,46 @@
+{
+    "process_name": "PhmDaemon",
+    "logtrace_process_id": "PHM",
+    "logtrace_process_desc": "PHM DAEMON",
+    "logtrace_log_modes":
+    [
+        "CONSOLE"
+    ],
+    "logtrace_default_log_level": "VERBOSE",
+    "logtrace_file_path": "/var/redirected/phmdaemon",
+    "executable":
+    {
+        "platform_application": true,
+        "timer_resolution_ns": 1000,
+        "uses_logging": true
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Machine: Startup, Driving, Parking",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Startup",
+                "Driving",
+                "Parking"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group PHM",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-NOT-SELF-TERMINATING",
+            "arguments":
+            [
+            ],
+            "environment":
+            [
+                "PHM_CONFIGURATION=/opt/PhmDemo/etc/sample_phm.json"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "process_name": "Updatable Application - New",
+    "executable":
+    {
+        "platform_application": false,
+        "timer_resolution_ns": 1000,
+        "uses_logging": true
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "CustomFG.Running",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+            ],
+            "function_group_states":
+            [
+                {
+                    "function_group_name": "CustomFG",
+                    "function_group_state": "Running"
+                }
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-SELF-TERMINATING",
+            "arguments":
+            [
+                "reporting",
+                "500"
+            ]
+        }
+    ]
+}

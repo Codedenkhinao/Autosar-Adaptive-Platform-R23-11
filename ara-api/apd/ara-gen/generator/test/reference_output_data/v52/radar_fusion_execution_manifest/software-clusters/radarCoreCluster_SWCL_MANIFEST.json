@@ -1,0 +1,26 @@
+{
+    "category": "PLATFORM_CORE",
+    "claimedFunctionGroups":
+    [
+        "/apd/da/radarFunctionGroups/Lane_Change_Assistance",
+        "/apd/da/radarFunctionGroups/MachineFG",
+        "/apd/da/radarFunctionGroups/Pedestrian_Protection"
+    ],
+    "contained_processes":
+    [
+        "/apd/da/radarService_instance1"
+    ],
+    "conflictsTo":
+    {
+    },
+    "dependsOn":
+    {
+    },
+    "license":
+    [
+    ],
+    "shortName": "radarCoreCluster",
+    "vendorID": "0x0000",
+    "vendorSignature": "vendor.crt",
+    "version": "1.0.0"
+}

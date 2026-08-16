@@ -1,0 +1,227 @@
+@startuml
+left to right direction
+
+package utils {
+	List <|-- Container
+	class Container {
+		add(element)
+	} 
+}
+
+package "Execution Management" {
+/' Based on ProcessToMachineMappings '/
+class Machine {
+	Container[Process] processes
+}
+Machine *-- "0..*" Process
+Process --> "0..1" Executable
+
+class Process {
+	str name
+	Executable executable
+	ProcessDeployment deployment
+	set depends_on
+}
+
+class Executable {
+}
+
+/' Composed Components shall be resolved
+ * before doing this mapping '/
+Executable *-- "0..*" Component
+
+package "EM Deployment" {
+
+class ProcessDeployment {
+	bool non_os_module_instantiation
+	Container[int] forbidden_cores 
+	Container[int] target_cores 
+	int enter_exit_timeout 
+}
+Process *-- ProcessDeployment
+}
+
+}
+
+/'
+class SomeIpServiceDeployment {
+	int eventMulticastUdpPort
+	str ipv4MulticastIpAddress
+	str ipv6MulticastIpAddress
+	int tcpPort
+	int udpPort
+}
+'/
+
+package "Communication Management" {
+package ara::com {
+/' Composed Service Interfaces shall be 
+ * resolved before doing this mapping '/
+Component *-- "0..*" Service
+
+class Component {
+	str name
+	Container[Service] required_services
+	Container[Service] provided_services
+}
+
+/' Service mappings are resolved 
+ * prior to creation of these objects '/
+class Service {
+	str name
+	str version
+	Container[str] namespace
+	Container[Event] events
+	Container[Method] methods
+	Container[Field] fields
+	ServiceDeployment deployment
+}
+
+Service *-- Event
+Service *-- Method
+Service *-- Field
+
+/' Event mappings are resolved 
+ * prior to creation of these objects '/
+class Event {
+    str name
+    ImplDataType type
+    EventDeployment deployment
+}
+
+
+class ApplicationErrorException {
+}
+
+/' Method mappings are resolved 
+ * prior to creation of these objects '/
+class Method {
+	str name
+    bool is_fire_and_forget
+    ImplDataType output
+    Dict[str, ImplDataType] input_arguments
+    MethodDeployment deployment
+}
+Method --> "0..*" ApplicationErrorException
+
+/' Field mappings are resolved 
+ * prior to creation of these objects '/
+class Field {
+	str name
+    str init_value
+    Event notifier
+    Getter getter
+    Setter setter
+    FieldDeployment deployment
+}
+
+Field *-- "0..1" Notifier
+Field *-- "0..1" Getter
+Field *-- "0..1" Setter
+
+package "ara::com Deployment" {
+abstract class Deployment {
+    Dict[str, object] deployment_props
+}
+
+Deployment <|-- ServiceDeployment
+
+package "someip" {
+Deployment <|-- someip.EventDeployment
+Deployment <|-- someip.MethodDeployment
+Deployment <|-- someip.EventGroupDeployment
+Deployment <|-- someip.FieldDeployment
+
+ServiceDeployment <|-- SomeIpServiceDeployment
+
+class EventGroupDeployment {
+	int id
+	Container[Event] events
+}
+EventGroupDeployment --> "1..*" Event
+}
+
+package "dds" {
+Deployment <|-- dds.EventDeployment
+Deployment <|-- dds.MethodDeployment
+Deployment <|-- dds.FieldDeployment
+Deployment <|-- dds.RpcServiceDeployment
+
+ServiceDeployment <|-- DdsServiceDeployment
+DdsServiceDeployment *-- "0..*" RpcServiceDeployment
+dds.MethodDeployment --> dds.RpcServiceDeployment
+
+dds.FieldDeployment --* dds.EventDeployment
+dds.FieldDeployment --* dds.MethodDeployment
+
+}
+
+Service *-- ServiceDeployment
+someip.SomeIpServiceDeployment *-- "0..*" EventGroupDeployment
+
+Method *-- someip.MethodDeployment
+Event *-- someip.EventDeployment
+Field *-- someip.FieldDeployment
+
+Event *-- dds.EventDeployment
+Method *-- dds.MethodDeployment
+Field *-- dds.FieldDeployment
+
+}
+}
+
+}
+
+package Types {
+Event --> ImplDataType
+Method --> ImplDataType
+class BaseType {
+	str name
+}
+
+abstract class ImplDataType {
+	str name
+	BaseType baseType
+	/' category is represented through subclasses '/
+}
+ImplDataType --> "0..1" BaseType
+
+ImplDataType <|-- StringImplDataType
+ImplDataType <|-- LinearVectorImplDataType
+ImplDataType <|-- RectangularVectorImplDataType
+ImplDataType <|-- MapImplDataType
+ImplDataType <|-- EnumImplDataType
+ImplDataType <|-- PrimitiveImplDataType
+
+class EnumImplDataType {
+	ImplDataType data_type
+	dict[str, int] literal_value_map
+}
+
+class MapImplDataType {
+	ImplDataType key_data_type
+	ImplDataType value_data_type
+}
+
+class LinearVectorImplDataType {
+	ImplDataType element_data_type
+}
+LinearVectorImplDataType --> "0..1" Allocator
+
+
+class RectangularVectorImplDataType {
+	ImplDataType element_data_type
+}
+RectangularVectorImplDataType --> "0..1" Allocator
+
+class StringImplDataType {
+	int base_type_size
+}
+
+class Allocator <<enumeration>> {
+	MAX_HEAP_SIZE
+	MAX_STACK_SIZE
+}
+
+}
+@enduml

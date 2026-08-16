@@ -1,0 +1,33 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{dirtree}
+\begin{document}
+\thispagestyle{empty}% Reset page style to 'empty'
+\dirtree{%
+.1 /.
+.2 SWPKG\_MANIFEST.json\DTcomment{package manifest, first item}.
+.2 SWPKG\_MANIFEST.sig\DTcomment{package signature, second item}.
+.2 SWCL\_MANIFEST.json\DTcomment{cluster manifest, third item}.
+.2 SWCL\_MANIFEST.sig\DTcomment{cluster signature, fourth item}.
+.2 sensorreader\_process1/\DTcomment{application directories following afterwards}.
+.3 bin/.
+.4 sensorreader\DTcomment{executable binary}.
+.3 etc/.
+.4 MANIFEST.json\DTcomment{process manifest}.
+.3 var/.
+.4 kvsdatabase.json\DTcomment{process persistency}.
+.2 sensorreader\_process2/.
+.3 bin/.
+.4 sensorreader\DTcomment{executable binary}.
+.3 etc/.
+.4 MANIFEST.json\DTcomment{process manifest}.
+.3 var/.
+.4 kvsdatabase.json\DTcomment{process persistency}.
+.2 parkassist\_process1/.
+.3 bin/.
+.4 parkassist\DTcomment{executable binary}.
+.3 etc/.
+.4 MANIFEST.json\DTcomment{process manifest}.
+.3 var/.
+.4 kvsdatabase.json\DTcomment{process persistency}.
+}
+\end{document}

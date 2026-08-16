@@ -1,0 +1,62 @@
+{
+    "unicast": "192.168.0.9",
+    "logging":
+    {
+        "level": "debug",
+        "console": "true",
+        "file":
+        {
+            "enable": "false",
+            "path": "/var/log/vsomeip.log"
+        },
+        "dlt": "false"
+    },
+    "applications":
+    [
+        {
+            "name": "client-tesst1",
+            "id": "0x2000"
+        },
+        {
+            "name": "client-find",
+            "id": "0x2576"
+        },
+        {
+            "name": "client-tesst2",
+            "id": "0x2002"
+        }
+    ],
+    "services":
+    [
+        {
+            "service": "0x162F",
+            "instance": "0x1234",
+            "unreliable": "31000"
+        },
+        {
+            "service": "0x2730",
+            "instance": "0x1234",
+            "unreliable": "31000"
+        },
+        {
+            "service": "0x3841",
+            "instance": "0x1234",
+            "unreliable": "41000"
+        }
+    ],
+    "routing": "client-sample",
+    "service-discovery":
+    {
+        "enable": "true",
+        "multicast": "224.244.224.245",
+        "port": "30490",
+        "protocol": "udp",
+        "initial_delay_min": "10",
+        "initial_delay_max": "100",
+        "repetitions_base_delay": "200",
+        "repetitions_max": "3",
+        "ttl": "3",
+        "cyclic_offer_delay": "2000",
+        "request_response_delay": "1500"
+    }
+}

@@ -1,0 +1,36 @@
+@startuml
+hide empty members
+class FilesystemSWCLManager {
+  AddSWCLChangeInfo(SoftwarePackage)
+  CommitChanges()
+  GetPresentSWCLs()
+  GetSWCLsChangeInfo()
+  IndexActionsAndSWCLs()
+  ResetSWCLChangeInfo()
+  RevertChanges()
+}
+class SoftwareCluster {
+  GetSwclName()
+  GetSwclVersion()
+}
+class ProcessListManager
+class ActionGenerator
+abstract class ReversibleAction {
+  {abstract} CommitChanges()
+  {abstract} Execute()
+  {abstract} RevertChanges()
+}
+class UpdateAction
+class RemoveAction
+class InstallAction
+class Parsing::ApplicationListBuilder
+ReversibleAction <|-- UpdateAction
+ReversibleAction <|-- RemoveAction
+ReversibleAction <|-- InstallAction
+SoftwareCluster --* FilesystemSWCLManager
+SoftwareCluster --* SoftwareCluster
+FilesystemSWCLManager *-- ProcessListManager
+ActionGenerator ..> ReversibleAction : instantiate
+ReversibleAction --* FilesystemSWCLManager
+ProcessListManager ..> Parsing::ApplicationListBuilder : call
+@enduml

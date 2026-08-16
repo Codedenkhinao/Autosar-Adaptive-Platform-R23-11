@@ -1,0 +1,11 @@
+{
+    "executable":
+    {
+        "platform_application": false,
+        "timer_resolution_ns": 1000,
+        "uses_logging": true
+    },
+    "startup_configs":
+    [
+    ]
+}

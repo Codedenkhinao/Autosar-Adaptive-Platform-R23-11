@@ -1,0 +1,141 @@
+@startuml
+    note right OTAC: Before each step check if state is CampaignStateType::kCancelling.\
+    If so, then stop the execution
+    note right OTAC: If any call to the UCM Sub fails, cancel the campaign
+    note right OTAC: if any transfer from the client provides wrong data, cancel the campaign
+
+    == receive vehicle package ==
+
+    OTAC->VPM:TransferVehiclePackage
+    activate VPM
+    create control Campaign
+    VPM->Campaign:start the campaign
+    return
+    activate Campaign
+
+    Campaign->VPM:switch
+    note left: kTransferring
+    Campaign->VDI:switch
+    note left: kVehiclePackage_Transferring
+
+    OTAC->VPM:TransferData
+    note right: maybe many times
+
+    opt#pink
+        OTAC->VPM:deleteTransfer
+        activate VPM
+        VPM->Campaign:stop the campaign
+        return
+    end
+
+    OTAC->VPM:TransferExit
+    activate VPM
+
+    == unzip vehicle package ==
+
+    opt#pink
+        note over Campaign:check the package\nand in case of any error\nstop the Campaign
+    end
+
+    VPM->Campaign:create the campaign structure\nfrom the vehicle package manifest\nand provide it to the Campaign
+    return
+    deactivate VPM
+
+    == transfer of software packages ==
+
+    opt #lightgreen If *transfer-approval* is needed
+        Campaign->VDI:ApprovalRequired=true
+        note left:request
+        alt
+            VDI->Campaign:DriverApproval(true)
+            note left:response
+            note over Campaign:continue
+        else #pink
+            VDI->Campaign:DriverApproval(false)
+            note over Campaign:stop the campaign
+        end
+    end
+
+    Campaign->VDI:switch
+    note left: kSoftwarePackage_Transferring
+
+    loop over rolloutQualification
+        par#yellow over ucmProcessing
+            loop over softwarePackageStep
+                opt If in *current-SoftwarePackageStep* the transfer is needed:
+
+                    Campaign->VPM:set RequestedPackage
+                    note left: request
+
+                    OTAC->VPM:transferStart(requested package)
+                    note left: response
+                    OTAC->VPM:transferData
+                    note right: maybe many times
+                    OTAC->VPM:transferExit
+
+                    Campaign->UCMSubs: transferStart
+                    Campaign->UCMSubs: transferData
+                    note left: maybe many times
+                    Campaign->UCMSubs: transferExit
+                end
+
+                == processing ==
+
+                opt if in *current-SoftwarePackageStep* the processing is needed
+                    opt #lightgreen If *processing-approval* is needed\nand was never given
+                        Campaign->VDI: ApprovalRequired=true
+                        note left:request
+                        alt
+                            VDI->Campaign:DriverApproval(true)
+                            note left:response
+                            note over Campaign:continue
+                        else #pink
+                            VDI->Campaign:DriverApproval(false)
+                            note over Campaign:stop the campaign
+                        end
+                    end
+                    opt if this was not done yet
+                        Campaign->VDI:switch
+                        note left: kProcessing
+                        Campaign->VPM: switch
+                        note left:kUpdating
+                    end
+                    Campaign->UCMSubs: Process(current-id)
+                end
+            end
+        end
+    end
+
+    Campaign<->UCMSubs:wait for kReady for\nevery relevant UCMSub
+    Campaign->UCMSubs:check that all *packages*\nare kProcessed\n(this is questionable!!!)
+
+    == activation ==
+
+    opt #lightgreen if *activation-approval* is needed
+        Campaign->VDI: ApprovalRequired=true
+        note left:request
+
+        alt
+            VDI->Campaign:DriverApproval(true)
+            note left:response
+            note over Campaign:continue
+        else #pink
+            VDI->Campaign:DriverApproval(false)
+            note over Campaign:stop the campaign
+        end
+    end
+    loop for every relevant *UCMSub*
+        Campaign->UCMSubs:Activate()
+    end
+    Campaign<->UCMSubs:wait for kActivated for\nevery relevant UCMSub
+
+    note over Campaign: Vehicle sanity check
+
+    loop for every relevant *UCMSub*
+        Campaign->UCMSubs:Finish()
+    end
+
+    Campaign<->UCMSubs:wait for kIdle for\nevery relevant UCMSub
+    note over Campaign: end of campaign
+
+@enduml

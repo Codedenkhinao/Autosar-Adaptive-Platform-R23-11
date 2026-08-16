@@ -1,0 +1,109 @@
+{
+    "state_machines":
+    [
+        {
+            "name": "StateMachineA",
+            "states":
+            [
+                {
+                    "name": "State1",
+                    "action_list": "actionList1"
+                },
+                {
+                    "name": "State2",
+                    "action_list": "actionList2"
+                }
+            ]
+        },
+        {
+            "name": "StateMachineB",
+            "states":
+            [
+                {
+                    "name": "StateX",
+                    "action_list": "actionList1"
+                }
+            ]
+        }
+    ],
+    "action_lists":
+    [
+        {
+            "name": "actionList1",
+            "action_items":
+            [
+                {
+                    "action_item": "FunctionGroupStateActionItem1",
+                    "order": 0
+                },
+                {
+                    "action_item": "StateMachineActionItem1",
+                    "order": 1
+                },
+                {
+                    "action_item": "SyncActionItem",
+                    "order": 2
+                }
+            ]
+        },
+        {
+            "name": "actionList2",
+            "action_items":
+            [
+                {
+                    "action_item": "FunctionGroupStateActionItem2",
+                    "order": 0
+                },
+                {
+                    "action_item": "SyncActionItem",
+                    "order": 1
+                },
+                {
+                    "action_item": "StateMachineActionItem2",
+                    "order": 2
+                },
+                {
+                    "action_item": "FunctionGroupStateActionItem1",
+                    "order": 3
+                }
+            ]
+        }
+    ],
+    "state_management_set_function_group_state_action_items":
+    [
+        {
+            "name": "FunctionGroupStateActionItem1",
+            "set_function_group_state": "FG1.On"
+        },
+        {
+            "name": "FunctionGroupStateActionItem2",
+            "set_function_group_state": "FG1.Verify"
+        },
+        {
+            "name": "FunctionGroupStateActionItem3",
+            "set_function_group_state": "FG1.Parking"
+        }
+    ],
+    "state_management_state_machine_action_items":
+    [
+        {
+            "name": "StateMachineActionItem1",
+            "start": "StateMachineA",
+            "stop": "StateMachineB"
+        },
+        {
+            "name": "StateMachineActionItem2",
+            "start": "StateMachineA"
+        },
+        {
+            "name": "StateMachineActionItem2",
+            "stop": "StateMachineB"
+        }
+    ],
+    "state_management_sync_action_items":
+    [
+        {
+            "name": "SyncActionItem"
+        }
+    ]
+}

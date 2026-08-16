@@ -1,0 +1,279 @@
+{#
+--------------------------------------------------------------------------
+|              _    _ _______     .----.      _____         _____        |
+|         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+|        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+|       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+|      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+|     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+|                              . _ _  .                                  |
+--------------------------------------------------------------------------
+
+All Rights Reserved.
+Any use of this source code is subject to a license agreement with the
+AUTOSAR development cooperation.
+More information is available at www.autosar.org.
+
+Disclaimer
+
+This work (specification and/or software implementation) and the material
+contained in it, as released by AUTOSAR, is for the purpose of information
+only. AUTOSAR and the companies that have contributed to it shall not be
+liable for any use of the work.
+
+The material contained in this work is protected by copyright and other
+types of intellectual property rights. The commercial exploitation of the
+material contained in this work requires a license to such intellectual
+property rights.
+
+This work may be utilized or reproduced without any modification, in any
+form or by any means, for informational purposes only. For any other
+purpose, no part of the work may be utilized or reproduced, in any form
+or by any means, without permission in writing from the publisher.
+
+The work has been developed for automotive applications only. It has
+neither been developed, nor tested for non-automotive applications.
+
+The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+--------------------------------------------------------------------------
+#}
+{% extends "utils/json_base.j2" %}
+{% block source %}
+{
+    "globalSupervisions":
+    [
+{% for global_supervision in phm_config.global_supervisions %}
+        {
+            "shortName": "{{global_supervision.short_name}}",
+{% if phm_config.version >= 50 %}
+            "noSupervisionsRef":
+            [
+{% for no_supervision in global_supervision.no_supervisions %}
+                "{{no_supervision.short_name}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "noSupervisionCheckpointsRef":
+            [
+{% for no_supervision_checkpoint in global_supervision.no_supervision_checkpoints %}
+                "{{no_supervision_checkpoint.short_name}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "supervisionModes":
+            [
+{% for supervision_mode in global_supervision.supervision_modes %}
+                {
+                    "shortName": "{{supervision_mode.short_name}}",
+                    "activeSupervisions":
+                    [
+{% for active_supervision in supervision_mode.active_supervisions %}
+                        "{{active_supervision}}"{{ comma(loop.last) }}
+{% endfor %}
+                    ],
+                    "expiredSupervisionTolerance": {{supervision_mode.expired_supervision_tolerance}},
+                    "functionGroupStates":
+                    [
+{% for state in supervision_mode.function_group_states %}
+                        {
+                            "functionGroupName": "{{state.name}}",
+                            "functionGroupState": "{{state.state}}"
+                        }{{ comma(loop.last) }}
+{% endfor %}
+                    ]
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+{% endif %}
+{% if phm_config.version == 49 %}
+            "expiredSupervisionCyclesTolerance": {{global_supervision.expired_supervision_cycles_tolerance}},
+            "localSupervisions":
+            [
+{% for local_supervision in global_supervision.local_supervisions %}
+                "{{local_supervision}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "supervisionCycle": {{global_supervision.supervision_cycle}}
+{% endif %}
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "aliveSupervisions":
+    [
+{% for alive_supervision in phm_config.alive_supervisions %}
+        {
+            "shortName": "{{alive_supervision.short_name}}",
+            "path": "{{alive_supervision.path}}",
+            "checkpointName": "{{alive_supervision.checkpoint}}",
+            "aliveReferenceCycle": {{alive_supervision.alive_reference_cycle}},
+            "expectedAliveIndications": {{alive_supervision.expected_alive_indications}},
+{% if alive_supervision.failed_reference_cycles_tolerance %}
+            "failedReferenceCyclesTolerance": {{alive_supervision.failed_reference_cycles_tolerance}},
+{% endif %}
+{% if alive_supervision.terminating_checkpoint %}
+            "terminatingCheckpoint": "{{alive_supervision.terminating_checkpoint}}",
+            "terminatingCheckpointTimeoutUntilTermination": {{alive_supervision.terminating_checkpoint_timeout_until_termination}},
+{% endif %}
+            "minMargin": {{alive_supervision.min_margin}},
+            "maxMargin": {{alive_supervision.max_margin}}
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "deadlineSupervisions":
+    [
+{% for deadline_supervision in phm_config.deadline_supervisions %}
+        {
+            "shortName": "{{deadline_supervision.short_name}}",
+            "path": "{{deadline_supervision.path}}",
+            "minDeadline": {{deadline_supervision.min_deadline}},
+            "maxDeadline": {{deadline_supervision.max_deadline}},
+            "checkpointTransition":
+            {
+                "sourceCheckpoint": "{{deadline_supervision.transition_source}}",
+                "targetCheckpoint": "{{deadline_supervision.transition_target}}"
+            }
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+{% if phm_config.version == 49 %}
+    "localSupervisions":
+    [
+{% for local_supervision in phm_config.local_supervisions %}
+        {
+            "shortName": "{{local_supervision.short_name}}",
+            "failedSupervisionCyclesTolerance": {{local_supervision.failed_supervision_cycles_tolerance}},
+            "aliveSupervisions":
+            [
+{% for alive_supervision in local_supervision.alive_supervisions %}
+                "{{alive_supervision.path}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "deadlineSupervisions":
+            [
+{% for deadline_supervision in local_supervision.deadline_supervisions %}
+                "{{deadline_supervision.path}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "logicalSupervisions":
+            [
+{% for logical_supervision in local_supervision.logical_supervisions %}
+                "{{logical_supervision.path}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "transitions":
+            [
+{% for transition in local_supervision.transitions %}
+                {
+                    "sourceCheckpoint": "{{transition.source}}",
+                    "targetCheckpoint": "{{transition.target}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+{% endif %}
+    "logicalSupervisions":
+    [
+{% for logical_supervision in phm_config.logical_supervisions %}
+        {
+            "shortName": "{{logical_supervision.short_name}}",
+            "path": "{{logical_supervision.path}}",
+            "initialCheckpoints":
+            [
+{% for initial_checkpoint in logical_supervision.initial_checkpoints %}
+                "{{initial_checkpoint.path}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "finalCheckpoints":
+            [
+{% for final_checkpoint in logical_supervision.final_checkpoints %}
+                "{{final_checkpoint.path}}"{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "transitions":
+            [
+{% for transition in logical_supervision.transitions %}
+                {
+                    "sourceCheckpoint": "{{transition.transition_source}}",
+                    "targetCheckpoint": "{{transition.transition_target}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+{% if phm_config.version >= 50 %}
+    "noSupervisions":
+    [
+{% for no_supervision in phm_config.no_supervisions %}
+        {
+            "shortName": "{{no_supervision.short_name}}",
+            "path": "{{no_supervision.path}}",
+            "process": "{{no_supervision.process}}",
+            "supervisedEntityInstanceSpecifier": "{{no_supervision.se_instance_specifier}}"
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "noSupervisionCheckpoints":
+    [
+{% for no_supervision_checkpoint in phm_config.no_supervision_checkpoints %}
+        {
+            "shortName": "{{no_supervision_checkpoint.short_name}}",
+            "path": "{{no_supervision_checkpoint.path}}",
+            "checkpointRef": "{{no_supervision_checkpoint.checkpoint_ref}}"
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+{% endif %}
+    "supervisionCheckpoints":
+    [
+{% for checkpoint in phm_config.supervision_checkpoints %}
+        {
+            "shortName": "{{checkpoint.short_name}}",
+            "path": "{{checkpoint.path}}",
+            "process": "{{checkpoint.process}}",
+            "supervisedEntityInstanceSpecifier": "{{checkpoint.se_instance_specifier}}",
+            "checkpointId": {{checkpoint.checkpoint_id}}
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "healthChannelExternalStatus":
+    [
+{% for health_channel_external_status in phm_config.health_channels_external %}
+        {
+            "shortName": "{{health_channel_external_status.short_name}}",
+            "healthChannel": "{{health_channel_external_status.health_channel}}",
+            "notifiedStatuses":
+            [
+{% for notified_status in health_channel_external_status.notified_status %}
+                {
+                    "id": {{notified_status.id}},
+                    "status": "{{notified_status.status}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ],
+            "process": "{{health_channel_external_status.process}}"
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ],
+    "healthChannelSupervisions":
+    [
+{% for health_channel_supervision in phm_config.health_channels_supervision %}
+        {
+            "shortName": "{{health_channel_supervision.short_name}}",
+            "globalSupervision": "{{health_channel_supervision.global_supervision}}",
+            "recoveryNotifications":
+            [
+{% for notif in health_channel_supervision.recovery_notifications %}
+                {
+                    "recoveryNotification": "{{notif.path}}",
+                    "recoverNotificationTimeout": {{notif.notification_timeout}},
+                    "recoveryPortInstanceSpecifier": "{{notif.recovery_port_instance_specifier}}",
+                    "process": "{{notif.process}}"
+                }{{ comma(loop.last) }}
+{% endfor %}
+            ]
+        }{{ comma(loop.last) }}
+{% endfor %}
+    ]
+}
+{% endblock %}

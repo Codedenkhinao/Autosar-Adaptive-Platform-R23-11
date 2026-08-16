@@ -1,0 +1,69 @@
+#  --------------------------------------------------------------------------
+#  |              _    _ _______     .----.      _____         _____        |
+#  |         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+#  |        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+#  |       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+#  |      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+#  |     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+#  |                              . _ _  .                                  |
+#  --------------------------------------------------------------------------
+#
+#  All Rights Reserved.
+#  Any use of this source code is subject to a license agreement with the
+#  AUTOSAR development cooperation.
+#  More information is available at www.autosar.org.
+#
+#  Disclaimer
+#
+#  This work (specification and/or software implementation) and the material
+#  contained in it, as released by AUTOSAR, is for the purpose of information
+#  only. AUTOSAR and the companies that have contributed to it shall not be
+#  liable for any use of the work.
+#
+#  The material contained in this work is protected by copyright and other
+#  types of intellectual property rights. The commercial exploitation of the
+#  material contained in this work requires a license to such intellectual
+#  property rights.
+#
+#  This work may be utilized or reproduced without any modification, in any
+#  form or by any means, for informational purposes only. For any other
+#  purpose, no part of the work may be utilized or reproduced, in any form
+#  or by any means, without permission in writing from the publisher.
+#
+#  The work has been developed for automotive applications only. It has
+#  neither been developed, nor tested for non-automotive applications.
+#
+#  The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+#  --------------------------------------------------------------------------
+
+# Config file for the apd::rest package.
+#
+# This defines the following variables:
+#   APD_REST_INCLUDE_DIRS - include directories for apd::rest
+#   APD_REST_FOUND        - TRUE if library was found
+
+# This file exports the apd::rest CMake target which should be passed to the
+# target_link_libraries command.
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(ara-log)
+# CMake as of v3.12.2 does not support passing through COMPONENTS with find_dependency(),
+# which lets the FindPoco function not define targets for those COMPONENTS.
+# Use find_package() directly for now.
+find_package(Poco COMPONENTS Foundation Net)
+find_dependency(PkgConfig)
+pkg_search_module(RapidJSON REQUIRED IMPORTED_TARGET RapidJSON)
+# One class of the library uses GTest's FRIEND_TEST()
+find_dependency(GTest)
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/apd-rest-targets.cmake")
+
+# Legacy variables, do *not* use. These may be removed in the future.
+
+set_and_check(APD_REST_INCLUDE_DIRS "@PACKAGE_APD_REST_INCLUDE_DIR@")
+#set(APD_REST_FOUND TRUE)
+
+check_required_components(apd-rest)

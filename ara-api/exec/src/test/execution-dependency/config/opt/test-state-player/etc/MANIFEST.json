@@ -1,0 +1,38 @@
+{
+    "executable":
+    {
+        "platform_application": true,
+        "timer_resolution_ns": 1000
+    },
+    "function_cluster_affiliation": "STATE_MANAGEMENT",
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "The only startup configuration",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Startup",
+                "Driving",
+                "Parking",
+                "Leaving",
+                "Shutdown"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-SELF-TERMINATING",
+            "arguments":
+            [
+                "100",
+                "Driving",
+                "100"
+            ]
+        }
+    ]
+}

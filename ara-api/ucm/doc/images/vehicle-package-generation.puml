@@ -1,0 +1,31 @@
+@startuml
+start
+:Parse command line arguments
+  - Major and Minor version
+  - Input ARXML
+  - Chain of certificates
+  - Private key;
+
+if (Arguments valid?) then (yes)
+  :Create ARVP file;
+  :Write magic string "ARVP";
+  :Append major version;
+  :Append minor version;
+  :Append certificate chain length;
+  while (Certificates available?) is (yes)
+    :Read and Append certificate;
+  endwhile
+  :Compress ARXML data using Deflate (RFC1951);
+  :Append uncompressed data length;
+  :Append compressed data length;
+  :Append compressed ARXML data;
+  :Generate Authentication tag using private key;
+  :Append Authentication tag length;
+  :Append Authentication tag;
+  :Print "ARVP file generated successfully";
+else (no)
+  :Display help message;
+endif
+
+stop
+@enduml

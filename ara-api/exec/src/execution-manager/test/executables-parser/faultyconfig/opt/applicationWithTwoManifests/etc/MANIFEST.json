@@ -1,0 +1,31 @@
+{
+    "executable":
+    {
+        "platform_application": false,
+        "timer_resolution_ns": 1000,
+        "uses_logging": true
+    },
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Parking",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Driving"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "termination_behavior": "PROCESS-IS-NOT-SELF-TERMINATING",
+            "arguments":
+            [
+            ]
+        }
+    ]
+}

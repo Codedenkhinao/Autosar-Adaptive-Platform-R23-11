@@ -1,0 +1,129 @@
+@startuml
+hide enum methods
+skinparam linetype ortho
+
+namespace ara{
+namespace exec {
+
+class StateClient{
+  + StateClient(std::function<void(const ExecutionErrorEvent&)> undefinedStateCallback) noexcept
+  + ~StateClient()
+  + ara::core::Future<void> SetState(const FunctionGroupState& state) const noexcept
+  + ara::core::Future<void> GetInitialMachineStateTransitionResult() const noexcept
+  + ara::core::Result<ExecutionErrorEvent> GetExecutionError(const FunctionGroup& functionGroup) noexcept
+}
+
+namespace internal {
+
+class StateClientImpl{
+  + StateClientImpl()
+  + ~StateClientImpl()
+  + void GetState(const GetStateRequest& request, const std::chrono::nanoseconds& timeout, GetStateResponse& response)
+  + void SetState(const SetStateRequest& request, const std::chrono::nanoseconds& timeout, SetStateResponse& response)
+  + void GetExecutionError(const GetExecutionErrorRequest& request, const std::chrono::nanoseconds& timeout, GetExecutionErrorResponse& response)
+  + void RegisterCallback(std::function<void(const ara::exec::ExecutionErrorEvent&)>&& callback, const ara::exec::StateClient* owner)
+  + void UnregisterCallback(const ara::exec::StateClient* owner)
+  - ara::core::String GetResponse(StateClientOperation expectedResponseType,const std::chrono::nanoseconds& timeout, const ara::core::String& operationName)
+  - void RegisterForNotification(const ara::core::String& notificationSocketPath)
+  - void UnregisterFromNotification(const ara::core::String& notificationSocketPath)
+  - void DetectorThreadFunc()
+  - void HandleUndefinedState(const UpdateNotification& notification)
+  - ara::core::Map<const ara::exec::StateClient*, std::function<void(const ara::exec::ExecutionErrorEvent&)>> undefinedStateCallbacks_
+  - PipeInput input_
+  - PipeOutput output_
+  - std::thread undefinedStateDetector_
+  - std::atomic_bool keepCheckingUndefinedState_
+}
+
+ara.exec.StateClient -down-> StateClientImpl: <<use>>
+
+class GetStateRequest <<struct>> {
+  + ara::core::String functionGroupName
+}
+
+class GetStateResponse <<struct>> {
+  + GetStateResponse::Status status
+  + ara::core::String currentState
+}
+
+enum GetStateResponse::Status {
+  kSuccess,
+  kTransition,
+  kStateFailed,
+  kTransitionFailed,
+  kTimeout,
+  kInvalidRequest,
+  kNotInvokedByStateManagement
+} 
+GetStateResponse -down-> GetStateResponse::Status 
+StateClientImpl -left-> GetStateRequest 
+StateClientImpl -left-> GetStateResponse 
+
+
+class StateChange <<struct>>{
+  + ara::core::String functionGroupName
+  + ara::core::String newStateName
+}
+
+class SetStateRequest <<struct>>{
+  + ara::core::Vector<StateChange> changes
+  + std::chrono::time_point<std::chrono::steady_clock> responseTimeout
+}
+SetStateRequest -down-> StateChange
+
+class SetStateResponse <<struct>> {
+  + SetStateResponse::Status status
+  + ara::core::Vector<StateChangeStatus>
+}
+
+enum SetStateResponse::Status {
+  kSuccess,
+  kAccepted,
+  kFailed,
+  kUnexpectedTerminationOnEnter,
+  kTimeout,
+  kIgnored,
+  kInvalid,
+  kNotInvokedByStateManagement
+}
+SetStateResponse -down-> SetStateResponse::Status 
+StateClientImpl -right-> SetStateRequest 
+StateClientImpl -right-> SetStateResponse
+
+class GetExecutionErrorResponse <<struct>>{
+  + GetExecutionErrorResponse::Status status
+  + ara::exec::ExecutionError executionError
+}
+
+enum GetExecutionErrorResponse::Status {
+  kSuccess,
+  kFailed,
+  kNotInvokedByStateManagement
+}
+GetExecutionErrorResponse -down-> GetExecutionErrorResponse::Status
+
+class GetExecutionErrorRequest <<struct>>{
+  + ara::core::String functionGroupName
+}
+StateClientImpl -down-> GetExecutionErrorRequest 
+StateClientImpl -down-> GetExecutionErrorResponse 
+
+class UpdateNotification <<struct>> {
+  + ara::core::String functionGroupName
+  + ara::exec::ExecutionError executionError
+}
+
+class NotificationRegistrationRequest{
+  + ara::core::String notificationSocketPath
+}
+
+StateClientImpl -down-> UpdateNotification
+StateClientImpl -down-> NotificationRegistrationRequest
+
+}
+
+
+}
+}
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml SequenceStateRequest
+
+activate StateRequestProcessor
+activate AdaptiveApplication
+activate StateRequestBuffer
+
+AdaptiveApplication -> TriggerInService ++ : Trigger
+TriggerInService -> StateRequestBuffer -- : Insert
+
+StateRequestProcessor -> StateRequestBuffer ++ : Extract
+StateRequestBuffer --> StateRequestProcessor --
+StateRequestProcessor -> StateRequestProcessor ++ : IsRequestAccepted
+deactivate StateRequestProcessor
+
+
+StateRequestProcessor -> EmFacade ++ : ChangeState
+EmFacade -> StateClient ++ : SetState
+
+StateClient --> EmFacade --
+EmFacade -> TriggerOutService ++ : Notify
+TriggerOutService -> AdaptiveApplication -- : Notify
+EmFacade --> StateRequestProcessor --
+StateRequestProcessor -> StateRequestProcessor ++ : Evaluate
+deactivate StateRequestProcessor
+
+
+participant AdaptiveApplication order 0
+participant TriggerInService order 1
+participant TriggerOutService order 2
+participant StateRequestBuffer order 3
+participant StateRequestProcessor order 4
+participant EmFacade order 5
+participant StateClient order 6
+
+@enduml

@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>ara</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>ucm</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>pkgmgr</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>portinterfaces</SHORT-NAME>
+                  <ELEMENTS>
+                    <SERVICE-INTERFACE>
+                      <SHORT-NAME>VehicleDriverApplicationInterface</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="TraceRefs">
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_VUCM_00180</SD>
+                              <SD GID="FP">3f55cb92d866c0e8e227d3effa4f5f007bc183c0</SD>
+                            </SDG>
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_VUCM_00182</SD>
+                              <SD GID="FP">3f0e1fe7c4d8a7b4549aa6734f6b3aa7bf47ec44</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <IS-SERVICE>true</IS-SERVICE>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>ara</SHORT-NAME>
+                          <SYMBOL>ara</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>vucm</SHORT-NAME>
+                          <SYMBOL>vucm</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <FIELDS>
+                        <FIELD>
+                          <SHORT-NAME>ApprovalRequired</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Flag to inform Adaptive Application if approval from Vehicle Driver is required at current state based on Vehicle Package Manifest.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                        <FIELD>
+                          <SHORT-NAME>CampaignState</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">The current status of Campaign.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/CampaignStateType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                        <FIELD>
+                          <SHORT-NAME>VehicleConditionCollection</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">A set of safety conditions along with its corresponding states.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/VehicleConditionCollectionType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                      </FIELDS>
+                      <METHODS>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>AllowCampaign</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">To allow a new campaign to start</L-2>
+                          </DESC>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>CancelCampaign</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method aborts an ongoing campaign processing of a Vehicle Package.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>disableCampaign</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">To forbid new campaign</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/CancelFailed</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>DriverApproval</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Called by Adaptive Application to inform V-UCM of the driver's notification resolution (approve or reject)</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>approval</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Driver's approval or rejection</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>ReportUnsupportedSafetyConditions</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Called by Adaptive Application to inform V-UCM on all unsupported safety conditions</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>UnsupportedSafetyConditions</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The list of all unsupported safety conditions</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/VehicleConditionCollectionType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetCampaignHistory</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Getter method to retrieve all actions that have been performed by V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>timestampGE</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Earliest timestamp (inclusive)</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>timestampLT</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Latest timestamp (exclusive)</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>history</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The history of all actions that have been performed by V-UCM.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/CampaignHistoryVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwClusterInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns the information of the Software Clusters present in the Adaptive Platform, aggregated from UCM Subordinates or Flashing Adapters.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>swInfo</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of installed SoftwareClusters that are in state kPresent.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwClusterInfoVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwPackageDescription</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns the general information of the Software Packages that are part of current campaign handled by V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>packages</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of Software Packages.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/SwPackageDescVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwProcessProgress</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Get the progress (0 - 100%) of the ProcessSwPackage calls executed by UCM subordinates for every Software Packages of the campaign.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>progress</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The progress of the ProcessSwPackage calls executed by UCM subordinates for every Software Packages of the campaign (0% - 100%). 0x00 ... 0x64, 0xFF for "‘No information available"’</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwTransferToUCMProgress</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Get the aggregated progress (0 - 100%) of the Software Packages being transferred to UCM Subordinates.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>progress</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The progress of the Software Packages being transferred to UCM Subordinates (0% - 100%). 0x00 ... 0x64, 0xFF for "‘No information available"’</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwTransferToUCMMasterProgress</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Get the progress (0 - 100%) of the Software Packages being transferred to V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>progress</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The progress of the Software Packages being transferred to V-UCM (0% - 100%). 0x00 ... 0x64, 0xFF for "‘No information available"’</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                      </METHODS>
+                    </SERVICE-INTERFACE>
+                    <SERVICE-INTERFACE>
+                      <SHORT-NAME>VehiclePackageManagement</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="TraceRefs">
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_VUCM_00178</SD>
+                              <SD GID="FP">169d52803672cc2167f45cdf468cfc9eb613bdd1</SD>
+                            </SDG>
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_VUCM_00181</SD>
+                              <SD GID="FP">faf4dcf9c883676d75ce5843f5264dce9bf02844</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <IS-SERVICE>true</IS-SERVICE>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>ara</SHORT-NAME>
+                          <SYMBOL>ara</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>vucm</SHORT-NAME>
+                          <SYMBOL>vucm</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <FIELDS>
+                        <FIELD>
+                          <SHORT-NAME>TransferState</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">The current status of Campaign from an OTA Client perspective.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/TransferStateType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                        <FIELD>
+                          <SHORT-NAME>RequestedPackage</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Software Package to be transferred to V-UCM, containing Software Package name and version as defined in Vehicle Package.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwNameVersionType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                        <FIELD>
+                          <SHORT-NAME>VehicleConditionCollection</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">A set of safety conditions along with their corresponding states.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/VehicleConditionCollectionType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                      </FIELDS>
+                      <METHODS>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>AllowCampaign</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">To allow a new campaign to start</L-2>
+                          </DESC>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>CancelCampaign</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method aborts an ongoing campaign processing of a Vehicle Package.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>disableCampaign</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">To forbid new campaign</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/CancelFailed</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>DeleteTransfer</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Delete a transferred Software or Vehicle Package.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Transfer ID of the currently running request.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetCampaignHistory</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Getter method to retrieve all actions that have been performed by V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>timestampGE</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Earliest timestamp (inclusive)</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>timestampLT</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Latest timestamp (exclusive)</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>campaignHistory</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">The history of all actions that have been performed by V-UCM.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/CampaignHistoryVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwClusterInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns the information of the Software Clusters present in the Adaptive Platform, aggregated from UCM Subordinates or Flashing Adapters.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>swInfo</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of installed SoftwareClusters that are in state kPresent.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwClusterInfoVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetSwPackages</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns the Software Packages that are part of current campaign handled by V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>packages</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of Software Packages.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwPackageInfoVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>GetVehicleUCMInfo</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">This method returns Vehicle UCM version and list of UCM Indentifiers and Versions.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>vehicleUCMInfo</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">version of available Vehicle UCM and UCM subordinates.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/VehicleUCMInfo</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>SwPackageInventory</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN"/>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>availableSoftwarePackages</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of available Software Packages in Backend corresponding to VIN.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/SwNameVersionVectorType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>requiredSoftwarePackages</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">List of Software Packages to be sent to V-UCM.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/SwNameVersionVectorType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferData</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Block-wise transfer of a Software or Vehicle Package to V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Transfer ID.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>data</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Data block of the Software or Vehicle Package.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/ByteVectorType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>blockCounter</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Block counter value of the current block.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/IncorrectBlock</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/IncorrectBlockSize</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/IncorrectSize</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InsufficientMemory</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/TransferFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/BlockInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/UnsupportedPackageFormat</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/AuthenticationFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InvalidPackageManifest</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/IncompatiblePackageVersion</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/PackageInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OldVersion</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferExit</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Finish the transfer of a Software or Vehicle Package to V-UCM.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Transfer ID of the currently running request.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OperationNotPermitted</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InvalidTransferId</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InsufficientData</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/AuthenticationFailed</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/UnsupportedPackageFormat</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/PackageInconsistent</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/IncompatiblePackageVersion</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InvalidPackageManifest</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/MissingDependencies</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/OldVersion</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferStart</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Start the transfer of a Software Package. The name of the Software Package to be transferred to V-UCM must be provided. V-UCM will generate a Transfer ID for subsequent calls to TransferData, TransferExit, DeleteTransfer. Size of Software Package to be used to transfer to UCM subordinate is available in the Vehicle Package and its contained Software Package Manifests.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>softwarePackageName</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Software Package Short Name of the Software Package to be transferred.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/SwNameType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Return TransferId.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>blockSize</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Size of the blocks to be received with TransferData method.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/UnexpectedPackage</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InsufficientMemory</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>TransferVehiclePackage</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Start the transfer of a Vehicle Package. The size of the Vehicle Package to be transferred to V-UCM must be provided. V-UCM will generate a Transfer ID for subsequent calls to TransferData, TransferExit, ProcessSwPackage, DeleteTransfer. This call starts a new campaign.</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>size</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Size (in bytes) of the Vehicle Package to be transferred.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint64_t</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>id</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Return TransferId.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/ucm/datatypes/ImplementationDataTypes/TransferIdType</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>blockSize</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Size of the blocks to be received with TransferData method.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint32_t</TYPE-TREF>
+                              <DIRECTION>OUT</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                          <POSSIBLE-AP-ERROR-REFS>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/BusyWithCampaign</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/NewCampaignDisabled</POSSIBLE-AP-ERROR-REF>
+                            <POSSIBLE-AP-ERROR-REF DEST="AP-APPLICATION-ERROR">/ara/vucm/ApApplicationErrors/InsufficientMemory</POSSIBLE-AP-ERROR-REF>
+                          </POSSIBLE-AP-ERROR-REFS>
+                        </CLIENT-SERVER-OPERATION>
+                      </METHODS>
+                    </SERVICE-INTERFACE>
+                    <SERVICE-INTERFACE>
+                      <SHORT-NAME>VehicleStateManagerInterface</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="TraceRefs">
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_VUCM_00179</SD>
+                              <SD GID="FP">2286608c2079c921fff4d023fff2a9627f557043</SD>
+                            </SDG>
+                            <SDG GID="FingerprintMapping">
+                              <SD GID="ID">SWS_VUCM_00183</SD>
+                              <SD GID="FP">b05f3d3a183e6f526549804c8230a99aabb79c3e</SD>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <IS-SERVICE>true</IS-SERVICE>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>ara</SHORT-NAME>
+                          <SYMBOL>ara</SYMBOL>
+                        </SYMBOL-PROPS>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>vucm</SHORT-NAME>
+                          <SYMBOL>vucm</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <FIELDS>
+                        <FIELD>
+                          <SHORT-NAME>CampaignState</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">The current status of Campaign.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/CampaignStateType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                        <FIELD>
+                          <SHORT-NAME>VehicleConditionCollection</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">A set of safety conditions, for which values are available in the Vehicle Package, to be computed by the Vehicle State Manager Adaptive Application, along with its corresponding computed state.</L-2>
+                          </DESC>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/VehicleConditionCollectionType</TYPE-TREF>
+                          <HAS-GETTER>true</HAS-GETTER>
+                          <HAS-NOTIFIER>true</HAS-NOTIFIER>
+                          <HAS-SETTER>false</HAS-SETTER>
+                        </FIELD>
+                      </FIELDS>
+                      <METHODS>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>PublishSafetyState</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Method called by Vehicle State Manager Adaptive Application when safety state is changed</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>safetyStates</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Safety conditions computed by the Vehicle State Manager Adaptive Application.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/ara/vucm/datatypes/ImplementationDataTypes/VehicleConditionCollectionType</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                        <CLIENT-SERVER-OPERATION>
+                          <SHORT-NAME>VehicleCheck</SHORT-NAME>
+                          <DESC>
+                            <L-2 L="EN">Method for Vehicle State Manager to inform V-UCM of vehicle check resolution</L-2>
+                          </DESC>
+                          <ARGUMENTS>
+                            <ARGUMENT-DATA-PROTOTYPE>
+                              <SHORT-NAME>vehicleCheckResolution</SHORT-NAME>
+                              <DESC>
+                                <L-2 L="EN">Vehicle check resolution. True if check succeeded.</L-2>
+                              </DESC>
+                              <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/bool</TYPE-TREF>
+                              <DIRECTION>IN</DIRECTION>
+                            </ARGUMENT-DATA-PROTOTYPE>
+                          </ARGUMENTS>
+                          <FIRE-AND-FORGET>false</FIRE-AND-FORGET>
+                        </CLIENT-SERVER-OPERATION>
+                      </METHODS>
+                    </SERVICE-INTERFACE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

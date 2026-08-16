@@ -1,0 +1,27 @@
+@startuml
+hide empty members
+left to right direction
+package "UCM Lib" {
+    [UCM Lib::Crypto] as libc
+    [UCM Lib::Extraction] as libe
+    [UCM Lib::Transfer] as libt
+}
+package "UCM PM" {
+    [UCM Package Manager] as PM
+    PM ..> libc : use
+    PM ..> libe : use
+    PM ..> libt : use
+    PM ..> [UCM::Parsing] : use
+    PM ..> [UCM::Storage] : use
+    PM ..> [UCM::State] : use
+}
+package "UCM VPM" {
+    [UCM Vehicle Package Manager] as VPM
+    VPM ..> libc : use
+    VPM ..> libe : use
+    VPM ..> libt : use
+    VPM ..> [VPM::Parsing] : use
+    VPM ..> [VPM::CampaignSteps] : use
+    VPM ..> [VPM::FSM] : use
+}
+@enduml

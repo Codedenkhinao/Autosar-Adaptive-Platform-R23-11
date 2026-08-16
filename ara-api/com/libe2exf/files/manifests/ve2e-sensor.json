@@ -1,0 +1,85 @@
+{
+    "I-SIGNALS":
+    {
+        "speed":
+        {
+            "ServiceId": 4661,
+            "EventId": 33000,
+            "Comment": "attribute speed",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 4294967295,
+            "MaxDataLength": 4096,
+            "MaxDeltaCounter": 0,
+            "MaxErrorStateInit": 0,
+            "MaxErrorStateInvalid": 0,
+            "MaxErrorStateValid": 0,
+            "MinDataLength": 0,
+            "MinOkStateInit": 1,
+            "MinOkStateInvalid": 1,
+            "MinOkStateValid": 1,
+            "Offset": 16,
+            "WindowSize": 1
+        },
+        "acceleration":
+        {
+            "ServiceId": 4660,
+            "EventId": 33001,
+            "Comment": "attribute acceleration",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 4294967295,
+            "MaxDataLength": 4096,
+            "MaxDeltaCounter": 0,
+            "MaxErrorStateInit": 0,
+            "MaxErrorStateInvalid": 0,
+            "MaxErrorStateValid": 0,
+            "MinDataLength": 0,
+            "MinOkStateInit": 1,
+            "MinOkStateInvalid": 1,
+            "MinOkStateValid": 1,
+            "Offset": 16,
+            "WindowSize": 1
+        },
+        "diagnosticStruct":
+        {
+            "ServiceId": 4661,
+            "EventId": 33002,
+            "Comment": "attribute diagnosticStruct",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 4294967295,
+            "MaxDataLength": 4096,
+            "MaxDeltaCounter": 0,
+            "MaxErrorStateInit": 0,
+            "MaxErrorStateInvalid": 0,
+            "MaxErrorStateValid": 0,
+            "MinDataLength": 0,
+            "MinOkStateInit": 1,
+            "MinOkStateInvalid": 1,
+            "MinOkStateValid": 1,
+            "Offset": 16,
+            "WindowSize": 1
+        },
+        "image":
+        {
+            "ServiceId": 4660,
+            "EventId": 33003,
+            "Comment": "attribute image",
+            "Variant": "both",
+            "Profile": 4,
+            "DataId": 4294967295,
+            "MaxDataLength": 4096,
+            "MaxDeltaCounter": 0,
+            "MaxErrorStateInit": 0,
+            "MaxErrorStateInvalid": 0,
+            "MaxErrorStateValid": 0,
+            "MinDataLength": 0,
+            "MinOkStateInit": 1,
+            "MinOkStateInvalid": 1,
+            "MinOkStateValid": 1,
+            "Offset": 16,
+            "WindowSize": 1
+        }
+    }
+}

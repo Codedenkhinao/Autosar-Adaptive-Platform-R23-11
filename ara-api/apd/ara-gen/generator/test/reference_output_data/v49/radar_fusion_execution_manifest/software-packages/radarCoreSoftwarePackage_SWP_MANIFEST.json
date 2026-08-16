@@ -1,0 +1,9 @@
+{
+    "actionType": "INSTALL",
+    "SoftwareCluster": "/apd/da/radarCoreCluster",
+    "minimumSupportedUCMVersion": "3.7.1",
+    "packagerId": "0x0000",
+    "packagerSignature": "packager.crt",
+    "shortName": "radarCoreSoftwarePackage",
+    "uncompressedSwClSize": 234567
+}

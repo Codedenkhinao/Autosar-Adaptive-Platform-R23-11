@@ -1,0 +1,291 @@
+@startuml
+left to right direction
+
+package utils {
+	List <|-- Container
+	class Container {
+		add(element)
+	} 
+}
+
+package Views {
+abstract class View {
+}
+
+View <|-- EventView
+View <|-- MethodView
+View <|-- ApplicationErrorExceptionView
+View <|-- FieldView
+View <|-- ServiceView
+View <|-- ComponentView
+
+package "someip" {
+
+EventView <|-- someip.EventView
+MethodView <|-- someip.MethodView
+FieldView <|-- someip.FieldView
+ServiceView <|-- someip.SomeIpServiceView
+
+}
+
+package "dds" {
+
+EventView <|-- dds.EventView
+MethodView <|-- dds.MethodView
+FieldView <|-- dds.FieldView
+ServiceView <|-- dds.SomeIpServiceView
+
+}
+
+}
+
+package Generators {
+	
+	abstract class Generator {
+		generate()
+	}
+	Generator <|-- skeleton_interface_header
+	
+	class skeleton_interface_header {
+		ServiceView serviceView
+		Container[EventView] events
+		Container[MethodView] methods
+		Container[FieldView] fields
+	}
+	skeleton_interface_header --> "0..*" EventView
+	skeleton_interface_header --> "0..*" MethodView
+	skeleton_interface_header --> "0..*" FieldView
+	skeleton_interface_header --> "1" ServiceView
+}
+
+
+package "Intermediate Model" {
+
+package "Execution Management" {
+/' Based on ProcessToMachineMappings '/
+class Machine {
+	Container[Process] processes
+}
+Machine *-- "0..*" Process
+Process --> "0..1" Executable
+
+class Process {
+	str name
+	Executable executable
+	ProcessDeployment deployment
+	set depends_on
+}
+
+class Executable {
+}
+
+/' Composed Components shall be resolved
+ * before doing this mapping '/
+Executable *-- "0..*" Component
+ComponentView --> "1" Component
+
+package "EM Deployment" {
+
+class ProcessDeployment {
+	bool non_os_module_instantiation
+	Container[int] forbidden_cores 
+	Container[int] target_cores 
+	int enter_exit_timeout 
+}
+Process *-- ProcessDeployment
+}
+
+}
+
+/'
+class SomeIpServiceDeployment {
+	int eventMulticastUdpPort
+	str ipv4MulticastIpAddress
+	str ipv6MulticastIpAddress
+	int tcpPort
+	int udpPort
+}
+'/
+
+package "Communication Management" {
+package ara::com {
+/' Composed Service Interfaces shall be 
+ * resolved before doing this mapping '/
+Component *-- "0..*" Service
+class Component {
+	str name
+	Container[Service] required_services
+	Container[Service] provided_services
+}
+
+/' Service mappings are resolved 
+ * prior to creation of these objects '/
+class Service {
+	str name
+	str version
+	Container[str] namespace
+	Container[Event] events
+	Container[Method] methods
+	Container[Field] fields
+	ServiceDeployment deployment
+}
+
+Service *-- Event
+Service *-- Method
+Service *-- Field
+
+/' Event mappings are resolved 
+ * prior to creation of these objects '/
+class Event {
+    str name
+    ImplDataType type
+    EventDeployment deployment
+}
+
+class ApplicationErrorException {
+}
+
+/' Method mappings are resolved 
+ * prior to creation of these objects '/
+class Method {
+	str name
+    bool is_fire_and_forget
+    ImplDataType output
+    Dict[str, ImplDataType] input_arguments
+    MethodDeployment deployment
+}
+Method --> "0..*" ApplicationErrorException
+
+/' Field mappings are resolved 
+ * prior to creation of these objects '/
+class Field {
+	str name
+    str init_value
+    Notifier notifier
+    Getter getter
+    Setter setter
+    FieldDeployment deployment
+}
+
+Field *-- "0..1" Notifier
+Field *-- "0..1" Getter
+Field *-- "0..1" Setter
+
+package "ara::com Deployment" {
+abstract class Deployment {
+    Dict[str, object] deployment_props
+}
+
+Deployment <|-- ServiceDeployment
+
+package "ara::com someip" {
+
+class EventGroupDeployment {
+	int id
+	Container[Event] events
+}
+
+SomeIpServiceDeployment *-- "0..*" EventGroupDeployment
+
+Deployment <|-- EventGroupDeployment
+Deployment <|-- EventDeployment
+Deployment <|-- MethodDeployment
+Deployment <|-- FieldDeployment
+ServiceDeployment <|-- SomeIpServiceDeployment
+
+Event *-- EventDeployment
+Method *-- MethodDeployment
+Field *-- FieldDeployment
+Service *-- ServiceDeployment
+}
+
+package "ara::com::dds" {
+Deployment <|-- ara::com::dds.EventDeployment
+Deployment <|-- ara::com::dds.MethodDeployment
+Deployment <|-- ara::com::dds.FieldDeployment
+Deployment <|-- ara::com::dds.RpcServiceDeployment
+
+ServiceDeployment <|-- DdsServiceDeployment
+DdsServiceDeployment *-- "0..*" ara::com::dds.RpcServiceDeployment
+ara::com::dds.MethodDeployment --> ara::com::dds.RpcServiceDeployment
+
+ara::com::dds.FieldDeployment --* ara::com::dds.EventDeployment
+ara::com::dds.FieldDeployment --* ara::com::dds.MethodDeployment
+
+}
+
+}
+
+
+
+
+EventView --> "1" Event
+MethodView --> "1" Method
+FieldView --> "1" Field
+ServiceView --> "1" Service
+ApplicationErrorExceptionView --> "1" ApplicationErrorException
+}
+
+package "ara::rest" {
+}
+}
+
+package Types {
+Event --> ImplDataType
+Method --> ImplDataType
+class BaseType {
+	str name
+}
+
+abstract class ImplDataType {
+	str name
+	BaseType baseType
+	/' category is represented through subclasses '/
+}
+ImplDataType --> "0..1" BaseType
+
+ImplDataType <|-- StringImplDataType
+ImplDataType <|-- LinearVectorImplDataType
+ImplDataType <|-- RectangularVectorImplDataType
+ImplDataType <|-- MapImplDataType
+ImplDataType <|-- EnumImplDataType
+ImplDataType <|-- PrimitiveImplDataType
+ImplDataType <|-- StructureImplDataType
+
+
+class EnumImplDataType {
+	ImplDataType data_type
+	dict[str, int] literal_value_map
+}
+
+class MapImplDataType {
+	ImplDataType key_data_type
+	ImplDataType value_data_type
+}
+
+class LinearVectorImplDataType {
+	ImplDataType element_data_type
+}
+LinearVectorImplDataType --> "0..1" Allocator
+
+
+class RectangularVectorImplDataType {
+	ImplDataType element_data_type
+}
+RectangularVectorImplDataType --> "0..1" Allocator
+
+class StringImplDataType {
+	int base_type_size
+}
+
+class StructureImplDataType {
+	ImplDataType[0..*] data_type
+}
+
+class Allocator <<enumeration>> {
+	MAX_HEAP_SIZE
+	MAX_STACK_SIZE
+}
+}
+}
+@enduml

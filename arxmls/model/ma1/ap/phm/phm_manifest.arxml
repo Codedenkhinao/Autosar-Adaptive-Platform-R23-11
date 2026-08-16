@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Machines</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma1</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Phm</SHORT-NAME>
+                  <ELEMENTS>
+                    <PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+                      <SHORT-NAME>phm_con_1</SHORT-NAME>
+                      <CHECKPOINTS>
+                        <SUPERVISION-CHECKPOINT>
+                          <SHORT-NAME>sup_chp_1</SHORT-NAME>
+                          <CHECKPOINT-ID>255</CHECKPOINT-ID>
+                          <PHM-CHECKPOINT-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/maaz/Executables/sample_supervised_app_exe/rootSWC_sample_supervised_app</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/sample_supervised_app/R_SupervisedInterface</CONTEXT-R-PORT-PROTOTYPE-REF>
+                            <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/maaz/Machines/ma1/ServiceInterfaces/sample_se_itf/sample_chp_termination</TARGET-PHM-CHECKPOINT-REF>
+                          </PHM-CHECKPOINT-IREF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_supervised_app</PROCESS-REF>
+                        </SUPERVISION-CHECKPOINT>
+                        <SUPERVISION-CHECKPOINT>
+                          <SHORT-NAME>sup_chp_2</SHORT-NAME>
+                          <CHECKPOINT-ID>1</CHECKPOINT-ID>
+                          <PHM-CHECKPOINT-IREF>
+                            <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/maaz/Executables/sample_supervised_app_exe/rootSWC_sample_supervised_app</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                            <CONTEXT-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/sample_supervised_app/R_SupervisedInterface</CONTEXT-R-PORT-PROTOTYPE-REF>
+                            <TARGET-PHM-CHECKPOINT-REF DEST="PHM-CHECKPOINT">/maaz/Machines/ma1/ServiceInterfaces/sample_se_itf/sample_chp_cyclic_100ms</TARGET-PHM-CHECKPOINT-REF>
+                          </PHM-CHECKPOINT-IREF>
+                          <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/sample_supervised_app</PROCESS-REF>
+                        </SUPERVISION-CHECKPOINT>
+                      </CHECKPOINTS>
+                      <SUPERVISION-MODE-CONDITIONS>
+                        <SUPERVISION-MODE-CONDITION>
+                          <SHORT-NAME>SupervisionMode_SupervisedFG_Running</SHORT-NAME>
+                          <STATE-REFERENCES>
+                            <FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                              <FUNCTION-GROUP-STATE-IREF>
+                                <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/SupervisedFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                                <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/SupervisedFG/Running</TARGET-MODE-DECLARATION-REF>
+                              </FUNCTION-GROUP-STATE-IREF>
+                            </FUNCTION-GROUP-PHM-STATE-REFERENCE>
+                          </STATE-REFERENCES>
+                        </SUPERVISION-MODE-CONDITION>
+                      </SUPERVISION-MODE-CONDITIONS>
+                      <GLOBAL-SUPERVISIONS>
+                        <GLOBAL-SUPERVISION>
+                          <SHORT-NAME>glo_sup_1</SHORT-NAME>
+                          <ALIVE-SUPERVISIONS>
+                            <ALIVE-SUPERVISION>
+                              <SHORT-NAME>alive_sup_1</SHORT-NAME>
+                              <ALIVE-REFERENCE-CYCLE>100.0</ALIVE-REFERENCE-CYCLE>
+                              <CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/maaz/Machines/ma1/Phm/phm_con_1/sup_chp_2</CHECKPOINT-REF>
+                              <EXPECTED-ALIVE-INDICATIONS>1</EXPECTED-ALIVE-INDICATIONS>
+                              <FAILED-REFERENCE-CYCLES-TOLERANCE>3</FAILED-REFERENCE-CYCLES-TOLERANCE>
+                              <MAX-MARGIN>10</MAX-MARGIN>
+                              <MIN-MARGIN>10</MIN-MARGIN>
+                              <TERMINATING-CHECKPOINT-REF DEST="SUPERVISION-CHECKPOINT">/maaz/Machines/ma1/Phm/phm_con_1/sup_chp_1</TERMINATING-CHECKPOINT-REF>
+                              <TERMINATING-CHECKPOINT-TIMEOUT-UNTIL-TERMINATION>100.0</TERMINATING-CHECKPOINT-TIMEOUT-UNTIL-TERMINATION>
+                            </ALIVE-SUPERVISION>
+                          </ALIVE-SUPERVISIONS>
+                          <SUPERVISION-MODES>
+                            <SUPERVISION-MODE>
+                              <SHORT-NAME>GSS_sample_supervised_app_SupervisedFG_Running</SHORT-NAME>
+                              <ACTIVE-SUPERVISION-REFS>
+                                <ACTIVE-SUPERVISION-REF DEST="ALIVE-SUPERVISION">/maaz/Machines/ma1/Phm/phm_con_1/glo_sup_1/alive_sup_1</ACTIVE-SUPERVISION-REF>
+                              </ACTIVE-SUPERVISION-REFS>
+                              <EXPIRED-SUPERVISION-TOLERANCE>1000.0</EXPIRED-SUPERVISION-TOLERANCE>
+                              <MODE-CONDITION-REF DEST="SUPERVISION-MODE-CONDITION">/maaz/Machines/ma1/Phm/phm_con_1/SupervisionMode_SupervisedFG_Running</MODE-CONDITION-REF>
+                            </SUPERVISION-MODE>
+                          </SUPERVISION-MODES>
+                        </GLOBAL-SUPERVISION>
+                      </GLOBAL-SUPERVISIONS>
+                      <HEALTH-CHANNELS>
+                        <HEALTH-CHANNEL-SUPERVISION>
+                          <SHORT-NAME>hc_sup_1</SHORT-NAME>
+                          <RECOVERY-NOTIFICATION-REFS>
+                            <RECOVERY-NOTIFICATION-REF DEST="RECOVERY-NOTIFICATION">/maaz/Machines/ma1/RecoveryNotificationToPortPrototypeMappings/sample_recover_noti</RECOVERY-NOTIFICATION-REF>
+                          </RECOVERY-NOTIFICATION-REFS>
+                          <SUPERVISION-REF DEST="GLOBAL-SUPERVISION">/maaz/Machines/ma1/Phm/phm_con_1/glo_sup_1</SUPERVISION-REF>
+                        </HEALTH-CHANNEL-SUPERVISION>
+                      </HEALTH-CHANNELS>
+                    </PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PhmMachineMapping</SHORT-NAME>
+                  <ELEMENTS>
+                    <PHM-CONTRIBUTION-TO-MACHINE-MAPPING UUID="">
+                      <SHORT-NAME>phm_con_to_machine_1_mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/maaz/Machines/ma1/ma1</MACHINE-REF>
+                      <PHM-CONTRIBUTION-REFS>
+                        <PHM-CONTRIBUTION-REF DEST="PLATFORM-HEALTH-MANAGEMENT-CONTRIBUTION">/maaz/Machines/ma1/Phm/phm_con_1</PHM-CONTRIBUTION-REF>
+                      </PHM-CONTRIBUTION-REFS>
+                    </PHM-CONTRIBUTION-TO-MACHINE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInterfaces</SHORT-NAME>
+                  <ELEMENTS>
+                    <PHM-SUPERVISED-ENTITY-INTERFACE>
+                      <SHORT-NAME>sample_se_itf</SHORT-NAME>
+                      <NAMESPACES>
+                        <SYMBOL-PROPS>
+                          <SHORT-NAME>PhmSEInterface_Cyclic</SHORT-NAME>
+                          <SYMBOL>PhmSEInterface_Cyclic</SYMBOL>
+                        </SYMBOL-PROPS>
+                      </NAMESPACES>
+                      <CHECKPOINTS>
+                        <PHM-CHECKPOINT>
+                          <SHORT-NAME>sample_chp_cyclic_100ms</SHORT-NAME>
+                          <CHECKPOINT-ID>1</CHECKPOINT-ID>
+                        </PHM-CHECKPOINT>
+                        <PHM-CHECKPOINT>
+                          <SHORT-NAME>sample_chp_termination</SHORT-NAME>
+                          <CHECKPOINT-ID>255</CHECKPOINT-ID>
+                        </PHM-CHECKPOINT>
+                      </CHECKPOINTS>
+                    </PHM-SUPERVISED-ENTITY-INTERFACE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

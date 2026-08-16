@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+	<End2EndEventProtectionPropsSet>
+		<End2EndEventProtectionProps>
+			<dataId>1234</dataId>
+			<dataIdMode>1</dataIdMode>
+			<DataIdList>28</DataIdList>
+			<DataIdList>8</DataIdList>
+			<DataIdList>73</DataIdList>
+			<DataIdList>140</DataIdList>
+			<DataIdList>234</DataIdList>
+			<DataIdList>86</DataIdList>
+			<DataIdList>71</DataIdList>
+			<DataIdList>199</DataIdList>
+			<DataIdList>14</DataIdList>
+			<DataIdList>46</DataIdList>
+			<DataIdList>36</DataIdList>
+			<DataIdList>103</DataIdList>
+			<DataIdList>158</DataIdList>
+			<DataIdList>122</DataIdList>
+			<DataIdList>129</DataIdList>
+			<DataIdList>242</DataIdList>
+			<maxDeltaCounter>1</maxDeltaCounter>
+			<maxErrorStateInit>0</maxErrorStateInit>
+			<maxErrorStateInvalid>0</maxErrorStateInvalid>
+			<maxErrorStateValid>0</maxErrorStateValid>
+			<minOkStateInit>1</minOkStateInit>
+			<minOkStateInvalid>1</minOkStateInvalid>
+			<minOkStateValid>1</minOkStateValid>
+			<profileName>PROFILE_22</profileName>
+			<windowSize>1</windowSize>
+			<offset>0</offset>
+		</End2EndEventProtectionProps>
+	</End2EndEventProtectionPropsSet>
+

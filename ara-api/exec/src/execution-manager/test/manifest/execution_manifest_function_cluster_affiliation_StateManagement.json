@@ -1,0 +1,36 @@
+{
+    "executable":
+    {
+        "platform_application": true,
+        "timer_resolution_ns": 1000,
+        "execution_state_reporting_behavior": "reports"
+    },
+    "function_cluster_affiliation": "STATE_MANAGEMENT",
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config #1",
+            "depends":
+            [
+            ],
+            "machine_states":
+            [
+                "Driving"
+            ],
+            "function_group_states":
+            [
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000001,
+                "exit_timeout_ns": 1000002
+            },
+            "arguments":
+            [
+            ]
+        }
+    ]
+}

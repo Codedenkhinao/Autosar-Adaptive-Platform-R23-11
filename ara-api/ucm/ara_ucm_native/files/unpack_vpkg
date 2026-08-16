@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+# --------------------------------------------------------------------------
+# |              _    _ _______     .----.      _____         _____        |
+# |         /\  | |  | |__   __|  .  ____ .    / ____|  /\   |  __ \       |
+# |        /  \ | |  | |  | |    .  / __ \ .  | (___   /  \  | |__) |      |
+# |       / /\ \| |  | |  | |   .  / / / / v   \___ \ / /\ \ |  _  /       |
+# |      / /__\ \ |__| |  | |   . / /_/ /  .   ____) / /__\ \| | \ \       |
+# |     /________\____/   |_|   ^ \____/  .   |_____/________\_|  \_\      |
+# |                              . _ _  .                                  |
+# --------------------------------------------------------------------------
+#
+# All Rights Reserved.
+# Any use of this source code is subject to a license agreement with the
+# AUTOSAR development cooperation.
+# More information is available at www.autosar.org.
+#
+# Disclaimer
+#
+# This work (specification and/or software implementation) and the material
+# contained in it, as released by AUTOSAR, is for the purpose of information
+# only. AUTOSAR and the companies that have contributed to it shall not be
+# liable for any use of the work.
+#
+# The material contained in this work is protected by copyright and other
+# types of intellectual property rights. The commercial exploitation of the
+# material contained in this work requires a license to such intellectual
+# property rights.
+#
+# This work may be utilized or reproduced without any modification, in any
+# form or by any means, for informational purposes only. For any other
+# purpose, no part of the work may be utilized or reproduced, in any form
+# or by any means, without permission in writing from the publisher.
+#
+# The work has been developed for automotive applications only. It has
+# neither been developed, nor tested for non-automotive applications.
+#
+# The word AUTOSAR and the AUTOSAR logo are registered trademarks.
+# --------------------------------------------------------------------------
+
+import struct
+import gzip
+import io
+import sys
+import argparse
+
+
+def align_to_4_bytes(size):
+    """
+    Aligns the given size to the nearest multiple of 4 bytes.
+
+    Args:
+        size (int): The size to align.
+
+    Returns:
+        int: The aligned size.
+    """
+    remaining_bytes = size % 4
+    if remaining_bytes != 0:
+        padding_bytes = 4 - remaining_bytes
+        size += padding_bytes
+    return size
+
+
+def unzip_gzip_string(gzip_bytes):
+    """
+    Extracts and writes the uncompressed content from the given gzip bytes to a file.
+
+    Args:
+        gzip_bytes (bytes): The gzip-compressed bytes.
+    """
+    gzip_buffer = io.BytesIO(gzip_bytes)
+    with gzip.GzipFile(fileobj=gzip_buffer, mode='rb') as gz_file:
+        uncompressed_content = gz_file.read()
+
+    uncompressed_string = uncompressed_content.decode()
+    return uncompressed_string
+
+
+
+def unpack_file(input_file_path,output_file_path):
+    """
+    Unpacks a binary file and extracts specific data fields from it.
+
+    Args:
+        input_file_path (str): The path to the input file.
+
+    Returns:
+        dict: A dictionary containing the extracted data fields.
+
+    Raises:
+        IOError: If there is an error reading the input file.
+    """
+    with open(input_file_path, 'rb') as file:
+        magic_string = file.read(4)
+        major_version, minor_version = struct.unpack('BB', file.read(2))
+        no_certificates = struct.unpack('H', file.read(2))[0]
+        certificates = []
+        for _ in range(no_certificates):
+            cert_size = struct.unpack('<I', file.read(4))[0]
+            cert_size = align_to_4_bytes(cert_size)
+            cert_data = file.read(cert_size)
+            certificates.append(cert_data)
+
+        uncompressed_size = align_to_4_bytes(
+            struct.unpack('I', file.read(4))[0])
+        compressed_size = align_to_4_bytes(struct.unpack('I', file.read(4))[0])
+
+        compressed_data = file.read(compressed_size)
+
+        authentication_len = align_to_4_bytes(
+            struct.unpack('I', file.read(4))[0])
+        authentication_data = file.read(authentication_len)
+        arxml_content = unzip_gzip_string(compressed_data)
+        if output_file_path:
+            with open(output_file_path, 'w') as output_file:
+                output_file.write(arxml_content)
+        else:
+            print(arxml_content)
+
+    return {
+        'major_version': major_version,
+        'minor_version': minor_version,
+        'compressed_size': compressed_size,
+        'uncompressed_size': uncompressed_size,
+        'authentication_len': authentication_len,
+    }
+
+
+def process_arguments():
+    """
+    Parses and processes command line arguments using argparse.
+
+    Returns:
+        argparse.Namespace: An object containing the parsed arguments.
+    """
+    parser = argparse.ArgumentParser(
+        description='Process command line arguments.')
+
+    parser.add_argument('-i', '--input_file',
+                        type=str, help='Input VehiclePackage(.arvp)')
+    parser.add_argument('-o', '--output_file', type=str,
+                        help='Output ARXML file')
+    
+    return parser.parse_args(args=None if sys.argv[1:] else ['--help'])
+
+if __name__ == "__main__":
+    args = process_arguments()
+    unpacked_data = unpack_file(args.input_file,args.output_file)
+    

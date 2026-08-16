@@ -1,0 +1,46 @@
+# New Service and Event modelling
+## EventType 
+The Event Class includes the information to which service class it
+ belongs and which data type it has (via typedefs).
+ServiceType_t provides the C++ Service class type.
+SampleType_t provides the C++ data struct type of the transmitted data.
+Compile-time type checking allows to keep event type, service type and
+ data type consistent within the program.
+The EventType class also contains the Event ID for having an SOME/IP
+ mappable integer represention. 
+This is not needed/used by an application developer. 
+The Event ID can be set in generated code or configuration during
+ integration time
+
+### Example
+
+```
+    class CameraService
+    {
+        public:  
+        static ara::core::String m_ServiceId;
+        
+        class LaneEvent
+        {
+        public:
+            typedef CameraService ServiceType_t;
+            typedef LaneObjects SampleType_t;
+            static uint16_t m_EventId;	
+        };
+    };
+    
+    // deployment
+    ara::core::String CameraService::m_ServiceId  = "bmw.adas.camera";
+    uint16_t CameraService::LaneEvent::m_EventId = 7;
+```
+
+The LaneEvent is a specific event of the CameraService which is a data 
+channel for LaneObjects. 
+When you get data from a LaneEvent receiver, the get() method provides
+ LaneObjects which is the same type as
+CameraService::LaneEvent::SampleType_t.
+The Ids of the service and the event can be set at deployment time.
+
+## Further remarks
+Commit includes all necessary adjusments for the Service and Event
+ modelling and extension for the example program and naming adjustments.

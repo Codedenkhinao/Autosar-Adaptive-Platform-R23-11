@@ -1,0 +1,88 @@
+{
+    "executable":
+    {
+        "platform_application": true,
+        "timer_resolution_ns": 1000,
+        "version": "2.3.42"
+    },
+    "shall_run_on":
+    [
+        {
+            "processor": "DefaultProcessor",
+            "core": 2
+        },
+        {
+            "processor": "DefaultProcessor",
+            "core": 3
+        }
+    ],
+    "shall_not_run_on":
+    [
+        {
+            "processor": "HighPerformanceProcessor",
+            "core": 70
+        }
+    ],
+    "pre_mapping": true,
+    "startup_configs":
+    [
+        {
+            "config_name_for_convenience": "Config #1",
+            "depends":
+            [
+                "network_init.Terminated"
+            ],
+            "machine_states":
+            [
+                "Driving"
+            ],
+            "function_group_states":
+            [
+            ],
+            "memory_usage": 32768,
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Round Robin",
+            "scheduling_priority": 12,
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000001,
+                "exit_timeout_ns": 1000002
+            },
+            "arguments":
+            [
+                "-l",
+                "use_lack"
+            ]
+        },
+        {
+            "config_name_for_convenience": "Config #2",
+            "depends":
+            [
+                "network_init.Terminated"
+            ],
+            "machine_states":
+            [
+            ],
+            "function_group_states":
+            [
+                {
+                    "function_group_name": "Pedestrian_Protection",
+                    "function_group_state": "StateA"
+                }
+            ],
+            "resource_group": "Resource group 1",
+            "scheduling_policy": "Real Time",
+            "scheduling_priority": 8,
+            "enter_exit_timeout":
+            {
+                "enter_timeout_ns": 1000003,
+                "exit_timeout_ns": 1000004
+            },
+            "arguments":
+            [
+                "-l",
+                "use_magic"
+            ]
+        }
+    ]
+}

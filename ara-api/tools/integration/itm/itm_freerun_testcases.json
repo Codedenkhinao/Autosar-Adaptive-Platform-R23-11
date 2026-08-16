@@ -1,0 +1,85 @@
+{
+    "FREERUN_PATTERN":
+    {
+        "start-up":
+        [
+            "Linux version",
+            "-yocto-standard"
+        ],
+        "init":
+        [
+            "Execution Manager uses rootPath",
+            "/run successfully mounted",
+            "/tmp successfully mounted",
+            "Network initialization script terminated successfully.",
+            "Forked system component process /usr/bin/dlt-daemon",
+            "Starting process /usr/bin/routingmanagerd",
+            "Forked child: /opt/ara_getty/bin/ara_getty",
+            "Forked child: /opt/ara_dropbear/bin/ara_dropbear"
+        ],
+        "EM":
+        [
+            "Forked child: /opt/EmoSampleApplication/bin/EmoSampleApplication",
+            "EMO Sample Application is running.",
+            "State MachineFG.Startup successfully activated",
+            "State MachineFG.Driving successfully activated"
+        ],
+        "DIAG":
+        [
+            "Adaptive DiagnosticManager starting",
+            "DEM initializing",
+            "DCM initializing",
+            "DEM running",
+            "DCM running",
+            "Forked child: /opt/calculator/bin/Calculator",
+            "StartFindService found a Proxy",
+            "DiagnosticCalculator: input_1_:  0  input_2_:  0  output_:  0"
+        ],
+        "COM":
+        [
+            "Service Discovery enabled",
+            "radar",
+            "Ok, let's produce some radar data...",
+            "METHODS:  Calibration was successful",
+            "FIELDS:  Getting the field Update Rate value :",
+            "fusion",
+            "Ok, let's start doing fancy stuff...",
+            "Callback: ParkingBrakeEvent - Radar:",
+            "FIELDS:  Callback: Front Object Distance Field:",
+            "METHODS:  Radar is adjusting position, please wait ..."
+        ],
+        "UCM":
+        [
+            "Package Management service instance is created",
+            "Adaptive AUTOSAR Update And Configuration Management running",
+            "VehiclePackageManagement service instance is created",
+            "Adaptive AUTOSAR UCM Master running"
+        ],
+        "Integration tests":
+        [
+            "INTEGRATION TEST <emo_integration_test> {SUCCESS}",
+            "INTEGRATION TEST <TC_DIAG_DiagnosticStatus> {SUCCESS}",
+            "INTEGRATION TEST <TC_DIAG_DiagnosticEvent> {SUCCESS}",
+            "INTEGRATION TEST <TC_PKGMGR_PackageManagement> {SUCCESS}"
+        ]
+    },
+    "INTEGRATION_TEST":
+    [
+        [
+            "TC_DIAG_DiagnosticStatus",
+            10
+        ],
+        [
+            "TC_DIAG_DiagnosticEvent",
+            20
+        ],
+        [
+            "TC_PKGMGR_PackageManagement",
+            20
+        ],
+        [
+            "TC_VPKGMGR_OTAClient",
+            20
+        ]
+    ]
+}

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>maaz</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Machines</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ma1</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltLogChannelToProcessMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>package_manager_dlt_app_to_process</SHORT-NAME>
+                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/maaz/Machines/ma1/Dlt/dlt_ecu_1/package_manager_dlt_app</DLT-APPLICATION-REF>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>package_manager_dlt_log_sink_to_port</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/maaz/Machines/ma1/Dlt/default_dlt_context_1</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/console_dlt_logsink_1</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/package_manager_file_dlt_logsink</DLT-LOG-SINK-REF>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/maaz/Machines/ma1/Dlt/remote_dlt_logsink_1</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PersistencyKeyValueStorages</SHORT-NAME>
+                  <ELEMENTS>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>SwPackageCurrentStatusDatabase</SHORT-NAME>
+                      <DEPLOYMENT-URIS>
+                        <PERSISTENCY-DEPLOYMENT-URI>
+                          <URI>/sysroot/opt/package_manager/var/swpackage_current_status_database.json</URI>
+                        </PERSISTENCY-DEPLOYMENT-URI>
+                      </DEPLOYMENT-URIS>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                    <PERSISTENCY-KEY-VALUE-STORAGE>
+                      <SHORT-NAME>SwPackageTransferStatusStorage</SHORT-NAME>
+                      <DEPLOYMENT-URIS>
+                        <PERSISTENCY-DEPLOYMENT-URI>
+                          <URI>/sysroot/opt/package_manager/var/swpackage_transfer_status_database.json</URI>
+                        </PERSISTENCY-DEPLOYMENT-URI>
+                      </DEPLOYMENT-URIS>
+                    </PERSISTENCY-KEY-VALUE-STORAGE>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>PersistentPortPrototypeToKeyValueStorageMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>SwPackageCurrentStatus_to_port</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="PR-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/package_manager/SwPackageCurrentStatusPRPort</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/maaz/Machines/ma1/PersistencyKeyValueStorages/SwPackageCurrentStatusDatabase</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                    <PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                      <SHORT-NAME>SwPackageTransferStatusStorage_to_port</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="PR-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/package_manager/SwPackageTransferStatusPRPort</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                      <KEY-VALUE-STORAGE-REF DEST="PERSISTENCY-KEY-VALUE-STORAGE">/maaz/Machines/ma1/PersistencyKeyValueStorages/SwPackageTransferStatusStorage</KEY-VALUE-STORAGE-REF>
+                    </PERSISTENCY-PORT-PROTOTYPE-TO-KEY-VALUE-STORAGE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Processes</SHORT-NAME>
+                  <ELEMENTS>
+                    <PROCESS>
+                      <SHORT-NAME>package_manager</SHORT-NAME>
+                      <EXECUTABLE-REFS>
+                        <EXECUTABLE-REF DEST="EXECUTABLE">/maaz/Executables/package_manager</EXECUTABLE-REF>
+                      </EXECUTABLE-REFS>
+                      <FUNCTION-CLUSTER-AFFILIATION></FUNCTION-CLUSTER-AFFILIATION>
+                      <NUMBER-OF-RESTART-ATTEMPTS>0</NUMBER-OF-RESTART-ATTEMPTS>
+                      <PROCESS-STATE-MACHINE>
+                        <SHORT-NAME>state_machine</SHORT-NAME>
+                        <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/maaz/ModeDeclarationGroups/ProcessStateMachine</TYPE-TREF>
+                      </PROCESS-STATE-MACHINE>
+                      <STATE-DEPENDENT-STARTUP-CONFIGS>
+                        <STATE-DEPENDENT-STARTUP-CONFIG>
+                          <FUNCTION-GROUP-STATE-IREFS>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Parking</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                            <FUNCTION-GROUP-STATE-IREF>
+                              <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/maaz/Machines/ma1/FunctionGroupSets/ma1_fgs/MachineFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                              <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/maaz/ModeDeclarationGroups/MachineState/Driving</TARGET-MODE-DECLARATION-REF>
+                            </FUNCTION-GROUP-STATE-IREF>
+                          </FUNCTION-GROUP-STATE-IREFS>
+                          <RESOURCE-GROUP-REF DEST="RESOURCE-GROUP">/maaz/Machines/ma1/ma1/Linux/ResourceGroup1</RESOURCE-GROUP-REF>
+                          <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/maaz/Machines/ma1/startup_configs/ara_package_manager_startup</STARTUP-CONFIG-REF>
+                        </STATE-DEPENDENT-STARTUP-CONFIG>
+                      </STATE-DEPENDENT-STARTUP-CONFIGS>
+                    </PROCESS>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>PackageManagement_ProvidedServiceInstance_to_port</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/package_manager/PackageManagementPPort</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                      <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/maaz/Machines/ma1/ServiceInstances/PackageManagement_ProvidedSomeipServiceInstance</SERVICE-INSTANCE-REF>
+                    </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                    <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>UpdateRequest_RequiredServiceInstance_to_port</SHORT-NAME>
+                      <PORT-PROTOTYPE-IREF>
+                        <TARGET-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/maaz/AdaptiveApplicationSwComponentTypes/package_manager/UpdateRequestRPort</TARGET-PORT-PROTOTYPE-REF>
+                      </PORT-PROTOTYPE-IREF>
+                      <PROCESS-REF DEST="PROCESS">/maaz/Machines/ma1/Processes/package_manager</PROCESS-REF>
+                      <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/maaz/Machines/ma1/ServiceInstances/UpdateRequest_RequiredSomeipServiceInstance</SERVICE-INSTANCE-REF>
+                    </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>startup_configs</SHORT-NAME>
+                  <ELEMENTS>
+                    <STARTUP-CONFIG>
+                      <SHORT-NAME>ara_package_manager_startup</SHORT-NAME>
+                      <ENVIRONMENT-VARIABLES>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>VSOMEIP_CONFIGURATION</KEY>
+                          <VALUE>/sysroot/etc/machine_artifacts/vsomeip.json</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                      </ENVIRONMENT-VARIABLES>
+                      <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
+                      <SCHEDULING-PRIORITY>12</SCHEDULING-PRIORITY>
+                      <TERMINATION-BEHAVIOR>PROCESS-IS-NOT-SELF-TERMINATING</TERMINATION-BEHAVIOR>
+                    </STARTUP-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,109 @@
+#!/bin/bash
+#
+# Git pre-commit hook that checks whether any staged Python source code has style issues.
+
+# Setup Bash unofficial strict mode
+set -euo pipefail
+IFS=$'\n\t'
+
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+	against=HEAD
+else
+	# Initial commit: diff against an empty tree object
+	against=$(git hash-object -t tree /dev/null)
+fi
+
+# Redirect output to stderr.
+exec 1>&2
+
+PYCODESTYLE=$(type -P "pycodestyle") || true
+if [ -z "${PYCODESTYLE}" ]; then
+	echo "ERROR: No 'pycodestyle' found in PATH"
+	exit 1
+fi
+PYLINT=$(type -P "pylint") || true
+if [ -z "${PYLINT}" ]; then
+	echo "ERROR: No 'pylint' found in PATH"
+	exit 1
+fi
+
+# Make a dummy commit, thereby saving what is currently staged.
+# If there is nothing staged, then exit with success so that git shows its standard message.
+# We want to exit early here, so that in this case no files are unnecessarily touched
+# because of the stash/unstash and commit/reset combinations we're doing below.
+git commit --no-verify -m "~~~ saved index ~~~" >/dev/null 2>&1 || exit 0
+
+# Everything else (except for untracked files) is stashed away,
+# so that it is not being considered when running the check below.
+# This command fails if there is no stash yet existing.
+oldsha=$(git rev-parse -q --verify refs/stash || true)
+STASH_NAME="pre-commit-$(date +%s)"
+git stash save -q --keep-index "${STASH_NAME}"
+newsha=$(git rev-parse -q --verify refs/stash || true)
+if [ "$oldsha" = "$newsha" ]; then
+	made_stash_entry=false
+else
+	made_stash_entry=true
+fi
+
+# Below we will call external programs where we cannot be sure that they will always "behave".
+# Thus, in order to ensure the consistency of our stash even when these programs terminate
+# abnormally, we're using an exit handler for restoration.
+function cleanup() {
+	# Restore the unstaged files from the stash.
+	if $made_stash_entry; then
+		git stash pop -q
+	fi
+}
+trap cleanup EXIT
+
+# Restore what has been staged; it is only this that we want to check.
+git reset --soft HEAD~1
+
+# Only files within this directory are being checked.
+DIR=generator
+
+declare -A bad_files=()
+while read -r st file; do
+	# skip deleted files
+	if [ "$st" == 'D' ]; then continue; fi
+
+	if [[ "$file" != *.py ]]; then
+		continue
+	fi
+
+	# Git already helpfully normalizes all paths to be relative to the repository's top-level directory.
+	# We want to check only files that are below a certain subdir below that top-level directory.
+	subdir=$(dirname "$file" | cut -d/ -f1)
+	if [ "${subdir}" != "${DIR}" ]; then
+		continue
+	fi
+
+	pep8_violations=$("${PYCODESTYLE}" "$file" || true)
+	if [ -n "${pep8_violations}" ]; then
+		bad_files["$file"]=1
+	fi
+
+	# Parsing the output of pylint assumes that it continues to output some asterisks for each module with violations.
+	lint_violations=$("${PYLINT}" --disable=I0011,I0012 --persistent=n --output-format=parseable "$file" | grep "\*\*\*\*\*\*\*\*\*\*\*\*\*" || true)
+	if [ -n "${lint_violations}" ]; then
+		bad_files["$file"]=1
+	fi
+done < <(git diff-index --cached --name-status $against --)
+
+failure=0
+if [ ${#bad_files[@]} -ne 0 ]; then
+	echo "Error: These staged files have style violations:"
+	# It is tempting to print the output of the tools right here, but that's not easily possible,
+	# because the tools' output refers to line numbers that might be different from the ones
+	# the user can actually see (if he had been using partially staged files).
+	# Thus, we just inform the user that there are style violations, and let him check by himself.
+	for file in "${!bad_files[@]}"; do
+		echo "  $file"
+	done
+	echo "Please run 'scripts/stylecheck.sh' on them and fix the reported issues."
+	failure=1
+fi
+
+exit $failure
